@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทความและความรู้ | TTT Brother Co., Ltd.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ttt-deep-navy: #002B60;
+      --ttt-navy: #01408F;
+      --ttt-sky: #12A6FC;
+      --ttt-sky-hover: #0D8EE0;
+      --navy-10: #E6ECF4;
+      --sky-10: #E7F6FF;
+      --text-dark: #002B60;
+      --text-muted: #475569;
+      --border-light: #DCE6F2;
+      --white: #FFFFFF;
+      --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      scroll-behavior: smooth;
+      font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif !important;
+      color: var(--text-dark);
+      background-color: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body { overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; transition: var(--transition); }
+    ul { list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    /* ==========================================================================
+       Light Navbar (Exact Match across all pages)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 16px 0 !important;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      color: var(--ttt-deep-navy);
+      transition: var(--transition);
+    }
+
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; }
+
+    .logo-box {
+      width: 42px !important;
+      height: 42px !important;
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 8px !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px !important;
+      overflow: hidden;
+    }
+
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-text strong { display: block; font-size: 1.05rem !important; font-weight: 700 !important; color: var(--ttt-deep-navy); line-height: 1.2 !important; }
+    .brand-text span { display: block; font-size: 0.76rem !important; color: var(--text-muted); font-weight: 400 !important; }
+
+    .nav-links { display: flex; align-items: center; gap: 32px !important; }
+    .nav-item { position: relative; }
+
+    .nav-link {
+      font-size: 0.95rem !important;
+      font-weight: 500 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 0;
+      color: var(--ttt-deep-navy);
+    }
+
+    .nav-link:hover, .nav-link.active { color: var(--ttt-sky); font-weight: 500 !important; }
+    .nav-link svg { width: 12px; height: 12px; transition: transform 0.25s ease; }
+    .nav-item:hover .nav-link svg { transform: rotate(180deg); }
+
+    .mega-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      width: 520px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 43, 96, 0.14);
+      border: 1px solid var(--border-light);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 1005;
+    }
+
+    .mega-dropdown::before { content: ''; position: absolute; top: -14px; left: 0; width: 100%; height: 14px; }
+    .nav-item:hover .mega-dropdown { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+
+    .dropdown-header { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); }
+    .dropdown-header h4 { font-size: 0.95rem; color: var(--ttt-navy); }
+    .dropdown-header p { font-size: 0.78rem; color: var(--text-muted); }
+
+    .dropdown-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .dropdown-card { padding: 10px 12px; border-radius: 8px; background: #F8FAFC; border: 1px solid transparent; }
+    .dropdown-card:hover { background: var(--sky-10); border-color: var(--ttt-sky); transform: translateX(3px); }
+    .dropdown-card strong { display: block; font-size: 0.86rem; color: var(--ttt-navy); }
+    .dropdown-card span { display: block; font-size: 0.74rem; color: var(--text-muted); }
+    .dropdown-card.full-span { grid-column: span 2; }
+
+    .btn-nav-navy {
+      padding: 10px 26px !important;
+      border-radius: 999px !important;
+      background: var(--ttt-deep-navy);
+      color: var(--white);
+      font-size: 0.92rem !important;
+      font-weight: 600 !important;
+    }
+    .btn-nav-navy:hover { background: var(--ttt-navy); transform: translateY(-1px); }
+
+    /* ==========================================================================
+       Articles Page Header & Search
+       ========================================================================== */
+    .articles-header {
+      padding: 132px 0 28px;
+    }
+
+    .page-title {
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--ttt-deep-navy);
+      margin-bottom: 10px;
+    }
+
+    .search-label {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ttt-deep-navy);
+      margin-bottom: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: #EEF2F6;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ttt-deep-navy);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input::placeholder { color: #94A3B8; }
+    .search-input:focus {
+      background: var(--white);
+      border-color: var(--ttt-sky);
+      box-shadow: 0 0 0 3px rgba(18, 166, 252, 0.14);
+    }
+
+    .btn-search {
+      height: 46px;
+      padding: 0 34px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ttt-sky);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-search:hover {
+      background: var(--ttt-sky-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       Filter Tabs + Category Dropdown
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 4px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover { color: var(--ttt-sky); }
+
+    .tab-btn.active {
+      color: var(--ttt-deep-navy);
+      font-weight: 700;
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2.5px;
+      background: var(--ttt-sky);
+      border-radius: 2px;
+    }
+
+    .category-select {
+      height: 40px;
+      padding: 0 36px 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23002B60' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ttt-deep-navy);
+      cursor: pointer;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .category-select:focus { border-color: var(--ttt-sky); }
+    .category-select.hidden { display: none; }
+
+    /* ==========================================================================
+       Featured Article (Only visible on "ทั้งหมด" tab)
+       ========================================================================== */
+    .featured-article {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
+    .featured-article.hidden { display: none; }
+
+    .featured-img-box {
+      width: 100%;
+      max-width: 520px; /* คุมไม่ให้รูปใหญ่ล้นจอเกินไป */
+      aspect-ratio: 1 / 1;
+      background: var(--navy-10);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .featured-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .featured-label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .featured-title {
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      font-weight: 700;
+      color: var(--ttt-deep-navy);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .featured-meta {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .btn-read-more {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: var(--ttt-sky);
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn-read-more:hover {
+      background: var(--ttt-sky-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       Articles Grid (4 Columns)
+       ========================================================================== */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 20px;
+    }
+
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .article-card:hover { transform: translateY(-4px); }
+
+    .article-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--navy-10);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .article-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ttt-deep-navy);
+      margin-bottom: 6px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .article-card:hover h3 { color: var(--ttt-sky); }
+
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    .article-tag {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Load More Button */
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+      margin-bottom: 24px;
+    }
+
+    .btn-load-more {
+      padding: 12px 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--white);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-load-more:hover {
+      border-color: var(--ttt-sky);
+      color: var(--ttt-sky);
+    }
+
+    .btn-load-more.hidden { display: none; }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .footer {
+      background: var(--ttt-deep-navy);
+      color: var(--white);
+      padding: 56px 0 24px;
+      margin-top: 48px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1.2fr 1.2fr 1fr 1.3fr;
+      gap: 24px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-logo-card {
+      width: 105px;
+      height: 105px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo-card img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .footer h5 { font-size: 0.86rem; font-weight: 700; margin-bottom: 14px; }
+    .footer ul li { margin-bottom: 8px; }
+    .footer ul a, .footer p { font-size: 0.78rem; color: rgba(255, 255, 255, 0.78); line-height: 1.55; }
+    .footer ul a:hover { color: var(--ttt-sky); }
+
+    .social-pills { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+    .social-pill { display: inline-block; padding: 4px 10px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 5px; font-size: 0.74rem; width: fit-content; }
+    .social-pill:hover { background: var(--ttt-sky); border-color: var(--ttt-sky); }
+    .footer-bottom { text-align: center; padding-top: 20px; font-size: 0.74rem; color: rgba(255, 255, 255, 0.55); }
+
+    @media (max-width: 1100px) {
+      .articles-grid { grid-template-columns: repeat(2, 1fr); }
+      .featured-article { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 960px) {
+      .footer-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .filter-tabs { gap: 16px; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Light Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-box">
+          <img src="images/logo.png" alt="TTT" onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=\'color:#01408F;font-size:0.9rem;\'>TT</strong>';">
+        </div>
+        <div class="brand-text">
+          <strong>TTT Brother Co.,Ltd.</strong>
+          <span>บริษัท ทีทีที บราเธอร์ จำกัด</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></div>
+        <div class="nav-item">
+          <a href="products.html" class="nav-link">โปรดักส์ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="mega-dropdown">
+            <div class="dropdown-header"><h4>โปรดักส์ของ TTT (6 ระบบ)</h4><p>เลือกระบบที่ตรงกับธุรกิจของคุณ</p></div>
+            <div class="dropdown-grid">
+              <a href="products.html?item=pmrp" class="dropdown-card"><strong>PMRP</strong><span>ระบบวางแผนการผลิต</span></a>
+              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT Space Ship</strong><span>ระบบจัดการคลังสินค้า</span></a>
+              <a href="products.html?item=hwss" class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดการงานซ่อมบำรุง</span></a>
+              <a href="products.html?item=2hand" class="dropdown-card"><strong>2Hand To You</strong><span>สินค้ามือสองครบวงจร</span></a>
+              <a href="products.html?item=smartclinic" class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
+              <a href="products.html?item=saveyang" class="dropdown-card"><strong>SaveYang</strong><span>ระบบบริหารร้านยาง</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="services.html" class="nav-link">บริการ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+          <div class="mega-dropdown">
+            <div class="dropdown-header"><h4>บริการด้าน IT และ AI</h4><p>โซลูชันครบวงจรสำหรับธุรกิจยุคดิจิทัล</p></div>
+            <div class="dropdown-grid">
+              <a href="services.html?service=consulting" class="dropdown-card"><strong>IT Consulting</strong><span>ให้คำปรึกษาด้านไอที</span></a>
+              <a href="services.html?service=outsource" class="dropdown-card"><strong>IT Outsource</strong><span>จัดหาบุคลากรไอที</span></a>
+              <a href="services.html?service=aisecurity" class="dropdown-card"><strong>AI & Security</strong><span>โซลูชัน AI และความปลอดภัย</span></a>
+              <a href="services.html?service=facerec" class="dropdown-card"><strong>Face Recognition</strong><span>ระบบจดจำใบหน้า</span></a>
+              <a href="services.html?service=cctv" class="dropdown-card"><strong>CCTV</strong><span>ระบบกล้องวงจรปิดอัจฉริยะ</span></a>
+              <a href="services.html?service=rpa" class="dropdown-card"><strong>RPA</strong><span>ระบบอัตโนมัติลดงานซ้ำซ้อน</span></a>
+              <a href="services.html?service=hwsw" class="dropdown-card full-span"><strong>Hardware & Software Solution</strong><span>จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์องค์กร</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item"><a href="case-studies.html" class="nav-link">ผลงาน</a></div>
+        <div class="nav-item"><a href="articles.html" class="nav-link active">บทความ</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">เกี่ยวกับ TTT</a></div>
+        <div class="nav-item"><a href="careers.html" class="nav-link">ร่วมงานกับเรา</a></div>
+      </nav>
+
+      <a href="demo.html" class="btn-nav-navy">นัดหมาย Demo</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Header & Search -->
+    <section class="articles-header">
+      <h1 class="page-title">บทความและความรู้</h1>
+      <div class="search-label">ค้นหาบทความ</div>
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="พิมพ์คำค้นหา">
+        <button type="button" id="searchBtn" class="btn-search">ค้นหา</button>
+      </div>
+
+      <!-- Filter Tabs & Dynamic Sub-Category Dropdown -->
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button type="button" class="tab-btn active" data-category="all">ทั้งหมด</button>
+          <button type="button" class="tab-btn" data-category="TTT Brother">TTT Brother</button>
+          <button type="button" class="tab-btn" data-category="TTT IT NEWs">TTT IT NEWs</button>
+          <button type="button" class="tab-btn" data-category="TTT Product">TTT Product</button>
+        </div>
+        <select id="categorySelect" class="category-select hidden">
+          <option value="all">ทุกหมวดหมู่</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Featured Article (Shows only on "ทั้งหมด" without search) -->
+    <section class="featured-article" id="featuredSection">
+      <div class="featured-img-box">
+        ภาพปกบทความแนะนำ<br>1000×1000 px (1:1)
+      </div>
+      <div>
+        <span class="featured-label">บทความแนะนำ</span>
+        <h2 class="featured-title">[ชื่อบทความแนะนำ]</h2>
+        <p class="featured-meta">[เนื้อหาย่อ] • [วันที่เผยแพร่]</p>
+        <a href="article-detail.html?id=featured" class="btn-read-more">อ่านต่อ</a>
+      </div>
+    </section>
+
+    <!-- Articles Grid (4 Columns) -->
+    <section>
+      <div class="articles-grid" id="articlesGrid"></div>
+      <div class="load-more-wrap">
+        <button type="button" id="loadMoreBtn" class="btn-load-more">ดูบทความเพิ่มเติม</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-card">
+            <img src="images/logo.png" alt="TTT Brother Co., Ltd." onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=\'color:#01408F;font-size:1.8rem;\'>TT</strong><span style=\'color:#002B60;font-size:0.6rem;margin-top:4px;\'>TTT Brother Co.,Ltd.</span>';">
+          </div>
+        </div>
+        <div>
+          <h5>TTT Brother Co., Ltd.</h5>
+          <p>บริษัท ทีทีที บราเธอร์ จำกัด<br>ผู้เชี่ยวชาญด้านระบบบริหารจัดการและบริการด้าน IT Consulting & AI</p>
+          <div class="social-pills">
+            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE: @tttbrother</a>
+            <a href="https://www.tiktok.com/@tttbrother.official" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok: tttbrother.official</a>
+            <a href="https://www.facebook.com/TTTBrother" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook: TTT Brother</a>
+          </div>
+        </div>
+        <div>
+          <h5>โปรดักส์ของ TTT</h5>
+          <ul>
+            <li><a href="products.html?item=pmrp">PMRP — วางแผนการผลิต</a></li>
+            <li><a href="products.html?item=spaceship">TTT Space Ship — คลังสินค้า</a></li>
+            <li><a href="products.html?item=hwss">HWSS — จัดการงานซ่อมบำรุง</a></li>
+            <li><a href="products.html?item=2hand">2Hand To You — สินค้ามือสอง</a></li>
+            <li><a href="products.html?item=smartclinic">SmartClinic — บริหารคลินิก</a></li>
+            <li><a href="products.html?item=saveyang">SaveYang — บริหารร้านยาง</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>บริการ & กลุ่มธุรกิจ</h5>
+          <ul>
+            <li><a href="services.html?service=consulting">IT Consulting</a></li>
+            <li><a href="services.html?service=outsource">IT Outsource</a></li>
+            <li><a href="services.html?service=aisecurity">AI & Security</a></li>
+            <li><a href="services.html?service=facerec">Face Recognition</a></li>
+            <li><a href="services.html?service=cctv">CCTV</a></li>
+            <li><a href="services.html?service=rpa">RPA</a></li>
+            <li><a href="services.html?service=hwsw">Hardware & Software Solution</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>เกี่ยวกับ TTT</h5>
+          <ul>
+            <li><a href="about.html">เกี่ยวกับเรา (About Us)</a></li>
+            <li><a href="case-studies.html">ผลงาน</a></li>
+            <li><a href="articles.html">บทความ</a></li>
+            <li><a href="careers.html">ร่วมงานกับเรา</a></li>
+            <li><a href="demo.html">ติดต่อเรา / นัดหมาย Demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>ที่ตั้งสำนักงาน</h5>
+          <p>
+            711/1-3 ถ.ประชาราษฎร์สาย 1 แขวงบางซื่อ เขตบางซื่อ กทม. 10800<br><br>
+            โทร: 085-818-8910<br>
+            อีเมล: n.teewin@tttbrother.com
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">© TTT Brother Co., Ltd. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // กำหนดหมวดหมู่ย่อยของแต่ละแท็บหลัก (แท็บไหนไม่มี ให้ใส่ [] จะได้ซ่อน Dropdown อัตโนมัติ)
+    const SUB_CATEGORIES = {
+      'all': [],
+      'TTT Brother': ['TTT Sport day', 'TTT Outing', 'TTT Organization'],
+      'TTT IT NEWs': [],
+      'TTT Product': ['PMRP', 'TTT Space Ship', 'HWSS', '2Hand To You', 'SmartClinic', 'SaveYang']
+    };
+
+    // ข้อมูลบทความ — ใส่ชื่อไฟล์รูปจริงที่ช่อง image: 'images/...' ได้เลย
+    const ARTICLES = [
+      { id: '1', title: 'บรรยากาศงาน TTT Sport Day 2026', category: 'TTT Brother', date: '10 ธ.ค. 2026', tag: 'TTT Sport day', image: '' },
+      { id: '2', title: 'อัปเดตเทรนด์ AI และความปลอดภัยไซเบอร์', category: 'TTT IT NEWs', date: '8 ธ.ค. 2026', tag: 'IT News', image: '' },
+      { id: '3', title: 'รู้จักระบบวางแผนการผลิต PMRP', category: 'TTT Product', date: '5 ธ.ค. 2026', tag: 'PMRP', image: '' },
+      { id: '4', title: 'ทำไมธุรกิจยุคใหม่ถึงควรใช้ RPA', category: 'TTT IT NEWs', date: '2 ธ.ค. 2026', tag: 'IT News', image: '' },
+      { id: '5', title: 'ทริป TTT Outing ประจำปี', category: 'TTT Brother', date: '28 พ.ย. 2026', tag: 'TTT Outing', image: '' },
+      { id: '6', title: 'เทคโนโลยี Face Recognition ในองค์กร', category: 'TTT IT NEWs', date: '25 พ.ย. 2026', tag: 'IT News', image: '' },
+      { id: '7', title: 'จัดการคลังสินค้าให้แม่นยำด้วย TTT Space Ship', category: 'TTT Product', date: '20 พ.ย. 2026', tag: 'TTT Space Ship', image: '' },
+      { id: '8', title: 'วัฒนธรรมองค์กรและการทำงานของ TTT', category: 'TTT Brother', date: '15 พ.ย. 2026', tag: 'TTT Organization', image: '' },
+      // บทความเพิ่มเติมเมื่อกดปุ่ม "ดูบทความเพิ่มเติม"
+      { id: '9', title: 'ฟีเจอร์ใหม่ระบบซ่อมบำรุง HWSS', category: 'TTT Product', date: '10 พ.ย. 2026', tag: 'HWSS', image: '' },
+      { id: '10', title: 'เริ่มต้นขายสินค้ามือสองกับ 2Hand To You', category: 'TTT Product', date: '5 พ.ย. 2026', tag: '2Hand To You', image: '' },
+      { id: '11', title: 'บริหารคลินิกครบวงจรด้วย SmartClinic', category: 'TTT Product', date: '1 พ.ย. 2026', tag: 'SmartClinic', image: '' },
+      { id: '12', title: 'เพิ่มยอดขายร้านยางด้วยระบบ SaveYang', category: 'TTT Product', date: '28 ต.ค. 2026', tag: 'SaveYang', image: '' }
+    ];
+
+    const grid = document.getElementById('articlesGrid');
+    const featuredSection = document.getElementById('featuredSection');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const categorySelect = document.getElementById('categorySelect');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+    let currentCategory = 'all';
+    let currentSubCategory = 'all';
+    let currentQuery = '';
+    let visibleCount = 8;
+
+    function updateSubCategoryDropdown(cat) {
+      const subs = SUB_CATEGORIES[cat] || [];
+      if (subs.length === 0) {
+        categorySelect.classList.add('hidden');
+        categorySelect.innerHTML = '<option value="all">ทุกหมวดหมู่</option>';
+      } else {
+        categorySelect.classList.remove('hidden');
+        categorySelect.innerHTML =
+          '<option value="all">ทุกหมวดหมู่</option>' +
+          subs.map(sub => `<option value="${sub}">${sub}</option>`).join('');
+      }
+      currentSubCategory = 'all';
+      categorySelect.value = 'all';
+    }
+
+    function renderArticles() {
+      const q = currentQuery.trim().toLowerCase();
+
+      // แสดงบทความแนะนำเฉพาะแท็บ "ทั้งหมด" และตอนที่ไม่ได้พิมพ์ค้นหา
+      const showFeatured = currentCategory === 'all' && q === '';
+      featuredSection.classList.toggle('hidden', !showFeatured);
+
+      // กรองบทความตามแท็บหลัก + หมวดหมู่ย่อย + คำค้นหา
+      const filtered = ARTICLES.filter(item => {
+        const matchCat = currentCategory === 'all' || item.category === currentCategory;
+        const matchSub = currentSubCategory === 'all' || item.tag === currentSubCategory;
+        const matchQuery = q === '' ||
+          item.title.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.tag.toLowerCase().includes(q);
+        return matchCat && matchSub && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-state">ไม่พบบทความในหมวดหมู่นี้</div>';
+        loadMoreBtn.classList.add('hidden');
+        return;
+      }
+
+      const toShow = filtered.slice(0, visibleCount);
+      grid.innerHTML = toShow.map(item => `
+        <a href="article-detail.html?id=${item.id}" class="article-card">
+          <div class="article-thumb">
+            ${item.image ? `<img src="${item.image}" alt="${item.title}">` : 'ภาพปกบทความ<br>1000×1000 px (1:1)'}
+          </div>
+          <h3>${item.title}</h3>
+          <div class="article-meta-row">
+            <span>${item.category} • ${item.date}</span>
+            <span class="article-tag">${item.tag}</span>
+          </div>
+        </a>
+      `).join('');
+
+      loadMoreBtn.classList.toggle('hidden', visibleCount >= filtered.length);
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      visibleCount = 8;
+      tabButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.category === cat));
+      updateSubCategoryDropdown(cat);
+      renderArticles();
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => setCategory(btn.dataset.category));
+    });
+
+    categorySelect.addEventListener('change', (e) => {
+      const selected = e.target.value;
+
+      // ถ้าเลือก TTT Organization ให้เด้งไปหน้าเนื้อหาทันที
+      if (selected === 'TTT Organization') {
+        window.location.href = 'article-detail.html?id=8';
+        return;
+      }
+
+      currentSubCategory = selected;
+      visibleCount = 8;
+      renderArticles();
+    });
+
+    searchBtn.addEventListener('click', () => {
+      currentQuery = searchInput.value;
+      visibleCount = 8;
+      renderArticles();
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        currentQuery = searchInput.value;
+        visibleCount = 8;
+        renderArticles();
+      }
+    });
+
+    loadMoreBtn.addEventListener('click', () => {
+      visibleCount += 4;
+      renderArticles();
+    });
+
+    // อ่านค่า ?cat=... และ ?sub=... จาก URL (เวลากดย้อนกลับมาจาก Breadcrumb)
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialCat = urlParams.get('cat') || 'all';
+    const initialSub = urlParams.get('sub') || 'all';
+
+    setCategory(initialCat);
+    if (initialSub !== 'all' && SUB_CATEGORIES[initialCat]?.includes(initialSub)) {
+      currentSubCategory = initialSub;
+      categorySelect.value = initialSub;
+      renderArticles();
+    }
+  </script>
+</body>
+</html>
