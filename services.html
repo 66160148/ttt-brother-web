@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บริการด้าน IT และ AI | TTT Brother Co., Ltd.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .service-hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+
+    .grid-4-problems {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .problem-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .deliverable-card {
+      background: #EDF3FA;
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: var(--transition);
+    }
+
+    .deliverable-card:hover {
+      background: var(--sky-100);
+      transform: translateY(-3px);
+    }
+
+    .check-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--navy-900);
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .audience-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .other-services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    /* บังคับขนาด น้ำหนักฟอนต์ และความคมชัดของ Navbar ให้เท่ากันทุกหน้า */
+    html,
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .navbar {
+      padding: 16px 0 !important;
+    }
+
+    .navbar .logo-box,
+    .navbar .logo-white-box {
+      width: 42px !important;
+      height: 42px !important;
+      padding: 4px !important;
+      border-radius: 8px !important;
+    }
+
+    .navbar .brand-text strong {
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      line-height: 1.2 !important;
+    }
+
+    .navbar .brand-text span {
+      font-size: 0.76rem !important;
+      font-weight: 400 !important;
+    }
+
+    .navbar .nav-links {
+      gap: 32px !important;
+    }
+
+    .navbar .nav-link {
+      font-size: 0.95rem !important;
+      font-weight: 500 !important;
+      /* บังคับความหนาเท่ากันทุกเมนู */
+    }
+
+    .navbar .nav-link.active,
+    .navbar .nav-link:hover {
+      font-weight: 500 !important;
+      /* ไม่ให้เมนูที่เลือกอยู่หนาโดดกว่าเพื่อน */
+    }
+
+    .navbar .btn-nav-demo,
+    .navbar .btn-nav-navy {
+      padding: 10px 26px !important;
+      font-size: 0.92rem !important;
+      font-weight: 600 !important;
+      border-radius: 999px !important;
+    }
+
+    @media (max-width: 960px) {
+
+      .service-hero-split,
+      .deliverables-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4-problems {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .audience-grid,
+      .other-services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Light Navbar -->
+  <header class="navbar navbar-light">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="images/logo.png" alt="TTT Brother Logo" style="height: 40px; width: auto; border-radius: 6px;">
+        <div class="brand-text">
+          <strong>TTT Brother Co.,Ltd.</strong>
+          <span>บริษัท ทีทีที บราเธอร์ จำกัด</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></div>
+        <div class="nav-item has-dropdown">
+          <a href="products.html" class="nav-link">โปรดักส์ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M6 9l6 6 6-6" />
+            </svg></a>
+          <div class="mega-dropdown">
+            <div class="dropdown-header">
+              <h4>โปรดักส์ของ TTT (6 ระบบ)</h4>
+              <p>เลือกระบบที่ตรงกับธุรกิจของคุณ</p>
+            </div>
+            <div class="dropdown-grid">
+              <a href="products.html?item=pmrp"
+                class="dropdown-card"><strong>PMRP</strong><span>ระบบวางแผนการผลิต</span></a>
+              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT Space
+                  Ship</strong><span>ระบบจัดการคลังสินค้า</span></a>
+              <a href="products.html?item=hwss"
+                class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดการงานซ่อมบำรุง</span></a>
+              <a href="products.html?item=2hand" class="dropdown-card"><strong>2Hand To
+                  You</strong><span>สินค้ามือสองครบวงจร</span></a>
+              <a href="products.html?item=smartclinic"
+                class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
+              <a href="products.html?item=saveyang"
+                class="dropdown-card"><strong>SaveYang</strong><span>ระบบบริหารร้านยาง</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item has-dropdown">
+          <a href="services.html" class="nav-link active">บริการ <svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6" />
+            </svg></a>
+          <div class="mega-dropdown">
+            <div class="dropdown-header">
+              <h4>บริการด้าน IT และ AI</h4>
+              <p>โซลูชันครบวงจรสำหรับธุรกิจยุคดิจิทัล</p>
+            </div>
+            <div class="dropdown-grid">
+              <a href="services.html?service=consulting" class="dropdown-card"><strong>IT
+                  Consulting</strong><span>ให้คำปรึกษาด้านไอที</span></a>
+              <a href="services.html?service=outsource" class="dropdown-card"><strong>IT
+                  Outsource</strong><span>จัดหาบุคลากรไอที</span></a>
+              <a href="services.html?service=aisecurity" class="dropdown-card"><strong>AI &
+                  Security</strong><span>โซลูชัน AI และความปลอดภัย</span></a>
+              <a href="services.html?service=facerec" class="dropdown-card"><strong>Face
+                  Recognition</strong><span>ระบบจดจำใบหน้า</span></a>
+              <a href="services.html?service=cctv"
+                class="dropdown-card"><strong>CCTV</strong><span>ระบบกล้องวงจรปิดอัจฉริยะ</span></a>
+              <a href="services.html?service=rpa"
+                class="dropdown-card"><strong>RPA</strong><span>ระบบอัตโนมัติลดงานซ้ำซ้อน</span></a>
+              <a href="services.html?service=hwsw" class="dropdown-card full-span"><strong>Hardware & Software
+                  Solution</strong><span>จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์องค์กร</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item"><a href="case-studies.html" class="nav-link">ผลงาน</a></div>
+        <div class="nav-item"><a href="article.html" class="nav-link">บทความ</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">เกี่ยวกับ TTT</a></div>
+        <div class="nav-item"><a href="careers.html" class="nav-link">ร่วมงานกับเรา</a></div>
+      </nav>
+      <div class="nav-cta"><a href="demo.html" class="btn btn-navy">นัดหมาย Demo</a></div>
+      <button class="mobile-menu-btn" aria-label="เปิดเมนู">☰</button>
+    </div>
+  </header>
+
+  <!-- Subpage Hero -->
+  <section class="hero-subpage">
+    <div class="container">
+      <span class="section-eyebrow" style="color: var(--slate-700);">บริการของ TTT Brother</span>
+      <h1 class="section-title" style="font-size: 2.35rem;">IT และ AI ที่ช่วยให้ธุรกิจเดินหน้าได้เร็วขึ้น</h1>
+      <p class="section-subtitle" style="margin: 0 auto 24px;">ตั้งแต่ที่ปรึกษา งานดูแลระบบ ไปจนถึง AI และความปลอดภัย
+        เลือกบริการที่ตรงกับธุรกิจของคุณ</p>
+      <a href="demo.html" class="btn btn-primary">ขอรับคำปรึกษา</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Service Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="tab-pill active" data-service-tab="consulting">IT Consulting</button>
+      <button class="tab-pill" data-service-tab="outsource">IT Outsource</button>
+      <button class="tab-pill" data-service-tab="aisecurity">AI & Security</button>
+      <button class="tab-pill" data-service-tab="facerec">Face Recognition</button>
+      <button class="tab-pill" data-service-tab="cctv">CCTV</button>
+      <button class="tab-pill" data-service-tab="rpa">RPA</button>
+      <button class="tab-pill" data-service-tab="hwsw">Hardware & Software Solution</button>
+    </div>
+
+    <!-- Active Service Hero -->
+    <section class="service-hero-split reveal">
+      <div>
+        <span id="srv-eyebrow" class="section-eyebrow">บริการให้คำปรึกษาด้านเทคโนโลยีสารสนเทศ</span>
+        <h2 id="srv-title" style="font-size: 2.4rem; color: var(--navy-900); margin-bottom: 14px;">IT Consulting</h2>
+        <p id="srv-desc" style="color: var(--slate-500); line-height: 1.75;">
+          วางกลยุทธ์ด้านดิจิทัล ออกแบบสถาปัตยกรรมระบบ และวิเคราะห์กระบวนการทำงาน (Workflow) โดยทีมผู้เชี่ยวชาญ
+          เพื่อช่วยให้องค์กรลงทุนด้านเทคโนโลยีได้อย่างคุ้มค่าและตรงจุด
+        </p>
+      </div>
+      <div id="srv-img" class="img-placeholder" style="height: 330px;">
+        ภาพหน้าจอ/งานให้คำปรึกษา IT Consulting (650×350)
+      </div>
+    </section>
+
+    <!-- Problems Solved -->
+    <section class="section-sm reveal">
+      <h3 class="section-title">ปัญหาที่บริการช่วยแก้ไข</h3>
+      <div class="grid-4-problems">
+        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
+          <div class="problem-badge">1</div>
+          <h4 style="font-size:1.05rem; margin-bottom:6px;">กระบวนการทำงานซ้ำซ้อน</h4>
+          <p style="font-size:0.84rem; color:var(--slate-500);">
+            ลดขั้นตอนงานเอกสารและเชื่อมต่อระบบงานที่กระจัดกระจายให้เป็นหนึ่งเดียว</p>
+        </div>
+        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
+          <div class="problem-badge">2</div>
+          <h4 style="font-size:1.05rem; margin-bottom:6px;">ลงทุนเทคโนโลยีไม่ตรงจุด</h4>
+          <p style="font-size:0.84rem; color:var(--slate-500);">
+            ช่วยประเมินและเลือกซอฟต์แวร์หรือฮาร์ดแวร์ที่เหมาะสมกับงบประมาณจริง</p>
+        </div>
+        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
+          <div class="problem-badge">3</div>
+          <h4 style="font-size:1.05rem; margin-bottom:6px;">ขาดแคลนทีมผู้เชี่ยวชาญ</h4>
+          <p style="font-size:0.84rem; color:var(--slate-500);">
+            มีทีมวิศวกรและที่ปรึกษาคอยวางโครงสร้างระบบและถ่ายทอดองค์ความรู้</p>
+        </div>
+        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
+          <div class="problem-badge">4</div>
+          <h4 style="font-size:1.05rem; margin-bottom:6px;">ความปลอดภัยของข้อมูลองค์กร</h4>
+          <p style="font-size:0.84rem; color:var(--slate-500);">ยกระดับมาตรฐาน Cyber Security
+            ป้องกันความเสี่ยงข้อมูลรั่วไหล</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What You Will Get -->
+    <section class="section-sm reveal">
+      <h3 class="section-title">สิ่งที่คุณจะได้รับ</h3>
+      <div class="deliverables-grid">
+        <div class="deliverable-card">
+          <div class="check-circle">✓</div>
+          <div>
+            <h4 style="font-size:1.05rem; margin-bottom:4px;">วิเคราะห์ระบบและกระบวนการทำงานปัจจุบัน</h4>
+            <p style="font-size:0.85rem; color:var(--slate-500);">สำรวจ Pain Point
+              เชิงลึกและจัดทำแผนผังกระบวนการทำงานใหม่ที่มีประสิทธิภาพกว่าเดิม</p>
+          </div>
+        </div>
+        <div class="deliverable-card">
+          <div class="check-circle">✓</div>
+          <div>
+            <h4 style="font-size:1.05rem; margin-bottom:4px;">ออกแบบสถาปัตยกรรมระบบ (System Architecture)</h4>
+            <p style="font-size:0.85rem; color:var(--slate-500);">วางโครงสร้างซอฟต์แวร์ ฐานข้อมูล
+              และความปลอดภัยที่รองรับการขยายตัวในอนาคต</p>
+          </div>
+        </div>
+        <div class="deliverable-card">
+          <div class="check-circle">✓</div>
+          <div>
+            <h4 style="font-size:1.05rem; margin-bottom:4px;">แผนการดำเนินงานและงบประมาณชัดเจน</h4>
+            <p style="font-size:0.85rem; color:var(--slate-500);">จัดทำ Roadmap
+              การเปลี่ยนผ่านสู่ดิจิทัลเป็นระยะพร้อมประเมินความคุ้มค่า</p>
+          </div>
+        </div>
+        <div class="deliverable-card">
+          <div class="check-circle">✓</div>
+          <div>
+            <h4 style="font-size:1.05rem; margin-bottom:4px;">การฝึกอบรมและดูแลหลังส่งมอบ</h4>
+            <p style="font-size:0.85rem; color:var(--slate-500);">
+              ให้คำปรึกษาทีมงานภายในองค์กรเพื่อให้ใช้งานระบบได้อย่างเต็มศักยภาพ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="section-sm reveal">
+      <h3 class="section-title">บริการนี้เหมาะสมกับใคร</h3>
+      <div class="audience-grid">
+        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
+          <div class="audience-badge">1</div>
+          <h4 style="font-size:1.1rem; margin-bottom:6px;">ธุรกิจ SME ที่กำลังขยายตัว</h4>
+          <p style="font-size:0.85rem; color:var(--slate-500);">เหมาะเมื่อ:
+            ต้องการเปลี่ยนจากการทำงานบนไฟล์เอกสารสู่ระบบดิจิทัลมาตรฐาน</p>
+        </div>
+        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
+          <div class="audience-badge">2</div>
+          <h4 style="font-size:1.1rem; margin-bottom:6px;">โรงงานผลิตและธุรกิจคลังสินค้า</h4>
+          <p style="font-size:0.85rem; color:var(--slate-500);">เหมาะเมื่อ: ต้องการเชื่อมต่อข้อมูลการผลิต สต็อก
+            และการขนส่งแบบอัตโนมัติ</p>
+        </div>
+        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
+          <div class="audience-badge">3</div>
+          <h4 style="font-size:1.1rem; margin-bottom:6px;">องค์กรขนาดกลางถึงใหญ่</h4>
+          <p style="font-size:0.85rem; color:var(--slate-500);">เหมาะเมื่อ: ต้องการนำ AI, RPA หรือระบบ Security
+            เข้ามาเพิ่มขีดความสามารถการแข่งขัน</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other Services -->
+    <section class="section reveal">
+      <h3 class="section-title">บริการอื่นของ TTT Brother</h3>
+      <div class="other-services-grid">
+        <a href="services.html?service=outsource" class="card-hover" style="padding:20px;">
+          <h4 style="font-size:1.05rem; margin-bottom:6px;">IT Outsource</h4>
+          <p style="font-size:0.82rem; color:var(--slate-500); margin-bottom:14px;">จัดหาบุคลากรไอทีมืออาชีพ</p>
+          <span style="font-size:0.82rem; font-weight:600; color:var(--blue-500);">ดูรายละเอียด →</span>
+        </a>
+        <a href="services.html?service=aisecurity" class="card-hover" style="padding:20px;">
+          <h4 style="font-size:1.05rem; margin-bottom:6px;">AI & Security</h4>
+          <p style="font-size:0.82rem; color:var(--slate-500); margin-bottom:14px;">โซลูชัน AI และความปลอดภัย</p>
+          <span style="font-size:0.82rem; font-weight:600; color:var(--blue-500);">ดูรายละเอียด →</span>
+        </a>
+        <a href="services.html?service=facerec" class="card-hover" style="padding:20px;">
+          <h4 style="font-size:1.05rem; margin-bottom:6px;">Face Recognition</h4>
+          <p style="font-size:0.82rem; color:var(--slate-500); margin-bottom:14px;">ระบบจดจำใบหน้าอัจฉริยะ</p>
+          <span style="font-size:0.82rem; font-weight:600; color:var(--blue-500);">ดูรายละเอียด →</span>
+        </a>
+        <a href="services.html?service=cctv" class="card-hover" style="padding:20px;">
+          <h4 style="font-size:1.05rem; margin-bottom:6px;">CCTV</h4>
+          <p style="font-size:0.82rem; color:var(--slate-500); margin-bottom:14px;">ระบบกล้องวงจรปิดอัจฉริยะ</p>
+          <span style="font-size:0.82rem; font-weight:600; color:var(--blue-500);">ดูรายละเอียด →</span>
+        </a>
+        <a href="services.html?service=rpa" class="card-hover" style="padding:20px;">
+          <h4 style="font-size:1.05rem; margin-bottom:6px;">RPA</h4>
+          <p style="font-size:0.82rem; color:var(--slate-500); margin-bottom:14px;">ระบบอัตโนมัติลดงานซ้ำซ้อน</p>
+          <span style="font-size:0.82rem; font-weight:600; color:var(--blue-500);">ดูรายละเอียด →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-box">TT<span>TTT Brother Co.,Ltd.</span></div>
+        </div>
+        <div>
+          <h5>TTT Brother Co., Ltd.</h5>
+          <p>บริษัท ทีทีที บราเธอร์ จำกัด<br>ผู้เชี่ยวชาญด้านระบบบริหารจัดการและบริการด้าน IT Consulting & AI</p>
+          <div class="social-pills">
+            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE: @tttbrother</a>
+            <a href="https://www.tiktok.com/@tttbrother.official" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok: tttbrother.official</a>
+            <a href="https://www.facebook.com/TTTBrother" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook: TTT Brother</a>
+          </div>
+        </div>
+        <div>
+          <h5>โปรดักส์ของ TTT</h5>
+          <ul>
+            <li><a href="products.html?item=pmrp">PMRP — วางแผนการผลิต</a></li>
+            <li><a href="products.html?item=spaceship">TTT Space Ship — คลังสินค้า</a></li>
+            <li><a href="products.html?item=hwss">HWSS — จัดการงานซ่อมบำรุง</a></li>
+            <li><a href="products.html?item=2hand">2Hand To You — สินค้ามือสอง</a></li>
+            <li><a href="products.html?item=smartclinic">SmartClinic — บริหารคลินิก</a></li>
+            <li><a href="products.html?item=saveyang">SaveYang — บริหารร้านยาง</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>บริการ & กลุ่มธุรกิจ</h5>
+          <ul>
+            <li><a href="services.html?service=consulting">IT Consulting</a></li>
+            <li><a href="services.html?service=outsource">IT Outsource</a></li>
+            <li><a href="services.html?service=aisecurity">AI & Security</a></li>
+            <li><a href="services.html?service=facerec">Face Recognition</a></li>
+            <li><a href="services.html?service=cctv">CCTV</a></li>
+            <li><a href="services.html?service=rpa">RPA</a></li>
+            <li><a href="services.html?service=hwsw">Hardware & Software Solution</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>เกี่ยวกับ TTT</h5>
+          <ul>
+            <li><a href="about.html">เกี่ยวกับเรา (About Us)</a></li>
+            <li><a href="case-studies.html">ผลงาน</a></li>
+            <li><a href="articles.html">บทความ</a></li>
+            <li><a href="careers.html">ร่วมงานกับเรา</a></li>
+            <li><a href="demo.html">ติดต่อเรา / นัดหมาย Demo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>ที่ตั้งสำนักงาน</h5>
+          <p>711/1-3 ถ.ประชาราษฎร์สาย 1 แขวงบางซื่อ เขตบางซื่อ กทม. 10800<br><br>
+            โทร: 085-818-8910<br>
+            อีเมล: n.teewin@tttbrother.com
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">© TTT Brother Co., Ltd. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Demo Modal -->
+  <div id="demoModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close">&times;</button>
+      <span class="section-eyebrow">TTT Brother Demo & Consultation</span>
+      <h3 style="font-size:1.45rem; color:var(--navy-900); margin-bottom:8px;">นัดหมาย Demo หรือขอคำปรึกษา</h3>
+      <form id="demoForm">
+        <div class="form-group"><label>ชื่อ - นามสกุล *</label><input type="text" class="form-control" required></div>
+        <div class="form-group"><label>เบอร์โทรศัพท์ / LINE ID *</label><input type="text" class="form-control"
+            required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">ยืนยันการนัดหมาย Demo</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
