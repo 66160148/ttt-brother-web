@@ -300,13 +300,11 @@
     .navbar .nav-link {
       font-size: 0.95rem !important;
       font-weight: 500 !important;
-      /* บังคับความหนาเท่ากันทุกเมนู */
     }
 
     .navbar .nav-link.active,
     .navbar .nav-link:hover {
       font-weight: 500 !important;
-      /* ไม่ให้เมนูที่เลือกอยู่หนาโดดกว่าเพื่อน */
     }
 
     .navbar .btn-nav-demo,
@@ -359,10 +357,8 @@
     }
 
     .info-block h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 6px;
+      margin-bottom: 14px;
+      color: #ffffff;
     }
 
     .info-block p,
@@ -375,6 +371,36 @@
 
     .info-block a:hover {
       color: var(--ttt-sky);
+    }
+
+    /* สไตล์ปุ่มช่องทางออนไลน์ ในกล่องข้อมูลบริษัท (ด้านซ้าย) แยกไม่ให้ตีกับ Footer */
+    .company-info-card .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .company-info-card .social-list .social-pill,
+    .company-info-card .social-list .social-pill:visited {
+      display: block;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      transition: all 0.2s ease;
+    }
+
+    .company-info-card .social-list .social-pill:hover {
+      background-color: var(--ttt-sky);
+      border-color: var(--ttt-sky);
+      color: #ffffff;
+      transform: translateY(-2px);
     }
 
     /* Right Form */
@@ -542,25 +568,27 @@
       color: var(--ttt-sky);
     }
 
-    .social-pills {
+    .footer .social-pills {
       display: flex;
       flex-direction: column;
       gap: 6px;
       margin-top: 12px;
     }
 
-    .social-pill {
+    .footer .social-pill {
       display: inline-block;
       padding: 4px 10px;
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 5px;
       font-size: 0.74rem;
       width: fit-content;
+      color: rgba(255, 255, 255, 0.85);
     }
 
-    .social-pill:hover {
+    .footer .social-pill:hover {
       background: var(--ttt-sky);
       border-color: var(--ttt-sky);
+      color: #ffffff;
     }
 
     .footer-bottom {
@@ -750,9 +778,18 @@
 
         <div class="info-block">
           <h3>ช่องทางออนไลน์</h3>
-          <p>LINE: @tttbrother</p>
-          <p>Facebook: TTT Brother</p>
-          <p>TikTok: tttbrother.official</p>
+          <div class="social-list">
+            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">
+              LINE: @tttbrother
+            </a>
+            <a href="https://www.tiktok.com/@tttbrother.official" target="_blank" rel="noopener noreferrer"
+              class="social-pill">
+              TikTok: tttbrother.official
+            </a>
+            <a href="https://www.facebook.com/TTTBrother" target="_blank" rel="noopener noreferrer" class="social-pill">
+              Facebook: TTT Brother
+            </a>
+          </div>
         </div>
       </aside>
 
@@ -845,9 +882,12 @@
           <h5>TTT Brother Co., Ltd.</h5>
           <p>บริษัท ทีทีที บราเธอร์ จำกัด<br>ผู้เชี่ยวชาญด้านระบบบริหารจัดการและบริการด้าน IT Consulting & AI</p>
           <div class="social-pills">
-            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE: @tttbrother</a>
-            <a href="https://www.tiktok.com/@tttbrother.official" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok: tttbrother.official</a>
-            <a href="https://www.facebook.com/TTTBrother" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook: TTT Brother</a>
+            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE:
+              @tttbrother</a>
+            <a href="https://www.tiktok.com/@tttbrother.official" target="_blank" rel="noopener noreferrer"
+              class="social-pill">TikTok: tttbrother.official</a>
+            <a href="https://www.facebook.com/TTTBrother" target="_blank" rel="noopener noreferrer"
+              class="social-pill">Facebook: TTT Brother</a>
           </div>
         </div>
         <div>
