@@ -943,6 +943,37 @@
   <script>
     // ข้อมูลบทความแต่ละชิ้น (id ตรงกับหน้า articles.html)
     const ARTICLE_DETAILS = {
+      // === Featured Article (AI Agent / Agent Washing) ===
+      'featured': {
+        layout: 'news',
+        category: 'TTT IT NEWs',
+        tag: 'IT News',
+        title: 'AI Agent จริง หรือแค่เปลี่ยนชื่อระบบเดิมให้ดูฉลาดขึ้น?',
+        published: '21 ธ.ค. 2026',
+        image: 'images/image1.jpg',
+        bullets: [
+          'ระวังปรากฏการณ์ “Agent Washing” ที่ผู้ขายนำระบบ Automation หรือ Chatbot เดิมมาเปลี่ยนชื่อเป็น AI Agent',
+          'Gartner เตือนว่าระบบส่วนใหญ่ยังไม่สามารถวางแผน Supply Chain แบบอัตโนมัติครบวงจรได้จริงก่อนปี 2027',
+          'ควรเริ่มนำ AI Agent ไปใช้กับงานที่มีขอบเขตชัดเจน ความเสี่ยงต่ำ มีข้อมูลพร้อม และวัดผลลัพธ์ได้จริงก่อนขยายผล'
+        ],
+        body: `
+          <p style="margin-bottom: 14px;">
+            ก่อนลงทุนซื้อระบบที่บอกว่ามี AI Agent อย่าเพิ่งตัดสินใจจากคำโฆษณา! ควรถาม <strong>5 คำถามสำคัญนี้</strong> ก่อนตัดสินใจ:
+          </p>
+          <ol style="padding-left: 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px;">
+            <li><strong>ทำงานได้จริงแค่ไหน?</strong> แค่ตอบคำถามหรือวิเคราะห์วางแผนได้จริง</li>
+            <li><strong>ใครควบคุมและตรวจสอบการตัดสินใจ?</strong> มีขั้นตอนให้มนุษย์ตรวจสอบและย้อนดูประวัติได้หรือไม่</li>
+            <li><strong>ข้อมูลเชื่อมโยงพร้อมใช้งานหรือยัง?</strong> ข้อมูลการผลิต สต็อก และจัดซื้อเชื่อมโยงกันเพียงพอหรือไม่</li>
+            <li><strong>ทำงานร่วมกับระบบเดิมได้อย่างไร?</strong> เชื่อมต่อกับระบบ ERP, MES หรือระบบเดิมได้หรือไม่</li>
+            <li><strong>วัดผลลัพธ์ทางธุรกิจได้จริงไหม?</strong> เช่น ลดเวลา ลดต้นทุน หรือลดข้อผิดพลาดได้จริงไหม</li>
+          </ol>
+          <p>
+            เพราะ AI ที่ดีไม่ใช่แค่ตอบคำถามเก่ง แต่ต้องช่วยให้ธุรกิจตัดสินใจและทำงานได้ดีขึ้นจริง
+          </p>
+        `,
+        tags: ['AI Agent', 'Agent Washing', 'Gartner', 'Supply Chain Planning', 'TTT IT NEWs']
+      },
+
       // === TTT Brother (Sport Day / Outing / Organization) ===
       '1': {
         layout: 'event',
@@ -1144,8 +1175,15 @@
       document.getElementById('newsTitle').textContent = data.title;
       document.getElementById('newsPublished').textContent = `เผยแพร่เมื่อ ${data.published}`;
       document.getElementById('newsBullets').innerHTML = data.bullets.map(b => `<li>${b}</li>`).join('');
-      document.getElementById('newsBody').textContent = data.body;
+      document.getElementById('newsBody').innerHTML = data.body;
       document.getElementById('newsTags').innerHTML = data.tags.map(t => `<span class="news-tag-pill">${t}</span>`).join('');
+
+      const newsImgBox = document.getElementById('newsInfographic');
+      if (data.image) {
+        newsImgBox.innerHTML = `<img src="${data.image}" alt="${data.title}">`;
+      } else {
+        newsImgBox.innerHTML = 'ภาพประกอบบทความ<br>1000×1000 px (1:1)';
+      }
     } else {
       eventLayout.classList.remove('hidden');
       breadcrumb.innerHTML = `
