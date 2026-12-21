@@ -277,3 +277,31 @@
   background-color: #12A6FC;
   border-radius: 2px;
 }
+
+/* แก้กล่องอัปโหลดเรซูเม่หน้า apply.html บนมือถือไม่ให้บีบ/ทับข้อความ */
+@media (max-width: 768px) {
+  .file-dropzone,
+  .upload-box,
+  .dropzone {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 160px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 24px 16px !important;
+    box-sizing: border-box !important;
+    margin: 16px 0 !important;
+    word-break: break-word !important;
+  }
+
+  .form-grid,
+  .form-row {
+    grid-template-columns: 1fr !important;
+    flex-direction: column !important;
+  }
+}
