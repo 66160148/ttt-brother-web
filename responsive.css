@@ -95,6 +95,7 @@
    Tablet & Mobile Breakpoints (<= 960px & <= 768px)
    ========================================================================== */
 @media (max-width: 960px) {
+
   .navbar .nav-links,
   .navbar .btn-nav-demo,
   .navbar .btn-nav-navy,
@@ -108,21 +109,26 @@
 }
 
 @media (max-width: 768px) {
+
   /* Navbar พอดีจอไม่ล้น */
   .navbar {
     padding: 12px 0 !important;
   }
+
   .navbar .brand-text strong {
     font-size: 0.95rem !important;
   }
+
   .navbar .brand-text span {
     font-size: 0.68rem !important;
   }
+
   .navbar .logo-box,
   .navbar .logo-white-box {
     width: 36px !important;
     height: 36px !important;
   }
+
   .mobile-nav-drawer {
     top: 66px;
     max-height: calc(100vh - 66px);
@@ -133,22 +139,27 @@
     min-height: auto !important;
     padding: 118px 0 64px !important;
   }
+
   .hero-title {
     font-size: 1.75rem !important;
   }
+
   .hero-subtitle {
     font-size: 0.92rem !important;
   }
+
   .articles-header,
   .demo-page-header,
   .page-top,
   .apply-header {
     padding-top: 96px !important;
   }
+
   .career-hero,
   .hero-subpage {
     padding: 104px 0 36px !important;
   }
+
   .about-hero {
     padding: 100px 0 32px !important;
     gap: 28px !important;
@@ -164,9 +175,11 @@
     width: 100%;
     padding-bottom: 6px;
   }
+
   .filter-tabs::-webkit-scrollbar {
     display: none;
   }
+
   .filter-tabs .tab-btn,
   .filter-tabs .tab-pill {
     white-space: nowrap;
@@ -178,6 +191,7 @@
     flex-direction: column !important;
     align-items: stretch !important;
   }
+
   .btn-search {
     width: 100% !important;
   }
@@ -190,15 +204,19 @@
     text-align: center !important;
     justify-content: center !important;
   }
+
   .vm-card {
     padding: 28px 24px !important;
   }
+
   .company-info-card {
     padding: 26px 22px !important;
   }
+
   .form-wrap {
     padding: 24px 18px !important;
   }
+
   .map-container {
     height: 260px !important;
   }
@@ -213,8 +231,31 @@
   .footer {
     padding: 40px 0 20px !important;
   }
+
   .footer-grid {
     grid-template-columns: 1fr !important;
     gap: 28px !important;
   }
+}
+
+/* บังคับกรอบสีขาวและขนาดโลโก้ใน Footer ให้เท่ากันทุกหน้า */
+.footer-logo-card {
+  width: 105px !important;
+  height: 105px !important;
+  background: #FFFFFF !important;
+  border-radius: 14px !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+.footer-logo-card img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
 }
