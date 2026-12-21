@@ -65,4 +65,14 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.style.overflow = '';
     }
   });
+
+  // ไฮไลต์เมนูหน้าปัจจุบันอัตโนมัติ (ทั้งบนคอมและมือถือ)
+  document.querySelectorAll('.navbar .nav-link').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href.split('?')[0].split('#')[0] === currentPage) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
 });
