@@ -497,8 +497,7 @@
 
     .news-infographic {
       width: 100%;
-      max-width: 500px; /* คุมไม่ให้รูปใหญ่เกินไปเวลาแสดงคู่กับข้อความ */
-      aspect-ratio: 1 / 1;
+      max-width: 500px;
       background: var(--navy-10);
       border-radius: 16px;
       display: flex;
@@ -514,8 +513,7 @@
 
     .news-infographic img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;       /* ให้ความสูงปรับตามสัดส่วนจริงของรูป ไม่โดนตัด */
       display: block;
     }
 
@@ -956,7 +954,7 @@
         category: 'TTT IT NEWs',
         tag: 'IT News',
         title: 'AI Agent จริง หรือแค่เปลี่ยนชื่อระบบเดิมให้ดูฉลาดขึ้น?',
-        published: '21 ธ.ค. 2026',
+        published: '19 พ.ย. 2026',
         image: 'images/image1.jpg',
         bullets: [
           'ระวังปรากฏการณ์ “Agent Washing” ที่ผู้ขายนำระบบ Automation หรือ Chatbot เดิมมาเปลี่ยนชื่อเป็น AI Agent',
@@ -979,6 +977,38 @@
           </p>
         `,
         tags: ['AI Agent', 'Agent Washing', 'Gartner', 'Supply Chain Planning', 'TTT IT NEWs']
+      },
+
+      // === UNAi Asset Tracking ===
+      'unai': {
+        layout: 'news',
+        category: 'TTT Product',
+        tag: 'PMRP',
+        title: 'อุปกรณ์มีครบ แต่หาไม่เจอทุกครั้งที่จะใช้',
+        published: '21 ธ.ค. 2026',
+        image: 'images/image2.jpg',
+        bullets: [
+          'หมดปัญหาเรื่องการค้นหาอุปกรณ์ด้วย UNAi (อยู่ไหน) ฟีเจอร์ Asset Tracking ระบบติดตามและบริหารจัดการทรัพย์สินภายในอาคาร ผ่าน Bluetooth Tag',
+          'ลดเวลาการค้นหา ลดความเสี่ยงจากอุปกรณ์สูญหาย เพิ่มประสิทธิภาพในการทำงานและการบริหารจัดการทรัพย์สินภายในองค์กร',
+          'เหมาะสำหรับสำนักงาน โรงงาน คลังสินค้า และโรงพยาบาลที่มีอุปกรณ์จำนวนมาก'
+        ],
+        body: `
+          <p style="margin-bottom: 14px;">
+            พอถึงเวลาต้องใช้เครื่องมือ กลับไม่รู้ว่าใครย้ายไปไว้ที่ไหน ต้องเดินไล่หาทีละห้อง ถามทีละคน เสียเวลาไปกับการค้นหา ทั้งที่อุปกรณ์ก็มีอยู่ในอาคาร
+          </p>
+          <p style="margin-bottom: 10px;">
+            <strong>เพียง 3 ขั้นตอนง่าย ๆ</strong>
+          </p>
+          <ul style="list-style: none; padding-left: 0; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px;">
+            <li>🔹 ติด Bluetooth Tag ขนาดเล็กบนอุปกรณ์</li>
+            <li>🔹 สแกนผ่านมือถือเพื่อผูกข้อมูลเข้ากับระบบ</li>
+            <li>🔹 ค้นหาและดูตำแหน่งอุปกรณ์บนแผนที่ 3D แบบ Real-time</li>
+          </ul>
+          <p style="margin-bottom: 14px;">
+            <strong>ไม่ต้องเดินหาทีละห้อง เพราะรู้ได้ทันทีว่าอุปกรณ์อยู่ไหน!</strong>
+          </p>
+        `,
+        tags: ['UNAi', 'Asset Tracking', 'IndoorTracking', 'PMRP', 'DigitalTransformation', 'TTTBrother']
       },
 
       // === TTT Brother (Sport Day / Outing / Organization) ===

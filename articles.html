@@ -610,7 +610,7 @@
       <div>
         <span class="featured-label">บทความแนะนำ</span>
         <h2 class="featured-title">AI Agent จริง หรือแค่เปลี่ยนชื่อระบบเดิมให้ดูฉลาดขึ้น?</h2>
-        <p class="featured-meta">ก่อนลงทุนซื้อระบบที่บอกว่ามี AI Agent อย่าเพิ่งตัดสินใจจากคำโฆษณา! รู้จัก “Agent Washing” พร้อม 5 คำถามเช็กก่อนซื้อ • 21 ธ.ค. 2026</p>
+        <p class="featured-meta">ก่อนลงทุนซื้อระบบที่บอกว่ามี AI Agent อย่าเพิ่งตัดสินใจจากคำโฆษณา! รู้จัก “Agent Washing” พร้อม 5 คำถามเช็กก่อนซื้อ • 19 พ.ย. 2026</p>
         <a href="article-detail.html?id=featured" class="btn-read-more">อ่านต่อ</a>
       </div>
     </section>
@@ -698,8 +698,28 @@
     };
 
     // ข้อมูลบทความ — ใส่ชื่อไฟล์รูปจริงที่ช่อง image: 'images/...' ได้เลย
+    // แปลงวันที่ภาษาไทย เช่น '21 ธ.ค. 2026' ให้เป็นตัวเลขสำหรับเปรียบเทียบวันล่าสุด
+    const THAI_MONTHS = {
+      'ม.ค.': 0, 'ก.พ.': 1, 'มี.ค.': 2, 'เม.ย.': 3,
+      'พ.ค.': 4, 'มิ.ย.': 5, 'ก.ค.': 6, 'ส.ค.': 7,
+      'ก.ย.': 8, 'ต.ค.': 9, 'พ.ย.': 10, 'ธ.ค.': 11
+    };
+
+    function parseThaiDate(dateStr) {
+      if (!dateStr) return 0;
+      const parts = dateStr.trim().split(/\s+/);
+      if (parts.length < 3) return 0;
+      const day = parseInt(parts[0], 10);
+      const month = THAI_MONTHS[parts[1]] ?? 0;
+      let year = parseInt(parts[2], 10);
+      if (year > 2400) year -= 543; // รองรับกรณีใส่ปี พ.ศ.
+      return new Date(year, month, day).getTime();
+    }
+
+    // ข้อมูลบทความ — สามารถใส่ description เพิ่มได้สำหรับแสดงในกล่องบทความแนะนำ
     const ARTICLES = [
-      { id: 'featured', title: 'AI Agent จริง หรือแค่เปลี่ยนชื่อระบบเดิมให้ดูฉลาดขึ้น?', category: 'TTT IT NEWs', date: '21 ธ.ค. 2026', tag: 'IT News', image: 'images/image1.jpg' },
+      { id: 'featured', title: 'AI Agent จริง หรือแค่เปลี่ยนชื่อระบบเดิมให้ดูฉลาดขึ้น?', category: 'TTT IT NEWs', date: '19 พ.ย. 2026', tag: 'IT News', image: 'images/image1.jpg', description: 'ก่อนลงทุนซื้อระบบที่บอกว่ามี AI Agent อย่าเพิ่งตัดสินใจจากคำโฆษณา! รู้จัก “Agent Washing” พร้อม 5 คำถามเช็กก่อนซื้อ' },
+      { id: 'unai', title: 'อุปกรณ์มีครบ แต่หาไม่เจอทุกครั้งที่จะใช้', category: 'TTT Product', date: '21 ธ.ค. 2026', tag: 'PMRP', image: 'images/image2.jpg', description: 'หมดปัญหาเรื่องการค้นหาอุปกรณ์ด้วย UNAi (อยู่ไหน) ฟีเจอร์ Asset Tracking ระบบติดตามและบริหารจัดการทรัพย์สินภายในอาคาร' },
       { id: '1', title: 'บรรยากาศงาน TTT Sport Day 2026', category: 'TTT Brother', date: '10 ธ.ค. 2026', tag: 'TTT Sport day', image: '' },
       { id: '2', title: 'อัปเดตเทรนด์ AI และความปลอดภัยไซเบอร์', category: 'TTT IT NEWs', date: '8 ธ.ค. 2026', tag: 'IT News', image: '' },
       { id: '3', title: 'รู้จักระบบวางแผนการผลิต PMRP', category: 'TTT Product', date: '5 ธ.ค. 2026', tag: 'PMRP', image: '' },
@@ -708,15 +728,39 @@
       { id: '6', title: 'เทคโนโลยี Face Recognition ในองค์กร', category: 'TTT IT NEWs', date: '25 พ.ย. 2026', tag: 'IT News', image: '' },
       { id: '7', title: 'จัดการคลังสินค้าให้แม่นยำด้วย TTT Space Ship', category: 'TTT Product', date: '20 พ.ย. 2026', tag: 'TTT Space Ship', image: '' },
       { id: '8', title: 'วัฒนธรรมองค์กรและการทำงานของ TTT', category: 'TTT Brother', date: '15 พ.ย. 2026', tag: 'TTT Organization', image: '' },
-      // บทความเพิ่มเติมเมื่อกดปุ่ม "ดูบทความเพิ่มเติม"
       { id: '9', title: 'ฟีเจอร์ใหม่ระบบซ่อมบำรุง HWSS', category: 'TTT Product', date: '10 พ.ย. 2026', tag: 'HWSS', image: '' },
       { id: '10', title: 'เริ่มต้นขายสินค้ามือสองกับ 2Hand To You', category: 'TTT Product', date: '5 พ.ย. 2026', tag: '2Hand To You', image: '' },
       { id: '11', title: 'บริหารคลินิกครบวงจรด้วย SmartClinic', category: 'TTT Product', date: '1 พ.ย. 2026', tag: 'SmartClinic', image: '' },
       { id: '12', title: 'เพิ่มยอดขายร้านยางด้วยระบบ SaveYang', category: 'TTT Product', date: '28 ต.ค. 2026', tag: 'SaveYang', image: '' }
     ];
 
-    const grid = document.getElementById('articlesGrid');
+    // เรียงลำดับบทความจากวันที่ล่าสุด -> เก่าสุด อัตโนมัติ
+    ARTICLES.sort((a, b) => parseThaiDate(b.date) - parseThaiDate(a.date));
+
     const featuredSection = document.getElementById('featuredSection');
+
+    // อัปเดตกล่อง "บทความแนะนำ" ให้เป็นบทความที่มีวันที่ล่าสุดเสมอ (ตัวแรกหลัง sort)
+    function updateFeaturedArticle() {
+      const latest = ARTICLES[0];
+      if (!latest) return;
+
+      featuredSection.innerHTML = `
+        <div class="featured-img-box">
+          ${latest.image ? `<img src="${latest.image}" alt="${latest.title}">` : 'ภาพปกบทความ<br>1000×1000 px (1:1)'}
+        </div>
+        <div>
+          <span class="featured-label">บทความแนะนำ</span>
+          <h2 class="featured-title">${latest.title}</h2>
+          <p class="featured-meta">${latest.description ? latest.description + ' • ' : ''}${latest.category} • ${latest.date}</p>
+          <a href="article-detail.html?id=${latest.id}" class="btn-read-more">อ่านต่อ</a>
+        </div>
+      `;
+    }
+
+    // เรียกใช้งานทันทีเมื่อโหลดหน้า
+    updateFeaturedArticle();
+
+    const grid = document.getElementById('articlesGrid');
     const tabButtons = document.querySelectorAll('.tab-btn');
     const categorySelect = document.getElementById('categorySelect');
     const searchInput = document.getElementById('searchInput');
