@@ -399,6 +399,14 @@
       background: var(--sky-10);
     }
 
+    .upload-box.has-file {
+      border-style: solid;
+      border-color: #10B981;
+      background: var(--white);
+      padding: 18px;
+      cursor: default;
+    }
+
     .upload-box input[type="file"] {
       display: none;
     }
@@ -420,11 +428,91 @@
       color: var(--text-muted);
     }
 
-    .file-selected {
-      margin-top: 10px;
-      font-size: 0.86rem;
+    /* ส่วนแสดง Preview ไฟล์ที่เลือก */
+    .file-preview-state {
+      display: none;
+    }
+
+    .file-preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      color: #065F46;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: #059669;
+      text-align: left;
+    }
+
+    .file-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-file-action {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-file-change {
+      background: var(--ttt-sky);
+      color: var(--white);
+    }
+
+    .btn-file-change:hover {
+      background: var(--ttt-sky-hover);
+    }
+
+    .btn-file-remove {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .btn-file-remove:hover {
+      background: #FCA5A5;
+    }
+
+    .preview-frame {
+      width: 100%;
+      height: 500px;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      background: #F8FAFC;
+    }
+
+    .docx-preview-card {
+      padding: 32px 20px;
+      background: #F4F9FF;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      text-align: center;
+      color: var(--text-dark);
+    }
+
+    .docx-preview-card .docx-icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    .docx-preview-card a {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ttt-sky);
+      text-decoration: underline;
     }
 
     /* PDPA Checkbox */
@@ -710,18 +798,28 @@
         </div>
 
         <!-- เอกสารประกอบการสมัคร -->
-        <div class="form-section">
-          <h2 class="form-section-title">เอกสารประกอบการสมัคร</h2>
-          <p class="form-section-desc">อัปโหลดเรซูเม่เพื่อให้ทีมงานพิจารณาคุณสมบัติของคุณ</p>
-
-          <label class="upload-box" id="dropZone" for="resumeFile">
+        <div class="upload-box" id="dropZone">
             <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" required>
-            <div class="upload-icon">📄</div>
-            <div class="upload-title">คลิกเพื่อเลือกไฟล์ หรือลากไฟล์มาวางที่นี่</div>
-            <div class="upload-hint">อัปโหลด Resume / CV (รองรับไฟล์ PDF, DOCX ขนาดไม่เกิน 10MB)</div>
-            <div class="file-selected" id="fileNameDisplay"></div>
-          </label>
-        </div>
+
+            <!-- สถานะยังไม่เลือกไฟล์ -->
+            <label class="upload-empty-state" id="emptyState" for="resumeFile" style="display:block; cursor:pointer;">
+              <div class="upload-icon">📄</div>
+              <div class="upload-title">คลิกเพื่อเลือกไฟล์ หรือลากไฟล์มาวางที่นี่</div>
+              <div class="upload-hint">อัปโหลด Resume / CV (รองรับไฟล์ PDF, DOCX ขนาดไม่เกิน 10MB)</div>
+            </label>
+
+            <!-- สถานะเลือกไฟล์แล้ว (แสดง Preview) -->
+            <div class="file-preview-state" id="previewState">
+              <div class="file-preview-header">
+                <span id="fileNameDisplay">✓ เลือกไฟล์แล้ว</span>
+                <div class="file-actions">
+                  <button type="button" class="btn-file-action btn-file-change" onclick="document.getElementById('resumeFile').click()">เปลี่ยนไฟล์</button>
+                  <button type="button" class="btn-file-action btn-file-remove" id="removeFileBtn">ลบไฟล์</button>
+                </div>
+              </div>
+              <div id="previewContainer"></div>
+            </div>
+          </div>
 
         <!-- PDPA -->
         <label class="pdpa-row" for="pdpaConsent">
@@ -812,31 +910,85 @@
       document.getElementById('jobPositionLabel').textContent = pos;
     }
 
-    // จัดการอัปโหลดไฟล์ & Drag and Drop
+    // จัดการอัปโหลดไฟล์, Drag and Drop และแสดง Preview
     const dropZone = document.getElementById('dropZone');
     const fileInput = document.getElementById('resumeFile');
+    const emptyState = document.getElementById('emptyState');
+    const previewState = document.getElementById('previewState');
     const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const previewContainer = document.getElementById('previewContainer');
+    const removeFileBtn = document.getElementById('removeFileBtn');
 
-    function showFileName(file) {
+    let currentObjectURL = null;
+
+    function resetFileUI() {
+      if (currentObjectURL) {
+        URL.revokeObjectURL(currentObjectURL);
+        currentObjectURL = null;
+      }
+      fileInput.value = '';
+      fileNameDisplay.textContent = '';
+      previewContainer.innerHTML = '';
+      previewState.style.display = 'none';
+      emptyState.style.display = 'block';
+      dropZone.classList.remove('has-file');
+    }
+
+    function showFilePreview(file) {
       if (!file) return;
       if (file.size > 10 * 1024 * 1024) {
         alert('ขนาดไฟล์เกิน 10MB กรุณาเลือกไฟล์ใหม่ครับ');
-        fileInput.value = '';
-        fileNameDisplay.textContent = '';
+        resetFileUI();
         return;
       }
-      fileNameDisplay.textContent = '✓ เลือกไฟล์แล้ว: ' + file.name;
+
+      if (currentObjectURL) URL.revokeObjectURL(currentObjectURL);
+      currentObjectURL = URL.createObjectURL(file);
+
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+      fileNameDisplay.textContent = `✓ เลือกไฟล์แล้ว: ${file.name} (${sizeMB} MB)`;
+
+      emptyState.style.display = 'none';
+      previewState.style.display = 'block';
+      dropZone.classList.add('has-file');
+
+      previewContainer.innerHTML = '';
+      const isPDF = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+
+      if (isPDF) {
+        const iframe = document.createElement('iframe');
+        iframe.src = currentObjectURL;
+        iframe.className = 'preview-frame';
+        iframe.title = 'ตัวอย่างไฟล์ Resume';
+        previewContainer.appendChild(iframe);
+      } else {
+        previewContainer.innerHTML = `
+          <div class="docx-preview-card">
+            <div class="docx-icon">📝</div>
+            <div><strong>${file.name}</strong></div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+              ไฟล์ Word ไม่สามารถแสดงตัวอย่างบนหน้าเว็บได้โดยตรง
+            </div>
+            <a href="${currentObjectURL}" download="${file.name}">คลิกเพื่อดาวน์โหลดไฟล์ที่เลือก</a>
+          </div>
+        `;
+      }
     }
 
-    fileInput.addEventListener('change', (e) => showFileName(e.target.files[0]));
-    dropZone.addEventListener('dragover', (e) => {e.preventDefault(); dropZone.classList.add('dragover');});
+    fileInput.addEventListener('change', (e) => showFilePreview(e.target.files[0]));
+    removeFileBtn.addEventListener('click', resetFileUI);
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
     dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
     dropZone.addEventListener('drop', (e) => {
       e.preventDefault();
       dropZone.classList.remove('dragover');
       if (e.dataTransfer.files.length) {
         fileInput.files = e.dataTransfer.files;
-        showFileName(e.dataTransfer.files[0]);
+        showFilePreview(e.dataTransfer.files[0]);
       }
     });
 
@@ -845,7 +997,7 @@
       e.preventDefault();
       document.getElementById('successToast').style.display = 'block';
       e.target.reset();
-      fileNameDisplay.textContent = '';
+      resetFileUI();
     });
   </script>
   <script src="js/mobile-menu.js"></script>
