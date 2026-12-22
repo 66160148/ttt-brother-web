@@ -796,7 +796,6 @@
       <!-- Right Contact / Request Demo Form -->
       <div class="contact-form-wrapper">
         <h2 class="form-heading">ส่งข้อความถึงเรา</h2>
-        <form id="requestDemoForm">
           <form id="requestDemoForm">
           <div class="form-group">
             <label for="contactName">ชื่อผู้ติดต่อ <span class="req">*</span></label>
@@ -815,7 +814,7 @@
               <optgroup label="โปรดักส์ของ TTT (6 ระบบ)">
                 <option value="PMRP — ระบบวางแผนการผลิต">PMRP — ระบบบริหารการผลิตและวัตถุดิบ</option>
                 <option value="TTT Space Ship — ระบบจัดการคลังสินค้า">TTT Space Ship</option>
-                <option value="HWSS — ระบบจัดการงานซ่อมบำรุง">HWSS — ระบบจัดตารางเวรบุคลลากรทางการแพทย์</option>
+                <option value="HWSS — ระบบจัดการงานซ่อมบำรุง">HWSS — ระบบจัดตารางเวรบุคลากรทางการแพทย์</option>
                 <option value="2Hand To You — สินค้ามือสองครบวงจร">2HandToYou — แพลตฟอร์มซื้อขายสินค้ามือสองครบวงจร</option>
                 <option value="SmartClinic — ระบบบริหารจัดการคลินิก">SmartClinic — ระบบบริหารจัดการคลินิก</option>
                 <option value="SaveYang — ระบบบริหารร้านยาง">SaveYang — ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</option>
@@ -880,7 +879,7 @@
         </div>
         <div>
           <h5>TTT Brother Co., Ltd.</h5>
-          <p>บริษัท ทีทีที บราเธอร์ จำกัด<br>ผู้เชี่ยวชาญด้านระบบบริหารจัดการและบริการด้าน IT Consulting & AI</p>
+          <p>บริษัท ทีทีที บราเธอร์ส จำกัด<br>ผู้เชี่ยวชาญด้านระบบบริหารจัดการและบริการด้าน IT Consulting & AI</p>
           <div class="social-pills">
             <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE:
               @tttbrother</a>
@@ -919,7 +918,7 @@
             <li><a href="about.html">เกี่ยวกับเรา (About Us)</a></li>
             <li><a href="case-studies.html">ผลงาน</a></li>
             <li><a href="articles.html">บทความ</a></li>
-            <li><a href="about.html#careers">ร่วมงานกับเรา</a></li>
+            <li><a href="careers.html">ร่วมงานกับเรา</a></li>
             <li><a href="demo.html">ติดต่อเรา / นัดหมาย Demo</a></li>
           </ul>
         </div>
@@ -943,12 +942,12 @@
 
     // แปลงรหัสย่อจาก URL (เช่น pmrp) ให้ตรงกับ value ของ <option> ใน demo.html
     const PRODUCT_VALUE_MAP = {
-      'pmrp': 'PMRP — ระบบวางแผนการผลิต',
-      'spaceship': 'TTT Space Ship — ระบบจัดการคลังสินค้า',
-      'hwss': 'HWSS — ระบบจัดการงานซ่อมบำรุง',
+      'pmrp': 'PMRP — ระบบบริหารการผลิตและวัตถุดิบ',
+      'spaceship': 'TTT Space Ship',
+      'hwss': 'HWSS — ระบบจัดตารางเวรบุคลากรทางการแพทย์',
       '2hand': '2HandToYou — สินค้ามือสองครบวงจร',
       'smartclinic': 'SmartClinic — ระบบบริหารจัดการคลินิก',
-      'saveyang': 'SaveYang — ระบบบริหารร้านยาง'
+      'saveyang': 'SaveYang — ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง'
     };
 
     const targetValue = PRODUCT_VALUE_MAP[interest] || interest;
