@@ -14,14 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleScroll);
   handleScroll();
 
-  // 2. Mobile Menu Toggle & Dropdown Touch Support
-  const mobileBtn = document.querySelector('.mobile-menu-btn');
-  const navLinks = document.querySelector('.nav-links');
-  if (mobileBtn && navLinks) {
-    mobileBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('mobile-open');
-    });
-  }
+  // 2. Dropdown Touch Support (Mobile menu toggle is handled by js/mobile-menu.js)
 
   document.querySelectorAll('.nav-item.has-dropdown > .nav-link').forEach(link => {
     link.addEventListener('click', (e) => {
@@ -95,22 +88,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. Dynamic Interactive Product Switcher (products.html)
   const productData = {
     pmrp: {
-      tag: 'ระบบวางแผนการผลิตและทรัพยากร',
+      tag: 'ระบบบริหารการผลิตและวัตถุดิบ',
       title: 'PMRP',
-      desc: 'ระบบบริหารงานผลิตและวางแผนความต้องการวัสดุ (Production & Material Requirements Planning) ช่วยคำนวณวัตถุดิบ วางแผนกำลังการผลิต และลดต้นทุนคงคลังแบบเรียลไทม์',
+      desc: '(Production & Material Requirement Planning) ระบบบริหารจัดการวางแผนการผลิตและจัดการวัตถุดิบสำหรับโรงงานอุตสาหกรรม ครอบคลุมตั้งแต่การคำนวณ Forecast การจัดซื้อ การจัดการชิ้นส่วน ไปจนถึงการเช็กสต็อกแบบเรียลไทม์ผ่านมือถือ',
       imgLabel: 'ภาพหน้าจอระบบ PMRP (650×350)',
       features: [
-        { num: '01', title: 'วางแผนการผลิตอัตโนมัติ (MPS)', desc: 'คำนวณตารางการผลิตให้สอดคล้องกับยอดสั่งซื้อและกำลังการผลิตจริง' },
-        { num: '02', title: 'คำนวณวัตถุดิบ (MRP)', desc: 'ประมวลผลสูตรการผลิต (BOM) เพื่อสั่งซื้อวัตถุดิบได้แม่นยำไม่ขาดไม่เกิน' },
-        { num: '03', title: 'ติดตามสถานะหน้างานแบบ Real-time', desc: 'ตรวจสอบความคืบหน้าของแต่ละ Lot การผลิตผ่านหน้าจอ Dashboard' },
-        { num: '04', title: 'บริหารคลังสินค้าและ Lot/Serial', desc: 'ควบคุมการรับ-เบิกจ่ายสินค้า พร้อมระบบตรวจสอบย้อนกลับได้ทุกขั้นตอน' },
-        { num: '05', title: 'วิเคราะห์ต้นทุนการผลิตจริง', desc: 'เปรียบเทียบต้นทุนมาตรฐานกับต้นทุนจริงเพื่อเพิ่มกำไรให้ธุรกิจ' },
-        { num: '06', title: 'เชื่อมต่อระบบบัญชีและ ERP', desc: 'ส่งออกข้อมูลบัญชีและการเงินอัตโนมัติ ลดการคีย์ข้อมูลซ้ำซ้อน' },
-        { num: '07', title: 'รายงานวิเคราะห์ผู้บริหาร (BI)', desc: 'สรุป KPI ประสิทธิภาพเครื่องจักรและพนักงานในคลิกเดียว' }
+        { num: '01', title: 'Material Requirements Planning (MRP)', desc: 'วางแผนและควบคุมการผลิต' },
+        { num: '02', title: 'Warehouse Management System (WMS)', desc: 'บริหารจัดการคลังสินค้า' },
+        { num: '03', title: 'Transportation Management System (TMS)', desc: 'บริหารจัดการการขนส่ง' },
+        { num: '04', title: 'Human Resource Management (HRM)', desc: 'บริหารทรัพยากรบุคคล' },
+        { num: '05', title: 'Customer Relationship Management (CRM)', desc: 'บริหารลูกค้าและงานขาย' },
+        { num: '06', title: 'Universal Link Integration (ULINK)', desc: 'เชื่อมต่อบัญชีเดิมและอุปกรณ์' },
+        { num: '07', title: '3D Digital Twin & AI Real-Time Location System (RTLS)', desc: 'ผังโรงงาน 3D และติดตามพิกัด' }
       ]
     },
     spaceship: {
-      tag: 'ระบบจัดการคลังสินค้าและโลจิสติกส์',
+      tag: 'TTT Space Ship',
       title: 'TTT Space Ship',
       desc: 'แพลตฟอร์มบริหารจัดการคลังสินค้าอัจฉริยะ (WMS) รองรับการสแกนบาร์โค้ด จัดสรรพื้นที่จัดเก็บ และเชื่อมต่อขนส่งชั้นนำครบวงจร',
       imgLabel: 'ภาพหน้าจอระบบ TTT Space Ship (650×350)',
@@ -125,9 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     hwss: {
-      tag: 'ระบบจัดการงานซ่อมบำรุงและทรัพย์สิน',
+      tag: 'ระบบจัดตารางเวรบุคลลากรทางการแพทย์',
       title: 'HWSS',
-      desc: 'ระบบบริหารจัดการงานซ่อมบำรุงเครื่องจักรและอุปกรณ์ (Hardware & Maintenance Service System) ช่วยวางแผน Preventive Maintenance ลดปัญหาเครื่องจักรหยุดชะงัก',
+      desc: 'HWSS (Health Care Workforce Scheduling System / ระบบจัดตารางเวร). ระบบจัดตารางเวรอัตโนมัติ รองรับระบบ Self-Service สำหรับพนักงาน และคำนวณค่าล่วงเวลา (OT) โดยสามารถเชื่อมต่อข้อมูลกับระบบ SAP ได้',
       imgLabel: 'ภาพหน้าจอระบบ HWSS (650×350)',
       features: [
         { num: '01', title: 'แจ้งซ่อมออนไลน์ผ่าน QR Code', desc: 'สแกนที่ตัวเครื่องจักรเพื่อเปิดใบแจ้งซ่อมพร้อมแนบรูปภาพได้ทันที' },
@@ -170,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     saveyang: {
-      tag: 'ระบบบริหารจัดการร้านยางและศูนย์บริการรถยนต์',
+      tag: 'ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง',
       title: 'SaveYang',
       desc: 'ระบบจัดการศูนย์บริการยางรถยนต์และอู่ซ่อมบำรุง ครบครันด้วยระบบค้นหาขนาดยาง ประวัติการซ่อมรถลูกค้า การรับประกันยาง และระบบแจ้งเตือนเช็กระยะ',
       imgLabel: 'ภาพหน้าจอระบบ SaveYang (650×350)',
