@@ -189,18 +189,12 @@
               <p>เลือกระบบที่ตรงกับธุรกิจของคุณ</p>
             </div>
             <div class="dropdown-grid">
-              <a href="products.html?item=pmrp"
-                class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
-              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT Space
-                  Ship</strong></a>
-              <a href="products.html?item=hwss"
-                class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
-              <a href="products.html?item=2hand" class="dropdown-card"><strong>2Hand To
-                  You</strong><span>สินค้ามือสองครบวงจร</span></a>
-              <a href="products.html?item=smartclinic"
-                class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
-              <a href="products.html?item=saveyang"
-                class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
+              <a href="products.html?item=pmrp"class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
+              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT Space Ship</strong></a>
+              <a href="products.html?item=hwss"class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
+              <a href="products.html?item=2hand" class="dropdown-card"><strong>2HandToYou</strong><span>สินค้ามือสองครบวงจร</span></a>
+              <a href="products.html?item=smartclinic"class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
+              <a href="products.html?item=saveyang"class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
             </div>
           </div>
         </div>
@@ -258,7 +252,7 @@
       <button class="tab-pill active" data-product-tab="pmrp">PMRP</button>
       <button class="tab-pill" data-product-tab="spaceship">TTT Space Ship</button>
       <button class="tab-pill" data-product-tab="hwss">HWSS</button>
-      <button class="tab-pill" data-product-tab="2hand">2Hand To You</button>
+      <button class="tab-pill" data-product-tab="2hand">2HandToYou</button>
       <button class="tab-pill" data-product-tab="smartclinic">SmartClinic</button>
       <button class="tab-pill" data-product-tab="saveyang">SaveYang</button>
     </div>
@@ -423,7 +417,7 @@
             <li><a href="products.html?item=pmrp">PMRP — บริหารการผลิตและวัตถุดิบ</a></li>
             <li><a href="products.html?item=spaceship">TTT Space Ship</a></li>
             <li><a href="products.html?item=hwss">HWSS — จัดตารางเวรบุคลากร</a></li>
-            <li><a href="products.html?item=2hand">2Hand To You — สินค้ามือสอง</a></li>
+            <li><a href="products.html?item=2hand">2HandToYou — สินค้ามือสอง</a></li>
             <li><a href="products.html?item=smartclinic">SmartClinic — บริหารคลินิก</a></li>
             <li><a href="products.html?item=saveyang">SaveYang — จัดการยางและซ่อมบำรุง</a></li>
           </ul>
@@ -476,6 +470,35 @@
       </form>
     </div>
   </div>
+
+  <script>
+    function updateProductDemoLinks() {
+      // หาแท็บโปรดักส์ที่กำลังเปิดอยู่ (active)
+      const activeTab = document.querySelector('.tab-pill.active');
+      const currentItem = activeTab
+        ? activeTab.getAttribute('data-product-tab')
+        : (new URLSearchParams(window.location.search).get('item') || 'pmrp');
+
+      const demoUrl = `demo.html?interest=${encodeURIComponent(currentItem)}`;
+
+      // อัปเดตลิงก์ปุ่ม "ขอ Demo ระบบนี้" และปุ่ม "นัดหมาย Demo" ในแบนเนอร์ด้านล่าง
+      const mainDemoBtn = document.querySelector('.product-hero-split a.btn-primary');
+      const bannerDemoBtn = document.querySelector('.cta-banner-navy a.btn-primary');
+
+      if (mainDemoBtn) mainDemoBtn.href = demoUrl;
+      if (bannerDemoBtn) bannerDemoBtn.href = demoUrl;
+    }
+
+    // อัปเดตตอนโหลดหน้าเว็บครั้งแรก
+    document.addEventListener('DOMContentLoaded', updateProductDemoLinks);
+
+    // อัปเดตทุกครั้งที่มีการกดเปลี่ยนแท็บโปรดักส์
+    document.querySelectorAll('.tab-pill').forEach(tab => {
+      tab.addEventListener('click', () => {
+        setTimeout(updateProductDemoLinks, 50);
+      });
+    });
+  </script>
 
   <script src="js/main.js"></script>
   <script src="js/mobile-menu.js"></script>

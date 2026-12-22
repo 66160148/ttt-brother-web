@@ -665,6 +665,11 @@
       font-weight: 600 !important;
       border-radius: 999px !important;
     }
+
+    .req {
+      color: #E11D48;
+      margin-left: 2px;
+    }
   </style>
 </head>
 
@@ -697,18 +702,12 @@
               <p>เลือกระบบที่ตรงกับธุรกิจของคุณ</p>
             </div>
             <div class="dropdown-grid">
-              <a href="products.html?item=pmrp"
-                class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
-              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT Space
-                  Ship</strong></a>
-              <a href="products.html?item=hwss"
-                class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
-              <a href="products.html?item=2hand" class="dropdown-card"><strong>2Hand To
-                  You</strong><span>สินค้ามือสองครบวงจร</span></a>
-              <a href="products.html?item=smartclinic"
-                class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
-              <a href="products.html?item=saveyang"
-                class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
+              <a href="products.html?item=pmrp"class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
+              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT Space Ship</strong></a>
+              <a href="products.html?item=hwss"class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
+              <a href="products.html?item=2hand" class="dropdown-card"><strong>2HandToYou</strong><span>สินค้ามือสองครบวงจร</span></a>
+              <a href="products.html?item=smartclinic"class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
+              <a href="products.html?item=saveyang"class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
             </div>
           </div>
         </div>
@@ -798,33 +797,33 @@
       <div class="contact-form-wrapper">
         <h2 class="form-heading">ส่งข้อความถึงเรา</h2>
         <form id="requestDemoForm">
+          <form id="requestDemoForm">
           <div class="form-group">
-            <label for="contactName">ชื่อผู้ติดต่อ</label>
+            <label for="contactName">ชื่อผู้ติดต่อ <span class="req">*</span></label>
             <input type="text" id="contactName" class="form-control" required>
           </div>
 
           <div class="form-group">
-            <label for="companyName">บริษัท / องค์กร</label>
-            <input type="text" id="companyName" class="form-control">
+            <label for="companyName">บริษัท / องค์กร <span class="req">*</span></label>
+            <input type="text" id="companyName" class="form-control" required>
           </div>
 
           <div class="form-group">
-            <label for="interestSystem">ระบบหรือบริการที่สนใจ</label>
+            <label for="interestSystem">ระบบหรือบริการที่สนใจ <span class="req">*</span></label>
             <select id="interestSystem" class="form-control" required>
               <option value="" disabled selected>-- กรุณาเลือกระบบหรือบริการที่สนใจ --</option>
               <optgroup label="โปรดักส์ของ TTT (6 ระบบ)">
                 <option value="PMRP — ระบบวางแผนการผลิต">PMRP — ระบบบริหารการผลิตและวัตถุดิบ</option>
                 <option value="TTT Space Ship — ระบบจัดการคลังสินค้า">TTT Space Ship</option>
                 <option value="HWSS — ระบบจัดการงานซ่อมบำรุง">HWSS — ระบบจัดตารางเวรบุคลลากรทางการแพทย์</option>
-                <option value="2Hand To You — สินค้ามือสองครบวงจร">2Hand To You — แพลตฟอร์มซื้อขายสินค้ามือสองครบวงจร</option>
+                <option value="2Hand To You — สินค้ามือสองครบวงจร">2HandToYou — แพลตฟอร์มซื้อขายสินค้ามือสองครบวงจร</option>
                 <option value="SmartClinic — ระบบบริหารจัดการคลินิก">SmartClinic — ระบบบริหารจัดการคลินิก</option>
                 <option value="SaveYang — ระบบบริหารร้านยาง">SaveYang — ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</option>
               </optgroup>
               <optgroup label="บริการด้าน IT และ AI (7 บริการ)">
                 <option value="IT Consulting — ให้คำปรึกษาด้านไอที">IT Consulting — ให้คำปรึกษาด้านไอที</option>
                 <option value="IT Outsource — จัดหาบุคลากรไอที">IT Outsource — จัดหาบุคลากรไอที</option>
-                <option value="AI & Security — โซลูชัน AI และความปลอดภัย">AI & Security — โซลูชัน AI และความปลอดภัย
-                </option>
+                <option value="AI & Security — โซลูชัน AI และความปลอดภัย">AI & Security — โซลูชัน AI และความปลอดภัย</option>
                 <option value="Face Recognition — ระบบจดจำใบหน้า">Face Recognition — ระบบจดจำใบหน้า</option>
                 <option value="CCTV — ระบบกล้องวงจรปิดอัจฉริยะ">CCTV — ระบบกล้องวงจรปิดอัจฉริยะ</option>
                 <option value="RPA — ระบบอัตโนมัติลดงานซ้ำซ้อน">RPA — ระบบอัตโนมัติลดงานซ้ำซ้อน</option>
@@ -835,18 +834,18 @@
           </div>
 
           <div class="form-group">
-            <label for="contactEmail">อีเมลติดต่อ</label>
+            <label for="contactEmail">อีเมลติดต่อ <span class="req">*</span></label>
             <input type="email" id="contactEmail" class="form-control" required>
           </div>
 
           <div class="form-group">
-            <label for="contactPhone">เบอร์โทรศัพท์</label>
+            <label for="contactPhone">เบอร์โทรศัพท์ <span class="req">*</span></label>
             <input type="tel" id="contactPhone" class="form-control" required>
           </div>
 
           <div class="form-group">
-            <label for="contactDetail">รายละเอียด</label>
-            <textarea id="contactDetail" class="form-control"></textarea>
+            <label for="contactDetail">รายละเอียด <span class="req">*</span></label>
+            <textarea id="contactDetail" class="form-control" required></textarea>
           </div>
 
           <button type="submit" class="btn-submit-sky">ส่งข้อมูลนัดหมายทีมงาน</button>
@@ -897,7 +896,7 @@
             <li><a href="products.html?item=pmrp">PMRP — บริหารการผลิตและวัตถุดิบ</a></li>
             <li><a href="products.html?item=spaceship">TTT Space Ship</a></li>
             <li><a href="products.html?item=hwss">HWSS — จัดตารางเวรบุคลากร</a></li>
-            <li><a href="products.html?item=2hand">2Hand To You — สินค้ามือสอง</a></li>
+            <li><a href="products.html?item=2hand">2HandToYou — สินค้ามือสอง</a></li>
             <li><a href="products.html?item=smartclinic">SmartClinic — บริหารคลินิก</a></li>
             <li><a href="products.html?item=saveyang">SaveYang — จัดการยางและซ่อมบำรุง</a></li>
           </ul>
@@ -940,8 +939,36 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const interest = params.get('interest');
-    if (interest) {
-      document.getElementById('interestSystem').value = interest;
+    const systemSelect = document.getElementById('interestSystem');
+
+    // แปลงรหัสย่อจาก URL (เช่น pmrp) ให้ตรงกับ value ของ <option> ใน demo.html
+    const PRODUCT_VALUE_MAP = {
+      'pmrp': 'PMRP — ระบบวางแผนการผลิต',
+      'spaceship': 'TTT Space Ship — ระบบจัดการคลังสินค้า',
+      'hwss': 'HWSS — ระบบจัดการงานซ่อมบำรุง',
+      '2hand': '2HandToYou — สินค้ามือสองครบวงจร',
+      'smartclinic': 'SmartClinic — ระบบบริหารจัดการคลินิก',
+      'saveyang': 'SaveYang — ระบบบริหารร้านยาง'
+    };
+
+    const targetValue = PRODUCT_VALUE_MAP[interest] || interest;
+
+    if (targetValue && systemSelect) {
+      systemSelect.value = targetValue;
+
+      // ถ้ามีค่านั้นในรายการจริง ให้ล็อกช่องเลือกระบบไว้
+      if (systemSelect.value === targetValue) {
+        systemSelect.disabled = true;
+        systemSelect.style.backgroundColor = '#F1F5F9';
+        systemSelect.style.cursor = 'not-allowed';
+
+        // สร้าง hidden input เพื่อให้ส่งค่าไปพร้อมฟอร์มได้แม้ช่อง select จะถูก disabled
+        const hiddenInput = document.createElement('input');
+        hiddenInput.type = 'hidden';
+        hiddenInput.name = 'interestSystem';
+        hiddenInput.value = targetValue;
+        systemSelect.parentNode.appendChild(hiddenInput);
+      }
     }
 
     document.getElementById('requestDemoForm').addEventListener('submit', function (e) {
@@ -949,6 +976,12 @@
       const toast = document.getElementById('successToast');
       toast.classList.add('show');
       this.reset();
+
+      // คงค่าระบบที่ล็อกไว้หลังกดรีเซ็ตฟอร์ม
+      if (targetValue && systemSelect && systemSelect.disabled) {
+        systemSelect.value = targetValue;
+      }
+
       setTimeout(() => {
         toast.classList.remove('show');
       }, 4500);
