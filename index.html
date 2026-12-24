@@ -330,7 +330,7 @@
     }
 
     /* ==========================================================================
-       Hero Section (Full-Screen Proportion)
+       Hero Section (Animated Grid + Floating Glows + Interactive Network)
        ========================================================================== */
     .hero-home {
       position: relative;
@@ -338,21 +338,85 @@
       display: flex;
       align-items: center;
       padding: 155px 0 95px;
-      background: linear-gradient(180deg, #001B44 0%, #002F6C 42%, #01469B 78%, #0768C9 100%);
+      background: linear-gradient(135deg, #001433 0%, #002B60 45%, #01469B 80%, #0663C2 100%);
       color: var(--white);
       text-align: center;
       overflow: hidden;
     }
 
+    /* เลเยอร์ที่ 1: ลายตาราง Tech Grid */
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 35%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* เลเยอร์ที่ 2: แสง Glow ลอยขยับช้าๆ */
     .hero-glow {
       position: absolute;
-      width: 650px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(18, 166, 252, 0.24) 0%, transparent 70%);
-      bottom: -80px;
+      width: 680px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(18, 166, 252, 0.28) 0%, transparent 70%);
+      bottom: -100px;
       left: 50%;
       transform: translateX(-50%);
       pointer-events: none;
+      z-index: 0;
+      animation: pulseGlow 7s ease-in-out infinite alternate;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    .hero-orb-1 {
+      width: 380px;
+      height: 380px;
+      background: #12A6FC;
+      top: -120px;
+      left: -80px;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .hero-orb-2 {
+      width: 320px;
+      height: 320px;
+      background: #0EA5E9;
+      bottom: 40px;
+      right: -60px;
+      animation: floatOrb 15s ease-in-out infinite alternate-reverse;
+    }
+
+    /* เลเยอร์ที่ 3: Canvas จุดเชื่อมต่อโครงข่าย (Network Particles) */
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: translateX(-50%) scale(1); opacity: 0.7; }
+      100% { transform: translateX(-50%) scale(1.18); opacity: 1; }
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.15); }
     }
 
     .hero-content {
@@ -1098,7 +1162,12 @@
 
   <!-- Hero Section -->
   <section class="hero-home">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
     <div class="hero-glow"></div>
+    <canvas id="heroCanvas"></canvas>
+
     <div class="container hero-content">
       <span class="hero-company-label">TTT Brother Co., Ltd.</span>
       <h1 class="hero-title">
@@ -1556,6 +1625,91 @@
   </footer>
 
   <script>
+// เอฟเฟกต์จุดเชื่อมต่อโครงข่าย (Network Particles) ใน Hero Section
+    (function () {
+      const canvas = document.getElementById('heroCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const hero = canvas.parentElement;
+
+      let width, height, particles = [];
+      const mouse = { x: null, y: null, radius: 140 };
+
+      function resize() {
+        width = canvas.width = hero.offsetWidth;
+        height = canvas.height = hero.offsetHeight;
+        const count = Math.min(Math.floor((width * height) / 18000), 65);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          r: Math.random() * 2 + 1.2
+        }));
+      }
+
+      hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      hero.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          // วาดจุด
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(130, 210, 255, 0.75)';
+          ctx.fill();
+
+          // ลากเส้นเชื่อมระหว่างจุดที่อยู่ใกล้กัน
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(18, 166, 252, ${0.22 * (1 - dist / 130)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          // ลากเส้นเชื่อมกับเมาส์
+          if (mouse.x !== null) {
+            const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            if (mDist < mouse.radius) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(18, 166, 252, ${0.4 * (1 - mDist / mouse.radius)})`;
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    })();
+
     // เปลี่ยนสี Navbar เมื่อเลื่อนหน้าจอลงมา
     const navbar = document.querySelector('.navbar');
     window.addEventListener('scroll', () => {
