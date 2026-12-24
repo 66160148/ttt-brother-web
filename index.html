@@ -647,31 +647,51 @@
     }
 
     /* ==========================================================================
-       Section 4: IT & AI Services (Auto-Scrolling Infinite Marquee)
+       Section 4: IT & AI Services (เลื่อนซ้าย-ขวาได้ด้วยลูกกลิ้งเมาส์)
        ========================================================================== */
     .marquee-wrapper {
       position: relative;
       width: 100%;
-      overflow: hidden;
-      padding: 16px 0 24px;
-      mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 16px 4px 24px;
+      scroll-behavior: smooth;
+      cursor: grab;
+      /* สไตล์ Scrollbar แบบบางและสวยเข้ากับธีมเว็บ */
+      scrollbar-width: thin;
+      scrollbar-color: #CBD5E1 transparent;
+    }
+
+    .marquee-wrapper:active {
+      cursor: grabbing;
+    }
+
+    .marquee-wrapper::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .marquee-wrapper::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .marquee-wrapper::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+      border-radius: 999px;
+    }
+
+    .marquee-wrapper::-webkit-scrollbar-thumb:hover {
+      background-color: var(--ttt-sky);
     }
 
     .marquee-track {
       display: flex;
       gap: 20px;
       width: max-content;
-      animation: scrollLeftLoop 28s linear infinite;
-    }
-
-    .marquee-wrapper:hover .marquee-track {
-      animation-play-state: paused;
     }
 
     .service-card {
-      flex: 0 0 265px;
-      width: 265px;
+      flex: 0 0 280px;
+      width: 280px;
       background: var(--white);
       border: 1px solid var(--border-light);
       border-radius: 14px;
@@ -707,43 +727,50 @@
       color: var(--ttt-sky);
     }
 
-    @keyframes scrollLeftLoop {
-      0% {
-        transform: translateX(0);
-      }
-
-      100% {
-        transform: translateX(calc(-50% - 10px));
-      }
-    }
-
     /* ==========================================================================
-       Section 5: Client Logos (5 Square Soft-Blue Boxes)
+       Section 5: Client Logos (ปรับขนาดให้กะทัดรัด สมส่วน)
        ========================================================================== */
     .grid-5 {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
+      gap: 16px;
       margin-top: 24px;
     }
 
     .client-box {
-      aspect-ratio: 1 / 1;
-      background: var(--client-box-bg);
-      border-radius: 16px;
+      height: 110px;
+      background: #F4F8FC;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       font-size: 0.82rem;
       color: var(--text-muted);
-      padding: 16px;
+      padding: 16px 20px;
+      transition: var(--transition);
+    }
+
+    /* รองรับเมื่อนำไฟล์รูปโลโก้ <img> มาใส่จริง */
+    .client-box img {
+      max-width: 85%;
+      max-height: 60px;
+      object-fit: contain;
+      opacity: 0.75;
       transition: var(--transition);
     }
 
     .client-box:hover {
-      background: #E0EBF7;
+      background: var(--white);
+      border-color: var(--ttt-sky);
+      box-shadow: 0 8px 20px rgba(1, 64, 143, 0.08);
       transform: translateY(-3px);
+    }
+
+    .client-box:hover img {
+      filter: grayscale(0%);
+      opacity: 1;
     }
 
     /* ==========================================================================
@@ -1410,11 +1437,11 @@
     <div class="container">
       <h2 class="sec-heading">องค์กรที่เลือก TTT Brother ในการช่วยยกระดับการบริหาร</h2>
       <div class="grid-5">
-        <div class="client-box">โลโก้ลูกค้า 1<br>200×200 px</div>
-        <div class="client-box">โลโก้ลูกค้า 2<br>200x200 px</div>
-        <div class="client-box">โลโก้ลูกค้า 3<br>200x200 px</div>
-        <div class="client-box">โลโก้ลูกค้า 4<br>200x200 px</div>
-        <div class="client-box">โลโก้ลูกค้า 5<br>200x200 px</div>
+        <div class="client-box">โลโก้ลูกค้า 1<br>110px</div>
+        <div class="client-box">โลโก้ลูกค้า 2<br>110px</div>
+        <div class="client-box">โลโก้ลูกค้า 3<br>110px</div>
+        <div class="client-box">โลโก้ลูกค้า 4<br>110px</div>
+        <div class="client-box">โลโก้ลูกค้า 5<br>110px</div>
       </div>
     </div>
   </section>
@@ -1709,6 +1736,23 @@
       resize();
       animate();
     })();
+
+    // แปลงการหมุนลูกกลิ้งเมาส์ (ขึ้น-ลง) เป็นการเลื่อนการ์ดบริการ (ซ้าย-ขวา)
+    const serviceScroll = document.querySelector('.marquee-wrapper');
+    if (serviceScroll) {
+      serviceScroll.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          const atStart = serviceScroll.scrollLeft <= 0;
+          const atEnd = serviceScroll.scrollLeft + serviceScroll.clientWidth >= serviceScroll.scrollWidth - 1;
+
+          // ถ้ายังเลื่อนซ้าย-ขวาได้อยู่ ให้เลื่อนการ์ดแทนการเลื่อนหน้าเว็บ
+          if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atStart)) {
+            e.preventDefault();
+            serviceScroll.scrollLeft += e.deltaY * 1.2;
+          }
+        }
+      }, { passive: false });
+    }
 
     // เปลี่ยนสี Navbar เมื่อเลื่อนหน้าจอลงมา
     const navbar = document.querySelector('.navbar');
