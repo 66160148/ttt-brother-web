@@ -532,6 +532,9 @@
       border: 1px solid var(--border-light);
       border-radius: 14px;
       padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: var(--transition);
     }
 
@@ -559,6 +562,24 @@
     .product-card p {
       font-size: 0.84rem;
       color: var(--text-muted);
+    }
+
+    .product-card .link-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ttt-sky);
+    }
+
+    .product-card .link-more svg {
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .link-more svg {
+      transform: translateX(4px);
     }
 
     /* ==========================================================================
@@ -1125,6 +1146,7 @@
   </section>
 
   <!-- 6 Products -->
+  <!-- 6 Products -->
   <section class="section">
     <div class="container">
       <h2 class="sec-heading">โปรดักส์ของ TTT (6 ระบบ)</h2>
@@ -1132,34 +1154,70 @@
 
       <div class="grid-3">
         <a href="products.html?item=pmrp" class="product-card">
-          <span class="num">01</span>
-          <h3>PMRP</h3>
-          <p>ระบบบริหารการผลิตและวัตถุดิบ</p>
+          <div>
+            <span class="num">01</span>
+            <h3>PMRP</h3>
+            <p>ระบบบริหารการผลิตและวัตถุดิบ</p>
+          </div>
+          <span class="link-more">
+            ดูรายละเอียดเพิ่มเติม
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
         </a>
         <a href="products.html?item=spaceship" class="product-card">
-          <span class="num">02</span>
-          <h3>TTT SpaceShip</h3>
-          <p>TTT SpaceShip</p>
+          <div>
+            <span class="num">02</span>
+            <h3>TTT SpaceShip</h3>
+            <p>TTT SpaceShip</p>
+          </div>
+          <span class="link-more">
+            ดูรายละเอียดเพิ่มเติม
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
         </a>
         <a href="products.html?item=hwss" class="product-card">
-          <span class="num">03</span>
-          <h3>HWSS</h3>
-          <p>ระบบจัดตารางเวรบุคลากรทางการแพทย์</p>
+          <div>
+            <span class="num">03</span>
+            <h3>HWSS</h3>
+            <p>ระบบจัดตารางเวรบุคลากรทางการแพทย์</p>
+          </div>
+          <span class="link-more">
+            ดูรายละเอียดเพิ่มเติม
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
         </a>
         <a href="products.html?item=2hand" class="product-card">
-          <span class="num">04</span>
-          <h3>2HandToYou</h3>
-          <p>สินค้ามือสองครบวงจร</p>
+          <div>
+            <span class="num">04</span>
+            <h3>2HandToYou</h3>
+            <p>สินค้ามือสองครบวงจร</p>
+          </div>
+          <span class="link-more">
+            ดูรายละเอียดเพิ่มเติม
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
         </a>
         <a href="products.html?item=smartclinic" class="product-card">
-          <span class="num">05</span>
-          <h3>SmartClinic</h3>
-          <p>ระบบบริหารจัดการคลินิก</p>
+          <div>
+            <span class="num">05</span>
+            <h3>SmartClinic</h3>
+            <p>ระบบบริหารจัดการคลินิก</p>
+          </div>
+          <span class="link-more">
+            ดูรายละเอียดเพิ่มเติม
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
         </a>
         <a href="products.html?item=saveyang" class="product-card">
-          <span class="num">06</span>
-          <h3>SaveYang</h3>
-          <p>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</p>
+          <div>
+            <span class="num">06</span>
+            <h3>SaveYang</h3>
+            <p>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</p>
+          </div>
+          <span class="link-more">
+            ดูรายละเอียดเพิ่มเติม
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
         </a>
       </div>
     </div>
