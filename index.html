@@ -1521,50 +1521,7 @@
         <a href="articles.html" class="btn-pill-sky-outline">ดูบทความทั้งหมด →</a>
       </div>
 
-      <div class="articles-grid">
-        <!-- บทความที่ 1 -->
-        <article class="article-card">
-          <div class="article-img-wrap">
-            <img src="images/image2.jpg" alt="อุปกรณ์มีครบ แต่หาไม่เจอทุกครั้งที่จะใช้ - UNAi Asset Tracking">
-          </div>
-          <div class="article-slide-content">
-            <span class="article-tag">TTT Product</span>
-            <h3>อุปกรณ์มีครบ แต่หาไม่เจอทุกครั้งที่จะใช้</h3>
-            <p>หมดปัญหาเรื่องการค้นหาอุปกรณ์ด้วย UNAi (อยู่ไหน) ฟีเจอร์ Asset Tracking
-              ระบบติดตามและบริหารจัดการทรัพย์สินภายในอาคาร ผ่าน Bluetooth Tag แค่ 3 ขั้นตอนง่าย ๆ รู้ตำแหน่งบนแผนที่ 3D
-              แบบ Real-time</p>
-            <a href="article-detail.html?id=unai" class="article-read-link">อ่านบทความเพิ่มเติม →</a>
-          </div>
-        </article>
-
-        <!-- บทความที่ 2 -->
-        <article class="article-card">
-          <div class="article-img-wrap">
-            <img src="images/image1.jpg" alt="Agent Washing 5 คำถามก่อนซื้อระบบที่บอกว่ามี AI Agent">
-          </div>
-          <div class="article-slide-content">
-            <span class="article-tag">TTT IT NEWs</span>
-            <h3>AI Agent จริง หรือแค่เปลี่ยนชื่อระบบเดิมให้ดูฉลาดขึ้น?</h3>
-            <p>ก่อนลงทุนซื้อระบบที่บอกว่ามี AI Agent อย่าเพิ่งตัดสินใจจากคำโฆษณา! รู้จัก “Agent Washing” พร้อม 5
-              คำถามเช็กก่อนซื้อ</p>
-            <a href="article-detail.html?id=featured" class="article-read-link">อ่านบทความเพิ่มเติม →</a>
-          </div>
-        </article>
-
-        <!-- บทความที่ 3 -->
-        <article class="article-card">
-          <div class="article-img-wrap">
-            <img src="images/image3.jpg" alt="อยากไปอบรม ขอผ่านระบบได้เลย! - HWSS Personal Schedule Preference">
-          </div>
-          <div class="article-slide-content">
-            <span class="article-tag">HWSS</span>
-            <h3>อยากไปอบรม ขอผ่านระบบได้เลย!</h3>
-            <p>HWSS ช่วยให้การขอเข้าฝึกอบรมเป็นเรื่องง่าย ผ่านฟีเจอร์ Personal Schedule Preference ยื่นคำร้องเอง
-              อนุมัติผ่านระบบ และอัปเดตตารางเวรอัตโนมัติ</p>
-            <a href="article-detail.html?id=hwss-training" class="article-read-link">อ่านบทความเพิ่มเติม →</a>
-          </div>
-        </article>
-      </div>
+      <div class="articles-grid" id="homeArticlesGrid"></div>
     </div>
   </section>
 
@@ -1805,6 +1762,32 @@
         item.classList.toggle('active');
       });
     });
+  </script>
+  <script src="js/articles-data.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById('homeArticlesGrid');
+      if (!grid || typeof ARTICLES === 'undefined') return;
+
+      // ดึงเฉพาะบทความที่มีรูปภาพแล้ว 3 อันล่าสุด (เรียงวันที่ไว้แล้วใน articles-data.js)
+      const latestThree = ARTICLES
+        .filter(item => item.image)
+        .slice(0, 3);
+
+      grid.innerHTML = latestThree.map(item => `
+        <article class="article-card">
+          <div class="article-img-wrap">
+            <img src="${item.image}" alt="${item.title}">
+          </div>
+          <div class="article-slide-content">
+            <span class="article-tag">${item.tag}</span>
+            <h3>${item.title}</h3>
+            <p>${item.description || ''}</p>
+            <a href="article-detail.html?id=${item.id}" class="article-read-link">อ่านบทความเพิ่มเติม →</a>
+          </div>
+        </article>
+      `).join('');
+    })();
   </script>
   <script src="js/mobile-menu.js"></script>
 </body>
