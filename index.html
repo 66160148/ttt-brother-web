@@ -410,13 +410,25 @@
     }
 
     @keyframes pulseGlow {
-      0% { transform: translateX(-50%) scale(1); opacity: 0.7; }
-      100% { transform: translateX(-50%) scale(1.18); opacity: 1; }
+      0% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: translateX(-50%) scale(1.18);
+        opacity: 1;
+      }
     }
 
     @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(60px, 40px) scale(1.15); }
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate(60px, 40px) scale(1.15);
+      }
     }
 
     .hero-content {
@@ -1079,32 +1091,21 @@
 
     @media (max-width: 768px) {
 
-      .nav-links,
-      .btn-nav-demo {
-        display: none;
+      /* ปรับขนาดหัวข้อ Hero บนมือถือให้พอดี 2 บรรทัดเหมือนคอม/iPad */
+      .hero-title {
+        font-size: clamp(1.15rem, 5vw, 1.8rem);
+        line-height: 1.4;
+        white-space: nowrap;
       }
 
-      .mobile-menu-btn {
+      .hero-title br {
         display: block;
+        /* คงการตัดขึ้นบรรทัดใหม่ที่จุดเดิมไว้ */
       }
 
-      .grid-3,
-      .grid-5,
-      .articles-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      /* บนมือถือให้แสดงเนื้อหาบทความอัตโนมัติเพราะไม่มีเมาส์ชี้ */
-      .article-slide-content {
-        max-height: 260px;
-        opacity: 1;
-        transform: translateY(0);
-        padding: 20px 24px 24px;
-        border-top: 1px solid var(--border-light);
+      .hero-subtitle br {
+        display: none;
+        /* ปล่อยให้คำโปรยด้านล่างไหลตามความกว้างจอได้ตามธรรมชาติ */
       }
     }
   </style>
@@ -1139,12 +1140,18 @@
               <p>เลือกระบบที่ตรงกับธุรกิจของคุณ</p>
             </div>
             <div class="dropdown-grid">
-              <a href="products.html?item=pmrp"class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
-              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT SpaceShip</strong><span>TTT SpaceShip</span></a>
-              <a href="products.html?item=hwss"class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
-              <a href="products.html?item=2hand" class="dropdown-card"><strong>2HandToYou</strong><span>สินค้ามือสองครบวงจร</span></a>
-              <a href="products.html?item=smartclinic"class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
-              <a href="products.html?item=saveyang"class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
+              <a href="products.html?item=pmrp"
+                class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
+              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT SpaceShip</strong><span>TTT
+                  SpaceShip</span></a>
+              <a href="products.html?item=hwss"
+                class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
+              <a href="products.html?item=2hand"
+                class="dropdown-card"><strong>2HandToYou</strong><span>สินค้ามือสองครบวงจร</span></a>
+              <a href="products.html?item=smartclinic"
+                class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
+              <a href="products.html?item=saveyang"
+                class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
             </div>
           </div>
         </div>
@@ -1256,7 +1263,10 @@
           </div>
           <span class="link-more">
             ดูรายละเอียดเพิ่มเติม
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </span>
         </a>
         <a href="products.html?item=spaceship" class="product-card">
@@ -1267,7 +1277,10 @@
           </div>
           <span class="link-more">
             ดูรายละเอียดเพิ่มเติม
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </span>
         </a>
         <a href="products.html?item=hwss" class="product-card">
@@ -1278,7 +1291,10 @@
           </div>
           <span class="link-more">
             ดูรายละเอียดเพิ่มเติม
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </span>
         </a>
         <a href="products.html?item=2hand" class="product-card">
@@ -1289,7 +1305,10 @@
           </div>
           <span class="link-more">
             ดูรายละเอียดเพิ่มเติม
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </span>
         </a>
         <a href="products.html?item=smartclinic" class="product-card">
@@ -1300,7 +1319,10 @@
           </div>
           <span class="link-more">
             ดูรายละเอียดเพิ่มเติม
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </span>
         </a>
         <a href="products.html?item=saveyang" class="product-card">
@@ -1311,7 +1333,10 @@
           </div>
           <span class="link-more">
             ดูรายละเอียดเพิ่มเติม
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </span>
         </a>
       </div>
@@ -1503,7 +1528,9 @@
           <div class="article-slide-content">
             <span class="article-tag">TTT Product</span>
             <h3>อุปกรณ์มีครบ แต่หาไม่เจอทุกครั้งที่จะใช้</h3>
-            <p>หมดปัญหาเรื่องการค้นหาอุปกรณ์ด้วย UNAi (อยู่ไหน) ฟีเจอร์ Asset Tracking ระบบติดตามและบริหารจัดการทรัพย์สินภายในอาคาร ผ่าน Bluetooth Tag แค่ 3 ขั้นตอนง่าย ๆ รู้ตำแหน่งบนแผนที่ 3D แบบ Real-time</p>
+            <p>หมดปัญหาเรื่องการค้นหาอุปกรณ์ด้วย UNAi (อยู่ไหน) ฟีเจอร์ Asset Tracking
+              ระบบติดตามและบริหารจัดการทรัพย์สินภายในอาคาร ผ่าน Bluetooth Tag แค่ 3 ขั้นตอนง่าย ๆ รู้ตำแหน่งบนแผนที่ 3D
+              แบบ Real-time</p>
             <a href="article-detail.html?id=unai" class="article-read-link">อ่านบทความเพิ่มเติม →</a>
           </div>
         </article>
@@ -1516,7 +1543,8 @@
           <div class="article-slide-content">
             <span class="article-tag">TTT IT NEWs</span>
             <h3>AI Agent จริง หรือแค่เปลี่ยนชื่อระบบเดิมให้ดูฉลาดขึ้น?</h3>
-            <p>ก่อนลงทุนซื้อระบบที่บอกว่ามี AI Agent อย่าเพิ่งตัดสินใจจากคำโฆษณา! รู้จัก “Agent Washing” พร้อม 5 คำถามเช็กก่อนซื้อ</p>
+            <p>ก่อนลงทุนซื้อระบบที่บอกว่ามี AI Agent อย่าเพิ่งตัดสินใจจากคำโฆษณา! รู้จัก “Agent Washing” พร้อม 5
+              คำถามเช็กก่อนซื้อ</p>
             <a href="article-detail.html?id=featured" class="article-read-link">อ่านบทความเพิ่มเติม →</a>
           </div>
         </article>
@@ -1600,9 +1628,12 @@
           <h5>TTT Brother Co., Ltd.</h5>
           <p>บริษัท ทีทีที บราเธอร์ จำกัด<br>ผู้เชี่ยวชาญด้านระบบบริหารจัดการและบริการด้าน IT Consulting & AI</p>
           <div class="social-pills">
-            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE: @tttbrother</a>
-            <a href="https://www.tiktok.com/@tttbrother.official" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok: tttbrother.official</a>
-            <a href="https://www.facebook.com/TTTBrother" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook: TTT Brother</a>
+            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE:
+              @tttbrother</a>
+            <a href="https://www.tiktok.com/@tttbrother.official" target="_blank" rel="noopener noreferrer"
+              class="social-pill">TikTok: tttbrother.official</a>
+            <a href="https://www.facebook.com/TTTBrother" target="_blank" rel="noopener noreferrer"
+              class="social-pill">Facebook: TTT Brother</a>
           </div>
         </div>
         <div>
@@ -1652,7 +1683,7 @@
   </footer>
 
   <script>
-// เอฟเฟกต์จุดเชื่อมต่อโครงข่าย (Network Particles) ใน Hero Section
+    // เอฟเฟกต์จุดเชื่อมต่อโครงข่าย (Network Particles) ใน Hero Section
     (function () {
       const canvas = document.getElementById('heroCanvas');
       if (!canvas) return;
@@ -1660,13 +1691,13 @@
       const hero = canvas.parentElement;
 
       let width, height, particles = [];
-      const mouse = { x: null, y: null, radius: 140 };
+      const mouse = {x: null, y: null, radius: 140};
 
       function resize() {
         width = canvas.width = hero.offsetWidth;
         height = canvas.height = hero.offsetHeight;
         const count = Math.min(Math.floor((width * height) / 18000), 65);
-        particles = Array.from({ length: count }, () => ({
+        particles = Array.from({length: count}, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
           vx: (Math.random() - 0.5) * 0.55,
@@ -1751,7 +1782,7 @@
             serviceScroll.scrollLeft += e.deltaY * 1.2;
           }
         }
-      }, { passive: false });
+      }, {passive: false});
     }
 
     // เปลี่ยนสี Navbar เมื่อเลื่อนหน้าจอลงมา
