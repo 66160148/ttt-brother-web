@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="css/responsive.css">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --ttt-deep-navy: #002B60;
@@ -23,9 +26,14 @@
       --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html, body {
+    html,
+    body {
       scroll-behavior: smooth;
       font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif !important;
       color: var(--text-dark);
@@ -34,9 +42,19 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body { overflow-x: hidden; }
-    a { text-decoration: none; color: inherit; transition: var(--transition); }
-    ul { list-style: none; }
+    body {
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+    }
 
     .container {
       width: 100%;
@@ -45,7 +63,9 @@
       padding: 0 5%;
     }
 
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
     /* ==========================================================================
        Light Navbar (Exact Match across all pages)
@@ -64,8 +84,17 @@
       transition: var(--transition);
     }
 
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
-    .brand-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
     .logo-box {
       width: 42px !important;
@@ -80,12 +109,36 @@
       overflow: hidden;
     }
 
-    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-text strong { display: block; font-size: 1.05rem !important; font-weight: 700 !important; color: var(--ttt-deep-navy); line-height: 1.2 !important; }
-    .brand-text span { display: block; font-size: 0.76rem !important; color: var(--text-muted); font-weight: 400 !important; }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
-    .nav-links { display: flex; align-items: center; gap: 32px !important; }
-    .nav-item { position: relative; }
+    .brand-text strong {
+      display: block;
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+      color: var(--ttt-deep-navy);
+      line-height: 1.2 !important;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.76rem !important;
+      color: var(--text-muted);
+      font-weight: 400 !important;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px !important;
+    }
+
+    .nav-item {
+      position: relative;
+    }
 
     .nav-link {
       font-size: 0.95rem !important;
@@ -97,9 +150,21 @@
       color: var(--ttt-deep-navy);
     }
 
-    .nav-link:hover, .nav-link.active { color: var(--ttt-sky); font-weight: 500 !important; }
-    .nav-link svg { width: 12px; height: 12px; transition: transform 0.25s ease; }
-    .nav-item:hover .nav-link svg { transform: rotate(180deg); }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ttt-sky);
+      font-weight: 500 !important;
+    }
+
+    .nav-link svg {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item:hover .nav-link svg {
+      transform: rotate(180deg);
+    }
 
     .mega-dropdown {
       position: absolute;
@@ -119,19 +184,72 @@
       z-index: 1005;
     }
 
-    .mega-dropdown::before { content: ''; position: absolute; top: -14px; left: 0; width: 100%; height: 14px; }
-    .nav-item:hover .mega-dropdown { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .mega-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -14px;
+      left: 0;
+      width: 100%;
+      height: 14px;
+    }
 
-    .dropdown-header { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); }
-    .dropdown-header h4 { font-size: 0.95rem; color: var(--ttt-navy); }
-    .dropdown-header p { font-size: 0.78rem; color: var(--text-muted); }
+    .nav-item:hover .mega-dropdown {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
 
-    .dropdown-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .dropdown-card { padding: 10px 12px; border-radius: 8px; background: #F8FAFC; border: 1px solid transparent; }
-    .dropdown-card:hover { background: var(--sky-10); border-color: var(--ttt-sky); transform: translateX(3px); }
-    .dropdown-card strong { display: block; font-size: 0.86rem; color: var(--ttt-navy); }
-    .dropdown-card span { display: block; font-size: 0.74rem; color: var(--text-muted); }
-    .dropdown-card.full-span { grid-column: span 2; }
+    .dropdown-header {
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .dropdown-header h4 {
+      font-size: 0.95rem;
+      color: var(--ttt-navy);
+    }
+
+    .dropdown-header p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .dropdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .dropdown-card {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #F8FAFC;
+      border: 1px solid transparent;
+    }
+
+    .dropdown-card:hover {
+      background: var(--sky-10);
+      border-color: var(--ttt-sky);
+      transform: translateX(3px);
+    }
+
+    .dropdown-card strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--ttt-navy);
+    }
+
+    .dropdown-card span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .dropdown-card.full-span {
+      grid-column: span 2;
+    }
 
     .btn-nav-navy {
       padding: 10px 26px !important;
@@ -141,7 +259,11 @@
       font-size: 0.92rem !important;
       font-weight: 600 !important;
     }
-    .btn-nav-navy:hover { background: var(--ttt-navy); transform: translateY(-1px); }
+
+    .btn-nav-navy:hover {
+      background: var(--ttt-navy);
+      transform: translateY(-1px);
+    }
 
     /* ==========================================================================
        Breadcrumb & Top Spacer
@@ -156,8 +278,14 @@
       margin-bottom: 16px;
     }
 
-    .breadcrumb a { color: var(--ttt-sky); font-weight: 500; }
-    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb a {
+      color: var(--ttt-sky);
+      font-weight: 500;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
 
     /* ==========================================================================
        Layout 1: Event / Activity (Sport Day & Outing & General Articles)
@@ -390,7 +518,9 @@
       grid-template-columns: 1.4fr 1fr;
     }
 
-    .org-service-row.reverse .org-img-box { order: 2; }
+    .org-service-row.reverse .org-img-box {
+      order: 2;
+    }
 
     .org-img-box {
       width: 100%;
@@ -513,7 +643,8 @@
 
     .news-infographic img {
       width: 100%;
-      height: auto;       /* ให้ความสูงปรับตามสัดส่วนจริงของรูป ไม่โดนตัด */
+      height: auto;
+      /* ให้ความสูงปรับตามสัดส่วนจริงของรูป ไม่โดนตัด */
       display: block;
     }
 
@@ -602,35 +733,117 @@
       justify-content: center;
     }
 
-    .footer-logo-card img { max-width: 100%; max-height: 100%; object-fit: contain; }
-    .footer h5 { font-size: 0.86rem; font-weight: 700; margin-bottom: 14px; }
-    .footer ul li { margin-bottom: 8px; }
-    .footer ul a, .footer p { font-size: 0.78rem; color: rgba(255, 255, 255, 0.78); line-height: 1.55; }
-    .footer ul a:hover { color: var(--ttt-sky); }
+    .footer-logo-card img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
 
-    .social-pills { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
-    .social-pill { display: inline-block; padding: 4px 10px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 5px; font-size: 0.74rem; width: fit-content; }
-    .social-pill:hover { background: var(--ttt-sky); border-color: var(--ttt-sky); }
-    .footer-bottom { text-align: center; padding-top: 20px; font-size: 0.74rem; color: rgba(255, 255, 255, 0.55); }
+    .footer h5 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .footer ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer ul a,
+    .footer p {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.55;
+    }
+
+    .footer ul a:hover {
+      color: var(--ttt-sky);
+    }
+
+    .social-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .social-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 5px;
+      font-size: 0.74rem;
+      width: fit-content;
+    }
+
+    .social-pill:hover {
+      background: var(--ttt-sky);
+      border-color: var(--ttt-sky);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
 
     @media (max-width: 1100px) {
-      .gallery-grid, .tech-grid { grid-template-columns: repeat(2, 1fr); }
-      .values-grid, .industry-grid { grid-template-columns: 1fr; }
-      .org-service-row, .org-service-row.reverse { grid-template-columns: 1fr; gap: 20px; }
-      .org-service-row.reverse .org-img-box { order: 0; }
+
+      .gallery-grid,
+      .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .values-grid,
+      .industry-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .org-service-row,
+      .org-service-row.reverse {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .org-service-row.reverse .org-img-box {
+        order: 0;
+      }
     }
+
     @media (max-width: 960px) {
-      .news-grid { grid-template-columns: 1fr; gap: 28px; }
-      .event-meta-bar { grid-template-columns: 1fr; gap: 12px; }
-      .footer-grid { grid-template-columns: repeat(3, 1fr); }
+      .news-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .event-meta-bar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
+
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .gallery-grid, .tech-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links {
+        display: none;
+      }
+
+      .gallery-grid,
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- Light Navbar -->
@@ -638,7 +851,8 @@
     <div class="container nav-inner">
       <a href="index.html" class="brand-logo">
         <div class="logo-box">
-          <img src="images/logo.png" alt="TTT" onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=\'color:#01408F;font-size:0.9rem;\'>TT</strong>';">
+          <img src="images/logo.png" alt="TTT"
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=\'color:#01408F;font-size:0.9rem;\'>TT</strong>';">
         </div>
         <div class="brand-text">
           <strong>TTT Brother Co.,Ltd.</strong>
@@ -649,31 +863,56 @@
       <nav class="nav-links">
         <div class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></div>
         <div class="nav-item">
-          <a href="products.html" class="nav-link">โปรดักส์ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+          <a href="products.html" class="nav-link">โปรดักส์ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M6 9l6 6 6-6" />
+            </svg></a>
           <div class="mega-dropdown">
-            <div class="dropdown-header"><h4>โปรดักส์ของ TTT (6 ระบบ)</h4><p>เลือกระบบที่ตรงกับธุรกิจของคุณ</p></div>
+            <div class="dropdown-header">
+              <h4>โปรดักส์ของ TTT (6 ระบบ)</h4>
+              <p>เลือกระบบที่ตรงกับธุรกิจของคุณ</p>
+            </div>
             <div class="dropdown-grid">
-              <a href="products.html?item=pmrp"class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
-              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT SpaceShip</strong><span>TTT SpaceShip</span></a>
-              <a href="products.html?item=hwss"class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
-              <a href="products.html?item=2hand" class="dropdown-card"><strong>2HandToYou</strong><span>สินค้ามือสองครบวงจร</span></a>
-              <a href="products.html?item=smartclinic"class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
-              <a href="products.html?item=saveyang"class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
+              <a href="products.html?item=pmrp"
+                class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
+              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT SpaceShip</strong><span>TTT
+                  SpaceShip</span></a>
+              <a href="products.html?item=hwss"
+                class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
+              <a href="products.html?item=2hand"
+                class="dropdown-card"><strong>2HandToYou</strong><span>สินค้ามือสองครบวงจร</span></a>
+              <a href="products.html?item=smartclinic"
+                class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
+              <a href="products.html?item=saveyang"
+                class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
             </div>
           </div>
         </div>
         <div class="nav-item">
-          <a href="services.html" class="nav-link">บริการ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+          <a href="services.html" class="nav-link">บริการ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M6 9l6 6 6-6" />
+            </svg></a>
           <div class="mega-dropdown">
-            <div class="dropdown-header"><h4>บริการด้าน IT และ AI</h4><p>โซลูชันครบวงจรสำหรับธุรกิจยุคดิจิทัล</p></div>
+            <div class="dropdown-header">
+              <h4>บริการด้าน IT และ AI</h4>
+              <p>โซลูชันครบวงจรสำหรับธุรกิจยุคดิจิทัล</p>
+            </div>
             <div class="dropdown-grid">
-              <a href="services.html?service=consulting" class="dropdown-card"><strong>IT Consulting</strong><span>ให้คำปรึกษาด้านไอที</span></a>
-              <a href="services.html?service=outsource" class="dropdown-card"><strong>IT Outsource</strong><span>จัดหาบุคลากรไอที</span></a>
-              <a href="services.html?service=aisecurity" class="dropdown-card"><strong>AI & Security</strong><span>โซลูชัน AI และความปลอดภัย</span></a>
-              <a href="services.html?service=facerec" class="dropdown-card"><strong>Face Recognition</strong><span>ระบบจดจำใบหน้า</span></a>
-              <a href="services.html?service=cctv" class="dropdown-card"><strong>CCTV</strong><span>ระบบกล้องวงจรปิดอัจฉริยะ</span></a>
-              <a href="services.html?service=rpa" class="dropdown-card"><strong>RPA</strong><span>ระบบอัตโนมัติลดงานซ้ำซ้อน</span></a>
-              <a href="services.html?service=hwsw" class="dropdown-card full-span"><strong>Hardware & Software Solution</strong><span>จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์องค์กร</span></a>
+              <a href="services.html?service=consulting" class="dropdown-card"><strong>IT
+                  Consulting</strong><span>ให้คำปรึกษาด้านไอที</span></a>
+              <a href="services.html?service=outsource" class="dropdown-card"><strong>IT
+                  Outsource</strong><span>จัดหาบุคลากรไอที</span></a>
+              <a href="services.html?service=aisecurity" class="dropdown-card"><strong>AI &
+                  Security</strong><span>โซลูชัน AI และความปลอดภัย</span></a>
+              <a href="services.html?service=facerec" class="dropdown-card"><strong>Face
+                  Recognition</strong><span>ระบบจดจำใบหน้า</span></a>
+              <a href="services.html?service=cctv"
+                class="dropdown-card"><strong>CCTV</strong><span>ระบบกล้องวงจรปิดอัจฉริยะ</span></a>
+              <a href="services.html?service=rpa"
+                class="dropdown-card"><strong>RPA</strong><span>ระบบอัตโนมัติลดงานซ้ำซ้อน</span></a>
+              <a href="services.html?service=hwsw" class="dropdown-card full-span"><strong>Hardware & Software
+                  Solution</strong><span>จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์องค์กร</span></a>
             </div>
           </div>
         </div>
@@ -775,7 +1014,9 @@
         <div class="org-img-box">ภาพประกอบ<br>336×224 px • ไฟล์ 2x: 672×448</div>
         <div>
           <h3>IT Consulting</h3>
-          <p>ให้คำปรึกษาและวางแผนกลยุทธ์ด้านเทคโนโลยีสารสนเทศอย่างรอบด้าน เราช่วยวิเคราะห์โครงสร้างระบบเดิม ค้นหาโอกาสในการปรับปรุงประสิทธิภาพ และออกแบบสถาปัตยกรรมระบบ (System Architecture) รวมถึงแผนการลงทุนด้านไอทีที่คุ้มค่าและสอดคล้องกับเป้าหมายธุรกิจ</p>
+          <p>ให้คำปรึกษาและวางแผนกลยุทธ์ด้านเทคโนโลยีสารสนเทศอย่างรอบด้าน เราช่วยวิเคราะห์โครงสร้างระบบเดิม
+            ค้นหาโอกาสในการปรับปรุงประสิทธิภาพ และออกแบบสถาปัตยกรรมระบบ (System Architecture)
+            รวมถึงแผนการลงทุนด้านไอทีที่คุ้มค่าและสอดคล้องกับเป้าหมายธุรกิจ</p>
         </div>
       </div>
 
@@ -788,7 +1029,8 @@
       </div>
 
       <h2 class="sec-heading">เรารองรับธุรกิจกลุ่มไหนบ้าง</h2>
-      <p style="color:var(--text-muted); margin:-10px 0 24px;">ความเข้าใจเชิงลึกในบริบทของแต่ละอุตสาหกรรม ช่วยให้เราออกแบบโซลูชันที่ตอบโจทย์ข้อกำหนดและความท้าทายเฉพาะทางได้อย่างตรงจุด</p>
+      <p style="color:var(--text-muted); margin:-10px 0 24px;">ความเข้าใจเชิงลึกในบริบทของแต่ละอุตสาหกรรม
+        ช่วยให้เราออกแบบโซลูชันที่ตอบโจทย์ข้อกำหนดและความท้าทายเฉพาะทางได้อย่างตรงจุด</p>
       <div class="industry-grid">
         <div class="industry-card">
           <h4>ชื่อกลุ่มธุรกิจ</h4>
@@ -805,7 +1047,9 @@
       </div>
 
       <h2 class="sec-heading">เทคโนโลยีและความเชี่ยวชาญ</h2>
-      <p style="color:var(--text-muted); margin:-10px 0 24px;">เราเลือกใช้ชุดเทคโนโลยีสมัยใหม่ที่ได้รับการยอมรับในระดับสากล จัดกลุ่มตามสถาปัตยกรรมระบบเพื่อประสิทธิภาพ ความปลอดภัย และการขยายตัวในระยะยาว</p>
+      <p style="color:var(--text-muted); margin:-10px 0 24px;">
+        เราเลือกใช้ชุดเทคโนโลยีสมัยใหม่ที่ได้รับการยอมรับในระดับสากล จัดกลุ่มตามสถาปัตยกรรมระบบเพื่อประสิทธิภาพ
+        ความปลอดภัย และการขยายตัวในระยะยาว</p>
       <div class="tech-grid">
         <div class="tech-card">
           <h4>Frontend</h4>
@@ -881,16 +1125,20 @@
       <div class="footer-grid">
         <div>
           <div class="footer-logo-card">
-            <img src="images/logo.png" alt="TTT Brother Co., Ltd." onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=\'color:#01408F;font-size:1.8rem;\'>TT</strong><span style=\'color:#002B60;font-size:0.6rem;margin-top:4px;\'>TTT Brother Co.,Ltd.</span>';">
+            <img src="images/logo.png" alt="TTT Brother Co., Ltd."
+              onerror="this.style.display='none'; this.parentElement.innerHTML='<strong style=\'color:#01408F;font-size:1.8rem;\'>TT</strong><span style=\'color:#002B60;font-size:0.6rem;margin-top:4px;\'>TTT Brother Co.,Ltd.</span>';">
           </div>
         </div>
         <div>
           <h5>TTT Brother Co., Ltd.</h5>
           <p>บริษัท ทีทีที บราเธอร์ จำกัด<br>ผู้เชี่ยวชาญด้านระบบบริหารจัดการและบริการด้าน IT Consulting & AI</p>
           <div class="social-pills">
-            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE: @tttbrother</a>
-            <a href="https://www.tiktok.com/@tttbrother.official" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok: tttbrother.official</a>
-            <a href="https://www.facebook.com/TTTBrother" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook: TTT Brother</a>
+            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE:
+              @tttbrother</a>
+            <a href="https://www.tiktok.com/@tttbrother.official" target="_blank" rel="noopener noreferrer"
+              class="social-pill">TikTok: tttbrother.official</a>
+            <a href="https://www.facebook.com/TTTBrother" target="_blank" rel="noopener noreferrer"
+              class="social-pill">Facebook: TTT Brother</a>
           </div>
         </div>
         <div>
@@ -942,6 +1190,41 @@
   <script>
     // ข้อมูลบทความแต่ละชิ้น (id ตรงกับหน้า articles.html)
     const ARTICLE_DETAILS = {
+      'hwss-training': {
+        layout: 'news',
+        category: 'TTT Product',
+        tag: 'HWSS',
+        title: 'อยากไปอบรม ขอผ่านระบบได้เลย!',
+        published: '23 ธ.ค. 2026',
+        image: 'images/image3.jpg',
+        bullets: [
+          'พยาบาลสามารถยื่นคำร้องขอเข้าฝึกอบรมด้วยตนเองผ่านระบบ เช่นเดียวกับการขอเวรหรือขอหยุด',
+          'หัวหน้าวอร์ดตรวจสอบและพิจารณาอนุมัติคำร้องผ่านระบบได้ทันที พร้อมอัปเดตลงตารางเวรอัตโนมัติ',
+          'ระบบนำข้อมูลวันอบรมไปประกอบการคำนวณจัดตารางเวรตามกฎที่กำหนด ลดขั้นตอนการประสานงานและงานซ้ำซ้อน'
+        ],
+        body: `
+          <p style="margin-bottom: 14px;">
+            การพัฒนาความรู้และทักษะของบุคลากรทางการแพทย์เป็นเรื่องสำคัญ แต่การขอเข้าฝึกอบรมในแต่ละครั้ง อาจมาพร้อมกับขั้นตอนการประสานงานและการปรับตารางเวรที่ยุ่งยาก
+          </p>
+          <p style="margin-bottom: 14px;">
+            <strong>HWSS</strong> ช่วยให้การขอเข้าฝึกอบรมเป็นเรื่องง่าย ผ่านฟีเจอร์ <strong>Personal Schedule Preference (แจ้งความประสงค์ตารางเวร)</strong>:
+          </p>
+          <ol style="padding-left: 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px;">
+            <li><strong>ยื่นคำร้องด้วยตนเอง:</strong> พยาบาลสามารถแจ้งความประสงค์เข้าฝึกอบรมผ่านระบบได้ เช่นเดียวกับการขอเวรหรือขอหยุด</li>
+            <li><strong>อนุมัติผ่านระบบ:</strong> หัวหน้าวอร์ดสามารถตรวจสอบและพิจารณาอนุมัติคำร้องได้</li>
+            <li><strong>อัปเดตตารางเวรอัตโนมัติ:</strong> เมื่อคำร้องได้รับการอนุมัติ ระบบจะอัปเดตข้อมูลลงในตารางเวรทันที</li>
+            <li><strong>คำนึงถึงเงื่อนไขวันอบรม:</strong> ระบบนำข้อมูลวันอบรมมาประกอบการคำนวณจัดตารางเวรตามกฎที่กำหนด</li>
+          </ol>
+          <p style="margin-bottom: 14px;">
+            ลดขั้นตอนการประสานงาน ลดงานซ้ำซ้อน เปิดโอกาสให้บุคลากรได้พัฒนาศักยภาพ พร้อมบริหารตารางเวรอย่างเป็นระบบ
+          </p>
+          <p style="margin-bottom: 14px;">
+            <strong>📩 อยากเห็นว่า HWSS ทำงานจริงอย่างไร?</strong><br>
+            ทัก Inbox หรือ <a href="demo.html">นัดหมาย Demo</a> เพื่อขอดูตัวอย่างการใช้งานได้เลย!
+          </p>
+        `,
+        tags: ['TTTBrother', 'HWSS', 'HealthcareWorkforceSchedulingSystem', 'จัดตารางเวรอัตโนมัติ', 'บริหารบุคลากรทางการแพทย์', 'โรงพยาบาลยุคใหม่']
+      },
       // === Featured Article (AI Agent / Agent Washing) ===
       'featured': {
         layout: 'news',
@@ -1233,4 +1516,5 @@
   </script>
   <script src="js/mobile-menu.js"></script>
 </body>
+
 </html>
