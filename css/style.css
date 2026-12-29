@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TTT Brother Co., Ltd. - Official CI Color Guide v1.0 & Motion Graphics
+   TTT Brother Co., Ltd. - Official CI Color Guide v1.0 & Design System
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -10,7 +10,7 @@
   --ttt-deep-navy: #002B60;   /* Wordmark & Main Body Text */
   --white: #FFFFFF;           /* Base Background */
 
-  /* Official Supporting Tints (Page 07) */
+  /* Official Supporting Tints */
   --navy-80: #3466A5;
   --navy-60: #678CBC;
   --navy-40: #99B3D2;
@@ -33,7 +33,7 @@
   --shadow-lg: 0 20px 40px -10px rgba(0, 43, 96, 0.16);
   --shadow-glow: 0 0 24px rgba(18, 166, 252, 0.42);
 
-  --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -42,18 +42,25 @@
   padding: 0;
 }
 
-html {
+html,
+body {
   scroll-behavior: smooth;
   font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif;
   color: var(--ttt-deep-navy);
   background-color: var(--white);
   line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
   overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  color: var(--ttt-deep-navy);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 a {
@@ -72,14 +79,14 @@ img {
 }
 
 .container {
-      width: 100%;
-      max-width: 1640px;
-      margin: 0 auto;
-      padding: 0 5%;
-    }
+  width: 100%;
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
 
 /* ==========================================================================
-   Typography & Buttons (Strict WCAG Contrast per CI Guide Page 08)
+   Typography & Buttons
    ========================================================================== */
 .section-eyebrow {
   display: inline-block;
@@ -123,7 +130,6 @@ img {
   overflow: hidden;
 }
 
-/* ปุ่มเน้นสีฟ้า TTT Sky Blue คู่กับตัวอักษร Deep Navy (#002B60) ตามกติกา CI หน้า 04 & 08 */
 .btn-primary {
   background: var(--ttt-sky);
   color: var(--ttt-deep-navy);
@@ -136,7 +142,6 @@ img {
   box-shadow: var(--shadow-glow);
 }
 
-/* ปุ่มหลักสี TTT Navy (#01408F) คู่กับตัวอักษรขาว */
 .btn-navy {
   background: var(--ttt-navy);
   color: var(--white);
@@ -194,14 +199,14 @@ img {
 }
 
 .navbar.navbar-light {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--navy-20);
   color: var(--ttt-deep-navy);
 }
 
 .navbar.scrolled {
-  background: rgba(0, 43, 96, 0.95);
+  background: rgba(0, 43, 96, 0.96);
   backdrop-filter: blur(16px);
   padding: 12px 0;
   box-shadow: 0 4px 20px rgba(0, 43, 96, 0.22);
@@ -224,41 +229,50 @@ img {
   gap: 12px;
 }
 
-.logo-mark {
-  width: 38px;
-  height: 38px;
+.logo-mark,
+.logo-box,
+.logo-white-box {
+  width: 42px;
+  height: 42px;
   background: var(--white);
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  color: var(--ttt-navy);
-  font-size: 1.1rem;
-  box-shadow: var(--shadow-sm);
+  padding: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
-.navbar-light .logo-mark {
-  background: var(--ttt-navy);
-  color: var(--white);
+.navbar-light .logo-box {
+  border: 1px solid var(--navy-20);
+}
+
+.logo-box img,
+.logo-white-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .brand-text strong {
   display: block;
-  font-size: 0.95rem;
-  line-height: 1.15;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .brand-text span {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 400;
   opacity: 0.85;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 30px;
 }
 
 .nav-item {
@@ -266,8 +280,8 @@ img {
 }
 
 .nav-link {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -279,11 +293,6 @@ img {
 .nav-link.active {
   opacity: 1;
   color: var(--ttt-sky);
-}
-
-.navbar-light .nav-link:hover,
-.navbar-light .nav-link.active {
-  color: var(--ttt-navy);
 }
 
 .nav-link svg {
@@ -313,7 +322,7 @@ img {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: var(--transition);
   z-index: 1005;
 }
 
@@ -389,76 +398,19 @@ img {
   grid-column: span 2;
 }
 
-.mobile-menu-btn {
-  display: none;
-  background: none;
-  border: none;
-  color: inherit;
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-
 /* ==========================================================================
-   Hero Sections (TTT Navy #01408F & TTT Deep Navy #002B60)
+   Hero Sections
    ========================================================================== */
 .hero-home {
   position: relative;
   min-height: 620px;
-  padding: 170px 0 110px;
+  padding: 160px 0 100px;
   background: linear-gradient(155deg, var(--ttt-navy) 0%, var(--ttt-deep-navy) 100%);
   color: var(--white);
   text-align: center;
   overflow: hidden;
   display: flex;
   align-items: center;
-}
-
-.hero-grid-bg {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    linear-gradient(rgba(18, 166, 252, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 166, 252, 0.12) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
-  animation: gridMove 20s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes gridMove {
-  0% { transform: translateY(0); }
-  100% { transform: translateY(48px); }
-}
-
-.hero-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(85px);
-  opacity: 0.35;
-  pointer-events: none;
-  animation: floatOrb 9s ease-in-out infinite alternate;
-}
-
-.hero-orb-1 {
-  width: 380px;
-  height: 380px;
-  background: var(--ttt-sky);
-  top: -80px;
-  left: -80px;
-}
-
-.hero-orb-2 {
-  width: 320px;
-  height: 320px;
-  background: var(--ttt-sky);
-  bottom: -60px;
-  right: -60px;
-  animation-delay: -4s;
-}
-
-@keyframes floatOrb {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(30px, 25px) scale(1.12); }
 }
 
 .hero-content {
@@ -478,9 +430,9 @@ img {
 }
 
 .hero-title {
-  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  font-size: clamp(1.75rem, 3.6vw, 2.85rem);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.25;
   margin-bottom: 20px;
   color: var(--white);
 }
@@ -490,7 +442,7 @@ img {
 }
 
 .hero-desc {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--sky-10);
   max-width: 660px;
   margin: 0 auto 34px;
@@ -503,7 +455,6 @@ img {
   flex-wrap: wrap;
 }
 
-/* Subpage Soft Sky Hero using Official Tints (#D0EDFE -> #E7F6FF -> #FFFFFF) */
 .hero-subpage {
   padding: 145px 0 70px;
   background: linear-gradient(180deg, var(--sky-20) 0%, var(--sky-10) 60%, var(--white) 100%);
@@ -524,7 +475,7 @@ img {
 }
 
 .img-placeholder {
-  background: linear-gradient(135deg, var(--navy-10), var(--navy-20));
+  background: var(--navy-10);
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
@@ -536,21 +487,6 @@ img {
   font-weight: 600;
   padding: 24px;
   border: 1px solid var(--navy-20);
-  position: relative;
-  overflow: hidden;
-}
-
-.img-placeholder::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
-  transform: translateX(-100%);
-  animation: shimmer 3.5s infinite;
-}
-
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
 }
 
 .card-hover {
@@ -559,11 +495,10 @@ img {
   border-radius: var(--radius-md);
   padding: 24px;
   transition: var(--transition);
-  position: relative;
 }
 
 .card-hover:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   border-color: var(--ttt-sky);
   box-shadow: var(--shadow-lg);
 }
@@ -574,7 +509,7 @@ img {
 }
 
 .card-hover p {
-  color: var(--ttt-deep-navy) !important;
+  color: var(--ttt-deep-navy);
 }
 
 .card-num {
@@ -588,7 +523,7 @@ img {
   margin-bottom: 10px;
 }
 
-/* Filter Tabs (Products & Services) */
+/* Filter Tabs */
 .filter-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -650,7 +585,6 @@ img {
   align-items: center;
   justify-content: space-between;
   text-align: left;
-  font-family: inherit;
   font-size: 1rem;
   font-weight: 700;
   color: var(--ttt-deep-navy);
@@ -682,9 +616,7 @@ img {
   padding-bottom: 20px;
 }
 
-/* ==========================================================================
-   Scroll Reveal Motion Classes
-   ========================================================================== */
+/* Scroll Reveal */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -697,12 +629,12 @@ img {
 }
 
 /* ==========================================================================
-   Footer (TTT Deep Navy #002B60)
+   Footer
    ========================================================================== */
 .footer {
   background: var(--ttt-deep-navy);
   color: var(--white);
-  padding: 64px 0 28px;
+  padding: 60px 0 24px;
   margin-top: 40px;
 }
 
@@ -710,58 +642,59 @@ img {
   display: grid;
   grid-template-columns: 1.1fr 1.4fr 1.2fr 1.2fr 1fr 1.3fr;
   gap: 28px;
-  padding-bottom: 48px;
+  padding-bottom: 44px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+.footer-logo-card,
 .footer-logo-box {
   background: var(--white);
   color: var(--ttt-navy);
   border-radius: var(--radius-md);
-  padding: 18px;
+  padding: 12px;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 115px;
-  height: 115px;
-  font-weight: 800;
-  font-size: 1.8rem;
+  width: 105px;
+  height: 105px;
+  overflow: hidden;
 }
 
-.footer-logo-box span {
-  font-size: 0.62rem;
-  color: var(--ttt-deep-navy);
-  margin-top: 6px;
+.footer-logo-card img,
+.footer-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .footer h5 {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   color: var(--white);
 }
 
 .footer ul li {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .footer ul a,
 .footer p {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.82);
+  line-height: 1.55;
 }
 
 .footer ul a:hover {
   color: var(--ttt-sky);
-  padding-left: 4px;
 }
 
 .social-pills {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .social-pill {
@@ -783,13 +716,13 @@ img {
 
 .footer-bottom {
   text-align: center;
-  padding-top: 24px;
-  font-size: 0.78rem;
+  padding-top: 22px;
+  font-size: 0.76rem;
   color: rgba(255, 255, 255, 0.65);
 }
 
 /* ==========================================================================
-   Demo Modal
+   Modal & Form Controls
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
@@ -856,7 +789,6 @@ img {
   padding: 11px 14px;
   border: 1px solid var(--navy-20);
   border-radius: var(--radius-sm);
-  font-family: inherit;
   font-size: 0.92rem;
   color: var(--ttt-deep-navy);
 }
@@ -867,9 +799,7 @@ img {
   box-shadow: 0 0 0 3px rgba(18, 166, 252, 0.2);
 }
 
-/* ==========================================================================
-   Responsive Design
-   ========================================================================== */
+/* Shared Tablet Breakpoint */
 @media (max-width: 1024px) {
   .footer-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -879,46 +809,9 @@ img {
   }
 }
 
-@media (max-width: 860px) {
-  .nav-links, .nav-cta {
-    display: none;
-  }
-  .nav-links.mobile-open {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: var(--ttt-deep-navy);
-    color: var(--white);
-    padding: 24px;
-    gap: 16px;
-    align-items: flex-start;
-  }
-  .mega-dropdown {
-    position: static;
-    transform: none;
-    width: 100%;
-    margin-top: 10px;
-    display: none;
-  }
-  .nav-item.open .mega-dropdown {
-    display: block;
-    opacity: 1;
-    visibility: visible;
-  }
-  .mobile-menu-btn {
-    display: block;
-  }
+@media (max-width: 768px) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 560px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
   }
   .dropdown-grid {
     grid-template-columns: 1fr;
@@ -926,15 +819,4 @@ img {
   .dropdown-card.full-span {
     grid-column: span 1;
   }
-}
-
-/* บังคับให้ทุกตัวอักษร ป้ายกำกับสีฟ้า และปุ่ม ใช้ฟอนต์เดียวกันทั้งเว็บ */
-body,
-h1, h2, h3, h4, h5, h6,
-p, span, a, li, button, input, select, textarea,
-.section-eyebrow,
-.btn,
-.btn-primary,
-.btn-outline {
-  font-family: 'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif !important;
 }

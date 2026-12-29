@@ -1,12 +1,22 @@
 /* ==========================================================================
-   TTT Brother — Global Mobile Responsive Styles
+   TTT Brother — Global Mobile Responsive & Accessibility Styles
    ========================================================================== */
 
-/* ปุ่ม Hamburger (ซ่อนบนจอคอม แสดงบนมือถือ) */
+/* กันเมนูและปุ่มตกบรรทัดบนหน้าจอคอมและแท็บเล็ตแนวนอน */
+.navbar .nav-link,
+.navbar .btn-nav-demo,
+.navbar .btn-nav-navy,
+.navbar .nav-cta,
+.navbar .brand-text strong,
+.navbar .brand-text span {
+  white-space: nowrap;
+}
+
+/* ปุ่ม Hamburger (ซ่อนบนจอคอม แสดงบนหน้าจอ <= 1120px) */
 .mobile-menu-btn {
-  display: none !important;
+  display: none;
   background: none;
-  border: 1px solid rgba(128, 128, 128, 0.3);
+  border: 1px solid rgba(128, 128, 128, 0.35);
   border-radius: 8px;
   width: 42px;
   height: 42px;
@@ -20,17 +30,13 @@
   transition: all 0.2s ease;
 }
 
-.navbar:not(.scrolled) .mobile-menu-btn {
-  color: inherit;
-}
-
 /* ลิ้นชักเมนูมือถือ (Mobile Drawer) */
 .mobile-nav-drawer {
   position: fixed;
-  top: 72px;
+  top: 74px;
   left: 0;
   width: 100%;
-  max-height: calc(100vh - 72px);
+  max-height: calc(100vh - 74px);
   overflow-y: auto;
   background: #FFFFFF;
   color: #002B60;
@@ -71,12 +77,14 @@
   text-decoration: none;
 }
 
+/* ใช้ #006BB3 บนพื้นขาวเพื่อให้ผ่าน Contrast 4.5:1 (UX-007) */
 .mobile-nav-list a:hover,
 .mobile-nav-list a.active {
-  color: #12A6FC;
+  color: #006BB3;
   font-weight: 600;
 }
 
+/* ปุ่มฟ้าคู่กับตัวหนังสือสีกรมท่าเข้ม #002B60 เพื่อให้ผ่าน Contrast 4.5:1 (UX-007) */
 .mobile-nav-cta {
   display: block;
   width: 100%;
@@ -85,17 +93,66 @@
   padding: 12px 24px;
   border-radius: 999px;
   background: #12A6FC;
-  color: #FFFFFF !important;
+  color: #002B60;
   font-size: 0.96rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
-/* ==========================================================================
-   Tablet & Mobile Breakpoints (<= 960px & <= 768px)
-   ========================================================================== */
-@media (max-width: 960px) {
+.mobile-nav-cta:hover {
+  background: #41B8FD;
+}
 
+/* ไฮไลต์สีฟ้า + เส้นใต้ ให้รู้ว่ากำลังอยู่หน้าไหน */
+.navbar .nav-link.active {
+  color: #12A6FC;
+  font-weight: 600;
+  position: relative;
+}
+
+.navbar.navbar-light .nav-link.active {
+  color: #006BB3;
+}
+
+.navbar .nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2.5px;
+  background-color: #12A6FC;
+  border-radius: 2px;
+}
+
+.navbar.navbar-light .nav-link.active::after {
+  background-color: #006BB3;
+}
+
+/* รองรับการใช้คีย์บอร์ด Tab โฟกัสและเปิด Dropdown (UX-015) */
+.nav-item:focus-within .mega-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-link:focus-visible,
+.dropdown-card:focus-visible,
+.mobile-menu-btn:focus-visible,
+.mobile-nav-list a:focus-visible,
+.mobile-nav-cta:focus-visible,
+.btn-nav-demo:focus-visible,
+.btn-nav-navy:focus-visible {
+  outline: 2px solid #12A6FC;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   Tablet & Small Laptop Breakpoint (<= 1120px) — แก้เมนูตก 2 บรรทัด (UX-008)
+   ========================================================================== */
+@media (max-width: 1120px) {
   .navbar .nav-links,
   .navbar .btn-nav-demo,
   .navbar .btn-nav-navy,
@@ -104,74 +161,79 @@
   }
 
   .mobile-menu-btn {
-    display: inline-flex !important;
+    display: inline-flex;
   }
 }
 
+/* ==========================================================================
+   Mobile Breakpoint (<= 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
-
   /* Navbar พอดีจอไม่ล้น */
   .navbar {
-    padding: 12px 0 !important;
+    padding: 12px 0;
   }
 
   .navbar .brand-text strong {
-    font-size: 0.95rem !important;
+    font-size: 0.95rem;
   }
 
   .navbar .brand-text span {
-    font-size: 0.68rem !important;
+    font-size: 0.68rem;
   }
 
   .navbar .logo-box,
-  .navbar .logo-white-box {
-    width: 36px !important;
-    height: 36px !important;
+  .navbar .logo-white-box,
+  .navbar .logo-mark {
+    width: 36px;
+    height: 36px;
   }
 
+  /* แนบติดขอบล่าง Navbar พอดี (36px + padding 12*2 + border 1px = 61px) */
   .mobile-nav-drawer {
-    top: 66px;
-    max-height: calc(100vh - 66px);
+    top: 61px;
+    max-height: calc(100vh - 61px);
   }
 
-  /* Hero ทุกหน้าไม่ให้สูง/ห่างเกินไป */
+  /* Hero ทุกหน้า */
   .hero-home {
-    min-height: auto !important;
-    padding: 118px 0 64px !important;
+    min-height: auto;
+    padding: 112px 0 60px;
   }
 
   .hero-title {
-    font-size: 1.75rem !important;
+    font-size: clamp(1.5rem, 6vw, 1.9rem);
+    line-height: 1.35;
   }
 
-  .hero-subtitle {
-    font-size: 0.92rem !important;
+  .hero-subtitle,
+  .hero-desc {
+    font-size: 0.92rem;
   }
 
   .articles-header,
   .demo-page-header,
   .page-top,
   .apply-header {
-    padding-top: 96px !important;
+    padding-top: 92px;
   }
 
   .career-hero,
   .hero-subpage {
-    padding: 104px 0 36px !important;
+    padding: 100px 0 36px;
   }
 
   .about-hero {
-    padding: 100px 0 32px !important;
-    gap: 28px !important;
+    padding: 96px 0 32px;
+    gap: 28px;
   }
 
-  /* แท็บหมวดหมู่ (บทความ / โปรดักส์ / บริการ) เลื่อนซ้าย-ขวาได้ */
+  /* แท็บหมวดหมู่ เลื่อนซ้าย-ขวาได้ */
   .filter-tabs {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    gap: 12px !important;
+    gap: 10px;
     width: 100%;
     padding-bottom: 6px;
   }
@@ -188,120 +250,79 @@
 
   /* ช่องค้นหาหน้าบทความ */
   .search-row {
-    flex-direction: column !important;
-    align-items: stretch !important;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .btn-search {
-    width: 100% !important;
+    width: 100%;
   }
 
   /* กล่องแบนเนอร์ / CTA / การ์ด */
   .cta-banner,
   .cta-banner-navy,
   .cta-navy-banner {
-    padding: 28px 22px !important;
-    text-align: center !important;
-    justify-content: center !important;
+    padding: 28px 20px;
+    text-align: center;
+    justify-content: center;
   }
 
   .vm-card {
-    padding: 28px 24px !important;
+    padding: 24px 20px;
   }
 
   .company-info-card {
-    padding: 26px 22px !important;
+    padding: 24px 20px;
   }
 
   .form-wrap {
-    padding: 24px 18px !important;
+    padding: 24px 18px;
   }
 
   .map-container {
-    height: 260px !important;
+    height: 260px;
   }
 
-  /* หน้า Index: Case study & Team รูปไม่สูงเกิน */
+  /* หน้า Index */
   .case-img-box,
   .placeholder-box {
-    height: 220px !important;
+    height: 220px;
+  }
+
+  /* แก้กล่องอัปโหลดเรซูเม่หน้า apply.html บนมือถือไม่ให้บีบ Preview PDF */
+  .upload-box {
+    width: 100%;
+    display: block;
+    padding: 20px 14px;
+    box-sizing: border-box;
+    word-break: break-word;
+  }
+
+  .file-preview-state,
+  .preview-frame {
+    width: 100%;
+    height: 360px;
+  }
+
+  .file-preview-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-grid,
+  .form-grid-2,
+  .form-row {
+    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   /* Footer บนมือถือ */
   .footer {
-    padding: 40px 0 20px !important;
+    padding: 40px 0 20px;
   }
 
   .footer-grid {
-    grid-template-columns: 1fr !important;
-    gap: 28px !important;
-  }
-}
-
-/* บังคับกรอบสีขาวและขนาดโลโก้ใน Footer ให้เท่ากันทุกหน้า */
-.footer-logo-card {
-  width: 105px !important;
-  height: 105px !important;
-  background: #FFFFFF !important;
-  border-radius: 14px !important;
-  padding: 12px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: hidden !important;
-}
-
-.footer-logo-card img {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain !important;
-}
-
-/* ไฮไลต์สีฟ้า + เส้นใต้ ให้รู้ว่ากำลังอยู่หน้าไหน */
-.navbar .nav-link.active {
-  color: #12A6FC !important;
-  font-weight: 700 !important;
-  position: relative;
-}
-
-.navbar .nav-link.active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 2.5px;
-  background-color: #12A6FC;
-  border-radius: 2px;
-}
-
-/* แก้กล่องอัปโหลดเรซูเม่หน้า apply.html บนมือถือไม่ให้บีบ/ทับข้อความ */
-@media (max-width: 768px) {
-  .file-dropzone,
-  .upload-box,
-  .dropzone {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-    min-height: 160px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    padding: 24px 16px !important;
-    box-sizing: border-box !important;
-    margin: 16px 0 !important;
-    word-break: break-word !important;
-  }
-
-  .form-grid,
-  .form-row {
-    grid-template-columns: 1fr !important;
-    flex-direction: column !important;
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
