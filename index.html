@@ -334,11 +334,11 @@
        ========================================================================== */
     .hero-home {
       position: relative;
-      min-height: 85vh;
+      min-height: 80vh;
       display: flex;
       align-items: center;
-      padding: 155px 0 95px;
-      background: linear-gradient(135deg, #001433 0%, #002B60 45%, #01469B 80%, #0663C2 100%);
+      padding: 150px 0 90px;
+      background: #002B60;
       color: var(--white);
       text-align: center;
       overflow: hidden;
@@ -349,11 +349,9 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-      background-size: 54px 54px;
-      mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, black 35%, transparent 100%);
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
       pointer-events: none;
       z-index: 0;
     }
@@ -809,7 +807,7 @@
     }
 
     /* ==========================================================================
-       Section 7: Latest Articles (Slide-Down Content Below Image on Hover)
+       Section 7: Latest Articles (Click Button to Slide Down Content)
        ========================================================================== */
     .articles-grid {
       display: grid;
@@ -829,7 +827,8 @@
       transition: var(--transition);
     }
 
-    .article-card:hover {
+    .article-card:hover,
+    .article-card.open {
       border-color: var(--ttt-sky);
       box-shadow: 0 14px 32px rgba(1, 64, 143, 0.1);
       transform: translateY(-4px);
@@ -857,11 +856,43 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .article-card:hover .article-img-wrap img {
+    .article-card.open .article-img-wrap img {
       transform: scale(1.05);
     }
 
-    /* กล่องเนื้อหาใต้รูป: ซ่อนไว้ตอนปกติ และเลื่อนสไลด์ลงมาใต้รูปเมื่อเอาเมาส์ชี้ */
+    /* ปุ่ม "ดูข้อมูลสั้น • อ่านต่อ →" มุมขวาล่าง (กดเพื่อเปิดกล่องเนื้อหา) */
+    .article-hint-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 43, 96, 0.85);
+      backdrop-filter: blur(6px);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 2;
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .article-hint-badge:hover {
+      background: var(--ttt-sky);
+    }
+
+    .article-card.open .article-hint-badge {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+
+    /* กล่องเนื้อหาใต้รูป: ซ่อนไว้ตอนปกติ และเลื่อนสไลด์ลงมาเฉพาะตอนกดแล้ว (.open) */
     .article-slide-content {
       max-height: 0;
       opacity: 0;
@@ -875,8 +906,7 @@
         padding 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .article-card:hover .article-slide-content,
-    .article-card:focus-within .article-slide-content {
+    .article-card.open .article-slide-content {
       max-height: 260px;
       opacity: 1;
       transform: translateY(0);
@@ -1093,12 +1123,6 @@
 
       /* ปรับขนาดหัวข้อ Hero บนมือถือให้พอดี 2 บรรทัดเหมือนคอม/iPad */
       .hero-title {
-        font-size: clamp(1.15rem, 5vw, 1.8rem);
-        line-height: 1.4;
-        white-space: nowrap;
-      }
-
-      .hero-title {
         font-size: 4vw;
         /* ย่อ-ขยายตามความกว้างจอมือถือพอดี 2 บรรทัด */
         line-height: 1.4;
@@ -1108,6 +1132,18 @@
       .hero-subtitle br {
         display: none;
         /* ปล่อยให้คำโปรยด้านล่างไหลตามความกว้างจอได้ตามธรรมชาติ */
+      }
+
+      .article-slide-content {
+        max-height: 260px;
+        opacity: 1;
+        transform: translateY(0);
+        padding: 18px 20px 22px;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .article-hint-badge {
+        display: none;
       }
     }
   </style>
@@ -1199,11 +1235,6 @@
   <!-- Hero Section -->
   <section class="hero-home">
     <div class="hero-grid-bg"></div>
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
-    <div class="hero-glow"></div>
-    <canvas id="heroCanvas"></canvas>
-
     <div class="container hero-content">
       <span class="hero-company-label">TTT Brother Co., Ltd.</span>
       <h1 class="hero-title">
@@ -1244,9 +1275,11 @@
         </p>
         <a href="about.html" class="btn-pill-sky-outline">รู้จักทีมงานเพิ่มเติม</a>
       </div>
-      <div class="team-img-box" style="border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(1, 64, 143, 0.08);">
-      <img src="images/image4.webp" alt="ทีมงาน TTT Brother Co., Ltd." style="width: 100%; height: auto; display: block; object-fit: cover;">
-    </div>
+      <div class="team-img-box"
+        style="border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(1, 64, 143, 0.08);">
+        <img src="images/image4.webp" alt="ทีมงาน TTT Brother Co., Ltd."
+          style="width: 100%; height: auto; display: block; object-fit: cover;">
+      </div>
     </div>
   </section>
 
@@ -1487,7 +1520,7 @@
           <span class="eyebrow-sky">PMRP</span>
           <h3 style="font-size:1.3rem; margin-bottom:8px;">ชื่อของผลงานหรือกรณีศึกษา</h3>
           <p class="sec-subtext">สรุปผลงานหรือกรณีศึกษาไม่เกิน 2 บรรทัด</p>
-          <a href="products.html?item=pmrp" class="btn-pill-sky-outline">ดูรายละเอียดเพิ่มเติม</a>
+          <a href="case-detail.html?id=pmrp-1" class="btn-pill-sky-outline">ดูรายละเอียดเพิ่มเติม</a>
         </div>
       </div>
 
@@ -1497,7 +1530,7 @@
           <span class="eyebrow-sky">TTT SpaceShip</span>
           <h3 style="font-size:1.3rem; margin-bottom:8px;">ชื่อของผลงานหรือกรณีศึกษา</h3>
           <p class="sec-subtext">สรุปผลงานหรือกรณีศึกษาไม่เกิน 2 บรรทัด</p>
-          <a href="products.html?item=spaceship" class="btn-pill-sky-outline">ดูรายละเอียดเพิ่มเติม</a>
+          <a href="case-detail.html?id=spaceship-1" class="btn-pill-sky-outline">ดูรายละเอียดเพิ่มเติม</a>
         </div>
       </div>
 
@@ -1507,13 +1540,13 @@
           <span class="eyebrow-sky">HWSS</span>
           <h3 style="font-size:1.3rem; margin-bottom:8px;">ชื่อของผลงานหรือกรณีศึกษา</h3>
           <p class="sec-subtext">สรุปผลงานหรือกรณีศึกษาไม่เกิน 2 บรรทัด</p>
-          <a href="products.html?item=hwss" class="btn-pill-sky-outline">ดูรายละเอียดเพิ่มเติม</a>
+          <a href="case-detail.html?id=hwss-1" class="btn-pill-sky-outline">ดูรายละเอียดเพิ่มเติม</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Latest Articles (รองรับรูปขนาด 1000x1000 px + Hover เลื่อนเนื้อหาลงใต้รูป) -->
+  <!-- Latest Articles (รองรับรูปขนาด 1000x1000 px + กดปุ่มเพื่อเลื่อนเนื้อหาลงใต้รูป) -->
   <section id="articles" class="section">
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -1769,7 +1802,6 @@
       const grid = document.getElementById('homeArticlesGrid');
       if (!grid || typeof ARTICLES === 'undefined') return;
 
-      // ดึงเฉพาะบทความที่มีรูปภาพแล้ว 3 อันล่าสุด (เรียงวันที่ไว้แล้วใน articles-data.js)
       const latestThree = ARTICLES
         .filter(item => item.image)
         .slice(0, 3);
@@ -1778,6 +1810,9 @@
         <article class="article-card">
           <div class="article-img-wrap">
             <img src="${item.image}" alt="${item.title}">
+            <button type="button" class="article-hint-badge">
+              ดูข้อมูลสั้น • อ่านต่อ →
+            </button>
           </div>
           <div class="article-slide-content">
             <span class="article-tag">${item.tag}</span>
@@ -1787,6 +1822,31 @@
           </div>
         </article>
       `).join('');
+
+      grid.querySelectorAll('.article-hint-badge').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const currentCard = this.closest('.article-card');
+
+          // ปิดการ์ดอันอื่นที่เปิดค้างอยู่ทั้งหมด
+          grid.querySelectorAll('.article-card.open').forEach(card => {
+            if (card !== currentCard) {
+              card.classList.remove('open');
+            }
+          });
+
+          // เปิด/ปิดการ์ดที่เพิ่งกด
+          currentCard.classList.toggle('open');
+        });
+      });
+
+      grid.querySelectorAll('.article-read-link').forEach(link => {
+        link.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+      });
     })();
   </script>
   <script src="js/mobile-menu.js"></script>

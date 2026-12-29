@@ -23,6 +23,37 @@
       margin-top: 24px;
     }
 
+    /* UX-007: กำหนดพื้นหลัง เส้นขอบ และสีเลขการ์ดให้ชัดเจนไม่หาย */
+    .features-grid-4 .card-hover {
+      background: var(--sky-10, #EDF7FF);
+      border: 1px solid var(--sky-20, #D0EDFE);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .features-grid-4 .card-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ttt-sky-text, #006BB3);
+      background: var(--white, #FFFFFF);
+      border: 1px solid var(--sky-20, #D0EDFE);
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .features-grid-4 h4 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      color: var(--ttt-deep-navy, #002B60);
+    }
+
+    .features-grid-4 p {
+      font-size: 0.86rem;
+      color: var(--text-muted, #475569);
+    }
+
     .screenshots-slider {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -43,18 +74,19 @@
       gap: 16px;
     }
 
+    /* UX-007: แทนที่ --blue-500 ที่ไม่มีอยู่จริง ด้วย token สีหลักที่ผ่าน Contrast */
     .benefit-num {
       font-size: 2.2rem;
       font-weight: 800;
-      color: var(--blue-500);
+      color: var(--ttt-navy, #01408F);
       line-height: 1;
       padding-right: 14px;
-      border-right: 2px solid var(--blue-500);
+      border-right: 2px solid var(--ttt-navy, #01408F);
     }
 
     .cta-banner-navy {
-      background: var(--ttt-deep-navy);
-      color: var(--white);
+      background: var(--ttt-deep-navy, #002B60);
+      color: var(--white, #FFFFFF);
       border-radius: 20px;
       padding: 40px 44px;
       display: flex;
@@ -67,25 +99,28 @@
     }
 
     .cta-banner-navy h3 {
-      color: var(--white);
+      color: var(--white, #FFFFFF);
     }
 
+    /* UX-020 & UX-007: สีตัวอักษรปุ่มหลักให้เหมือนกันทุกจุดและผ่าน Contrast ≥ 4.5:1 */
+    .btn-primary,
     .cta-banner-navy .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 12px 30px;
-      border-radius: 999px;
-      background: var(--ttt-sky);
-      color: var(--white);
+      border-radius: var(--radius-pill, 9999px);
+      background: var(--ttt-sky, #12A6FC);
+      color: var(--ttt-deep-navy, #002B60);
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
     }
 
+    .btn-primary:hover,
     .cta-banner-navy .btn-primary:hover {
-      background: var(--ttt-sky-hover);
-      transform: translateY(-2px);
+      background: var(--sky-80, #41B8FD);
+      color: var(--ttt-deep-navy, #002B60);
     }
 
     /* บังคับขนาด น้ำหนักฟอนต์ และความคมชัดของ Navbar ให้เท่ากันทุกหน้า */
@@ -125,13 +160,11 @@
     .navbar .nav-link {
       font-size: 0.95rem !important;
       font-weight: 500 !important;
-      /* บังคับความหนาเท่ากันทุกเมนู */
     }
 
     .navbar .nav-link.active,
     .navbar .nav-link:hover {
       font-weight: 500 !important;
-      /* ไม่ให้เมนูที่เลือกอยู่หนาโดดกว่าเพื่อน */
     }
 
     .navbar .btn-nav-demo,
@@ -176,10 +209,10 @@
           <span>บริษัท ทีทีที บราเธอร์ จำกัด</span>
         </div>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="เมนูหลัก">
         <div class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></div>
         <div class="nav-item has-dropdown">
-          <a href="products.html" class="nav-link active">โปรดักส์ <svg viewBox="0 0 24 24" fill="none"
+          <a href="products.html" class="nav-link active" aria-haspopup="true" aria-expanded="false">โปรดักส์ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2">
               <path d="M6 9l6 6 6-6" />
             </svg></a>
@@ -189,17 +222,17 @@
               <p>เลือกระบบที่ตรงกับธุรกิจของคุณ</p>
             </div>
             <div class="dropdown-grid">
-              <a href="products.html?item=pmrp"class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
-              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT SpaceShip</strong><span>TTT SpaceShip</span></a>
-              <a href="products.html?item=hwss"class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
+              <a href="products.html?item=pmrp" class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
+              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT SpaceShip</strong><span>ระบบบริหารจัดการข้อมูลและการปฏิบัติงานองค์กร</span></a>
+              <a href="products.html?item=hwss" class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
               <a href="products.html?item=2hand" class="dropdown-card"><strong>2HandToYou</strong><span>สินค้ามือสองครบวงจร</span></a>
-              <a href="products.html?item=smartclinic"class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
-              <a href="products.html?item=saveyang"class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
+              <a href="products.html?item=smartclinic" class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
+              <a href="products.html?item=saveyang" class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
             </div>
           </div>
         </div>
         <div class="nav-item has-dropdown">
-          <a href="services.html" class="nav-link">บริการ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          <a href="services.html" class="nav-link" aria-haspopup="true" aria-expanded="false">บริการ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="2">
               <path d="M6 9l6 6 6-6" />
             </svg></a>
@@ -209,20 +242,13 @@
               <p>โซลูชันครบวงจรสำหรับธุรกิจยุคดิจิทัล</p>
             </div>
             <div class="dropdown-grid">
-              <a href="services.html?service=consulting" class="dropdown-card"><strong>IT
-                  Consulting</strong><span>ให้คำปรึกษาด้านไอที</span></a>
-              <a href="services.html?service=outsource" class="dropdown-card"><strong>IT
-                  Outsource</strong><span>จัดหาบุคลากรไอที</span></a>
-              <a href="services.html?service=aisecurity" class="dropdown-card"><strong>AI &
-                  Security</strong><span>โซลูชัน AI และความปลอดภัย</span></a>
-              <a href="services.html?service=facerec" class="dropdown-card"><strong>Face
-                  Recognition</strong><span>ระบบจดจำใบหน้า</span></a>
-              <a href="services.html?service=cctv"
-                class="dropdown-card"><strong>CCTV</strong><span>ระบบกล้องวงจรปิดอัจฉริยะ</span></a>
-              <a href="services.html?service=rpa"
-                class="dropdown-card"><strong>RPA</strong><span>ระบบอัตโนมัติลดงานซ้ำซ้อน</span></a>
-              <a href="services.html?service=hwsw" class="dropdown-card full-span"><strong>Hardware & Software
-                  Solution</strong><span>จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์องค์กร</span></a>
+              <a href="services.html?service=consulting" class="dropdown-card"><strong>IT Consulting</strong><span>ให้คำปรึกษาด้านไอที</span></a>
+              <a href="services.html?service=outsource" class="dropdown-card"><strong>IT Outsource</strong><span>จัดหาบุคลากรไอที</span></a>
+              <a href="services.html?service=aisecurity" class="dropdown-card"><strong>AI & Security</strong><span>โซลูชัน AI และความปลอดภัย</span></a>
+              <a href="services.html?service=facerec" class="dropdown-card"><strong>Face Recognition</strong><span>ระบบจดจำใบหน้า</span></a>
+              <a href="services.html?service=cctv" class="dropdown-card"><strong>CCTV</strong><span>ระบบกล้องวงจรปิดอัจฉริยะ</span></a>
+              <a href="services.html?service=rpa" class="dropdown-card"><strong>RPA</strong><span>ระบบอัตโนมัติลดงานซ้ำซ้อน</span></a>
+              <a href="services.html?service=hwsw" class="dropdown-card full-span"><strong>Hardware & Software Solution</strong><span>จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์องค์กร</span></a>
             </div>
           </div>
         </div>
@@ -232,14 +258,14 @@
         <div class="nav-item"><a href="careers.html" class="nav-link">ร่วมงานกับเรา</a></div>
       </nav>
       <div class="nav-cta"><a href="demo.html" class="btn btn-navy">นัดหมาย Demo</a></div>
-      <button class="mobile-menu-btn" aria-label="เปิดเมนู">☰</button>
+      <button type="button" class="mobile-menu-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
     </div>
   </header>
 
   <!-- Subpage Header -->
   <section class="hero-subpage">
     <div class="container">
-      <span class="section-eyebrow" style="color: var(--slate-700);">โปรดักส์ของ TTT Brother</span>
+      <span class="section-eyebrow" style="color: var(--ttt-deep-navy, #002B60);">โปรดักส์ของ TTT Brother</span>
       <h1 class="section-title" style="font-size: 2.35rem;">6 ระบบที่ทำให้งานของคุณง่ายขึ้น</h1>
       <p class="section-subtitle" style="margin: 0 auto;">เลือกระบบที่ตรงกับธุรกิจ
         เลือกเปลี่ยนแท็บด้านล่างเพื่อดูรายละเอียดของแต่ละระบบ</p>
@@ -248,21 +274,21 @@
 
   <main class="container">
     <!-- Interactive Filter Tabs -->
-    <div class="filter-tabs">
-      <button class="tab-pill active" data-product-tab="pmrp">PMRP</button>
-      <button class="tab-pill" data-product-tab="spaceship">TTT SpaceShip</button>
-      <button class="tab-pill" data-product-tab="hwss">HWSS</button>
-      <button class="tab-pill" data-product-tab="2hand">2HandToYou</button>
-      <button class="tab-pill" data-product-tab="smartclinic">SmartClinic</button>
-      <button class="tab-pill" data-product-tab="saveyang">SaveYang</button>
+    <div class="filter-tabs" role="tablist" aria-label="เลือกโปรดักส์">
+      <button type="button" class="tab-pill active" data-product-tab="pmrp">PMRP</button>
+      <button type="button" class="tab-pill" data-product-tab="spaceship">TTT SpaceShip</button>
+      <button type="button" class="tab-pill" data-product-tab="hwss">HWSS</button>
+      <button type="button" class="tab-pill" data-product-tab="2hand">2HandToYou</button>
+      <button type="button" class="tab-pill" data-product-tab="smartclinic">SmartClinic</button>
+      <button type="button" class="tab-pill" data-product-tab="saveyang">SaveYang</button>
     </div>
 
     <!-- Active Product Overview -->
     <section class="product-hero-split reveal">
       <div>
         <span id="prod-eyebrow" class="section-eyebrow">ระบบบริหารการผลิตและวัตถุดิบ</span>
-        <h2 id="prod-title" style="font-size: 2.4rem; color: var(--navy-900); margin-bottom: 14px;">PMRP</h2>
-        <p id="prod-desc" style="color: var(--slate-500); margin-bottom: 28px; line-height: 1.75;">
+        <h2 id="prod-title" style="font-size: 2.4rem; color: var(--ttt-deep-navy, #002B60); margin-bottom: 14px;">PMRP</h2>
+        <p id="prod-desc" style="color: var(--text-muted, #475569); margin-bottom: 28px; line-height: 1.75;">
           (Production & Material Requirement Planning) ระบบบริหารจัดการวางแผนการผลิตและจัดการวัตถุดิบสำหรับโรงงานอุตสาหกรรม ครอบคลุมตั้งแต่การคำนวณ Forecast การจัดซื้อ การจัดการชิ้นส่วน ไปจนถึงการเช็กสต็อกแบบเรียลไทม์ผ่านมือถือ
         </p>
         <a href="demo.html" class="btn btn-primary">ขอ Demo ระบบนี้</a>
@@ -276,46 +302,40 @@
     <section class="section-sm reveal">
       <h3 class="section-title">ฟีเจอร์หลักของระบบ</h3>
       <div id="prod-features-grid" class="features-grid-4">
-        <div class="card-hover" style="background: var(--sky-50); border-color: transparent;">
+        <div class="card-hover">
           <span class="card-num">01</span>
-          <h4 style="font-size:1.05rem; margin-bottom:6px; color:var(--navy-900);">วางแผนการผลิตอัตโนมัติ (MPS)</h4>
-          <p style="font-size:0.86rem; color:var(--slate-500);">
-            คำนวณตารางการผลิตให้สอดคล้องกับยอดสั่งซื้อและกำลังการผลิตจริง</p>
+          <h4>Material Requirements Planning (MRP)</h4>
+          <p>วางแผนและควบคุมการผลิต</p>
         </div>
-        <div class="card-hover" style="background: var(--sky-50); border-color: transparent;">
+        <div class="card-hover">
           <span class="card-num">02</span>
-          <h4 style="font-size:1.05rem; margin-bottom:6px; color:var(--navy-900);">คำนวณวัตถุดิบ (MRP)</h4>
-          <p style="font-size:0.86rem; color:var(--slate-500);">ประมวลผลสูตรการผลิต (BOM)
-            เพื่อสั่งซื้อวัตถุดิบได้แม่นยำไม่ขาดไม่เกิน</p>
+          <h4>Warehouse Management System (WMS)</h4>
+          <p>บริหารจัดการคลังสินค้า</p>
         </div>
-        <div class="card-hover" style="background: var(--sky-50); border-color: transparent;">
+        <div class="card-hover">
           <span class="card-num">03</span>
-          <h4 style="font-size:1.05rem; margin-bottom:6px; color:var(--navy-900);">ติดตามสถานะหน้างาน Real-time</h4>
-          <p style="font-size:0.86rem; color:var(--slate-500);">ตรวจสอบความคืบหน้าของแต่ละ Lot การผลิตผ่านหน้าจอ
-            Dashboard</p>
+          <h4>Transportation Management System (TMS)</h4>
+          <p>บริหารจัดการการขนส่ง</p>
         </div>
-        <div class="card-hover" style="background: var(--sky-50); border-color: transparent;">
+        <div class="card-hover">
           <span class="card-num">04</span>
-          <h4 style="font-size:1.05rem; margin-bottom:6px; color:var(--navy-900);">บริหารคลังสินค้าและ Lot/Serial</h4>
-          <p style="font-size:0.86rem; color:var(--slate-500);">ควบคุมการรับ-เบิกจ่ายสินค้า
-            พร้อมระบบตรวจสอบย้อนกลับได้ทุกขั้นตอน</p>
+          <h4>Human Resource Management (HRM)</h4>
+          <p>บริหารทรัพยากรบุคคล</p>
         </div>
-        <div class="card-hover" style="background: var(--sky-50); border-color: transparent;">
+        <div class="card-hover">
           <span class="card-num">05</span>
-          <h4 style="font-size:1.05rem; margin-bottom:6px; color:var(--navy-900);">วิเคราะห์ต้นทุนการผลิตจริง</h4>
-          <p style="font-size:0.86rem; color:var(--slate-500);">
-            เปรียบเทียบต้นทุนมาตรฐานกับต้นทุนจริงเพื่อเพิ่มกำไรให้ธุรกิจ</p>
+          <h4>Customer Relationship Management (CRM)</h4>
+          <p>บริหารลูกค้าและงานขาย</p>
         </div>
-        <div class="card-hover" style="background: var(--sky-50); border-color: transparent;">
+        <div class="card-hover">
           <span class="card-num">06</span>
-          <h4 style="font-size:1.05rem; margin-bottom:6px; color:var(--navy-900);">เชื่อมต่อระบบบัญชีและ ERP</h4>
-          <p style="font-size:0.86rem; color:var(--slate-500);">ส่งออกข้อมูลบัญชีและการเงินอัตโนมัติ
-            ลดการคีย์ข้อมูลซ้ำซ้อน</p>
+          <h4>Universal Link Integration (ULINK)</h4>
+          <p>เชื่อมต่อบัญชีเดิมและอุปกรณ์</p>
         </div>
-        <div class="card-hover" style="background: var(--sky-50); border-color: transparent;">
+        <div class="card-hover">
           <span class="card-num">07</span>
-          <h4 style="font-size:1.05rem; margin-bottom:6px; color:var(--navy-900);">รายงานวิเคราะห์ผู้บริหาร (BI)</h4>
-          <p style="font-size:0.86rem; color:var(--slate-500);">สรุป KPI ประสิทธิภาพเครื่องจักรและพนักงานในคลิกเดียว</p>
+          <h4>3D Digital Twin & AI Real-Time Location System (RTLS)</h4>
+          <p>ผังโรงงาน 3D และติดตามพิกัด</p>
         </div>
       </div>
     </section>
@@ -338,7 +358,7 @@
           <div class="benefit-num">01</div>
           <div>
             <h4 style="font-size:1.05rem; margin-bottom:4px;">ลดความผิดพลาดในการทำงาน</h4>
-            <p style="font-size:0.85rem; color:var(--slate-500);">ประมวลผลข้อมูลด้วยระบบอัตโนมัติ
+            <p style="font-size:0.85rem; color:var(--text-muted, #475569);">ประมวลผลข้อมูลด้วยระบบอัตโนมัติ
               ลดการตกหล่นจากงานเอกสาร</p>
           </div>
         </div>
@@ -346,35 +366,35 @@
           <div class="benefit-num">02</div>
           <div>
             <h4 style="font-size:1.05rem; margin-bottom:4px;">บริหารต้นทุนได้อย่างแม่นยำ</h4>
-            <p style="font-size:0.85rem; color:var(--slate-500);">ควบคุมสต็อกและทรัพยากรให้เกิดความคุ้มค่าสูงสุด</p>
+            <p style="font-size:0.85rem; color:var(--text-muted, #475569);">ควบคุมสต็อกและทรัพยากรให้เกิดความคุ้มค่าสูงสุด</p>
           </div>
         </div>
         <div class="benefit-item">
           <div class="benefit-num">03</div>
           <div>
             <h4 style="font-size:1.05rem; margin-bottom:4px;">ตัดสินใจได้รวดเร็วขึ้น</h4>
-            <p style="font-size:0.85rem; color:var(--slate-500);">เข้าถึงรายงานสรุปผลแบบเรียลไทม์ได้ทุกที่ทุกเวลา</p>
+            <p style="font-size:0.85rem; color:var(--text-muted, #475569);">เข้าถึงรายงานสรุปผลแบบเรียลไทม์ได้ทุกที่ทุกเวลา</p>
           </div>
         </div>
         <div class="benefit-item">
           <div class="benefit-num">04</div>
           <div>
             <h4 style="font-size:1.05rem; margin-bottom:4px;">เชื่อมโยงข้อมูลทุกแผนก</h4>
-            <p style="font-size:0.85rem; color:var(--slate-500);">ทำงานร่วมกันบนฐานข้อมูลกลางชุดเดียวกันอย่างราบรื่น</p>
+            <p style="font-size:0.85rem; color:var(--text-muted, #475569);">ทำงานร่วมกันบนฐานข้อมูลกลางชุดเดียวกันอย่างราบรื่น</p>
           </div>
         </div>
         <div class="benefit-item">
           <div class="benefit-num">05</div>
           <div>
             <h4 style="font-size:1.05rem; margin-bottom:4px;">รองรับการเติบโตของธุรกิจ</h4>
-            <p style="font-size:0.85rem; color:var(--slate-500);">ขยายฟังก์ชันและจำนวนผู้ใช้งานได้ตามขนาดองค์กร</p>
+            <p style="font-size:0.85rem; color:var(--text-muted, #475569);">ขยายฟังก์ชันและจำนวนผู้ใช้งานได้ตามขนาดองค์กร</p>
           </div>
         </div>
         <div class="benefit-item">
           <div class="benefit-num">06</div>
           <div>
             <h4 style="font-size:1.05rem; margin-bottom:4px;">มีทีมผู้เชี่ยวชาญดูแลใกล้ชิด</h4>
-            <p style="font-size:0.85rem; color:var(--slate-500);">อบรมการใช้งานจริงพร้อมบริการซัพพอร์ตตลอดอายุการใช้งาน
+            <p style="font-size:0.85rem; color:var(--text-muted, #475569);">อบรมการใช้งานจริงพร้อมบริการซัพพอร์ตตลอดอายุการใช้งาน
             </p>
           </div>
         </div>
@@ -384,7 +404,7 @@
       <div class="cta-banner-navy">
         <div>
           <h3 style="font-size:1.45rem; margin-bottom:6px;">สนใจโปรดักส์หรือบริการไหนของ TTT Brother?</h3>
-          <p style="color:rgba(255,255,255,0.78); font-size:0.95rem;">
+          <p style="color:rgba(255,255,255,0.82); font-size:0.95rem;">
             พูดคุยกับทีมงานเพื่อเลือกโซลูชันที่เหมาะสมกับองค์กรของคุณ</p>
         </div>
         <a href="demo.html" class="btn btn-primary">นัดหมาย Demo</a>
@@ -415,11 +435,11 @@
           <h5>โปรดักส์ของ TTT</h5>
           <ul>
             <li><a href="products.html?item=pmrp">PMRP — บริหารการผลิตและวัตถุดิบ</a></li>
-            <li><a href="products.html?item=spaceship">TTT SpaceShip</a></li>
-            <li><a href="products.html?item=hwss">HWSS — จัดตารางเวรบุคลากร</a></li>
-            <li><a href="products.html?item=2hand">2HandToYou — สินค้ามือสอง</a></li>
-            <li><a href="products.html?item=smartclinic">SmartClinic — บริหารคลินิก</a></li>
-            <li><a href="products.html?item=saveyang">SaveYang — จัดการยางและซ่อมบำรุง</a></li>
+            <li><a href="products.html?item=spaceship">TTT SpaceShip — บริหารจัดการข้อมูลและการปฏิบัติงาน</a></li>
+            <li><a href="products.html?item=hwss">HWSS — จัดตารางเวรบุคลากรทางการแพทย์</a></li>
+            <li><a href="products.html?item=2hand">2HandToYou — สินค้ามือสองครบวงจร</a></li>
+            <li><a href="products.html?item=smartclinic">SmartClinic — บริหารจัดการคลินิก</a></li>
+            <li><a href="products.html?item=saveyang">SaveYang — จัดการยางรถบรรทุกและการซ่อมบำรุง</a></li>
           </ul>
         </div>
         <div>
@@ -459,13 +479,12 @@
   <!-- Demo Modal -->
   <div id="demoModal" class="modal-backdrop">
     <div class="modal-box">
-      <button class="modal-close">&times;</button>
+      <button type="button" class="modal-close" aria-label="ปิดหน้าต่าง">&times;</button>
       <span class="section-eyebrow">TTT Brother Demo & Consultation</span>
-      <h3 style="font-size:1.45rem; color:var(--navy-900); margin-bottom:8px;">นัดหมาย Demo หรือขอคำปรึกษา</h3>
+      <h3 style="font-size:1.45rem; color:var(--ttt-deep-navy, #002B60); margin-bottom:8px;">นัดหมาย Demo หรือขอคำปรึกษา</h3>
       <form id="demoForm">
         <div class="form-group"><label>ชื่อ - นามสกุล *</label><input type="text" class="form-control" required></div>
-        <div class="form-group"><label>เบอร์โทรศัพท์ / LINE ID *</label><input type="text" class="form-control"
-            required></div>
+        <div class="form-group"><label>เบอร์โทรศัพท์ / LINE ID *</label><input type="text" class="form-control" required></div>
         <button type="submit" class="btn btn-primary" style="width:100%;">ยืนยันการนัดหมาย Demo</button>
       </form>
     </div>
@@ -473,7 +492,6 @@
 
   <script>
     function updateProductDemoLinks() {
-      // หาแท็บโปรดักส์ที่กำลังเปิดอยู่ (active)
       const activeTab = document.querySelector('.tab-pill.active');
       const currentItem = activeTab
         ? activeTab.getAttribute('data-product-tab')
@@ -481,7 +499,6 @@
 
       const demoUrl = `demo.html?interest=${encodeURIComponent(currentItem)}`;
 
-      // อัปเดตลิงก์ปุ่ม "ขอ Demo ระบบนี้" และปุ่ม "นัดหมาย Demo" ในแบนเนอร์ด้านล่าง
       const mainDemoBtn = document.querySelector('.product-hero-split a.btn-primary');
       const bannerDemoBtn = document.querySelector('.cta-banner-navy a.btn-primary');
 
@@ -489,10 +506,8 @@
       if (bannerDemoBtn) bannerDemoBtn.href = demoUrl;
     }
 
-    // อัปเดตตอนโหลดหน้าเว็บครั้งแรก
     document.addEventListener('DOMContentLoaded', updateProductDemoLinks);
 
-    // อัปเดตทุกครั้งที่มีการกดเปลี่ยนแท็บโปรดักส์
     document.querySelectorAll('.tab-pill').forEach(tab => {
       tab.addEventListener('click', () => {
         setTimeout(updateProductDemoLinks, 50);

@@ -23,13 +23,14 @@
       margin-top: 24px;
     }
 
+    /* UX-007: ใช้สี Token ที่มีอยู่จริงและผ่าน Contrast ≥ 4.5:1 */
     .problem-badge {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: var(--navy-900);
-      color: var(--white);
-      font-size: 0.78rem;
+      background: var(--ttt-deep-navy, #002B60);
+      color: var(--white, #FFFFFF);
+      font-size: 0.8rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -46,7 +47,8 @@
 
     .deliverable-card {
       background: #EDF3FA;
-      border-radius: var(--radius-md);
+      border: 1px solid var(--sky-20, #D0EDFE);
+      border-radius: var(--radius-md, 12px);
       padding: 22px 26px;
       display: flex;
       align-items: flex-start;
@@ -55,16 +57,16 @@
     }
 
     .deliverable-card:hover {
-      background: var(--sky-100);
-      transform: translateY(-3px);
+      background: var(--sky-10, #EDF7FF);
+      border-color: var(--ttt-navy, #01408F);
     }
 
     .check-circle {
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      border: 2px solid var(--navy-900);
-      color: var(--navy-900);
+      border: 2px solid var(--ttt-deep-navy, #002B60);
+      color: var(--ttt-deep-navy, #002B60);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -81,17 +83,17 @@
     }
 
     .audience-badge {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: var(--navy-900);
-      color: var(--white);
-      font-size: 1.15rem;
+      background: var(--ttt-deep-navy, #002B60);
+      color: var(--white, #FFFFFF);
+      font-size: 1.05rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .other-services-grid {
@@ -99,6 +101,39 @@
       grid-template-columns: repeat(5, 1fr);
       gap: 16px;
       margin-top: 24px;
+    }
+
+    .other-service-card {
+      background: var(--white, #FFFFFF);
+      border: 1px solid var(--border, #DCE3EC);
+      border-radius: var(--radius-md, 12px);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .other-service-card:hover {
+      border-color: var(--ttt-navy, #01408F);
+    }
+
+    .other-service-card h4 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      color: var(--ttt-deep-navy, #002B60);
+    }
+
+    .other-service-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted, #475569);
+      margin-bottom: 14px;
+    }
+
+    .other-service-card span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ttt-sky-text, #006BB3);
     }
 
     /* บังคับขนาด น้ำหนักฟอนต์ และความคมชัดของ Navbar ให้เท่ากันทุกหน้า */
@@ -138,13 +173,11 @@
     .navbar .nav-link {
       font-size: 0.95rem !important;
       font-weight: 500 !important;
-      /* บังคับความหนาเท่ากันทุกเมนู */
     }
 
     .navbar .nav-link.active,
     .navbar .nav-link:hover {
       font-weight: 500 !important;
-      /* ไม่ให้เมนูที่เลือกอยู่หนาโดดกว่าเพื่อน */
     }
 
     .navbar .btn-nav-demo,
@@ -156,7 +189,6 @@
     }
 
     @media (max-width: 960px) {
-
       .service-hero-split,
       .deliverables-grid {
         grid-template-columns: 1fr;
@@ -186,10 +218,10 @@
           <span>บริษัท ทีทีที บราเธอร์ จำกัด</span>
         </div>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="เมนูหลัก">
         <div class="nav-item"><a href="index.html" class="nav-link">หน้าแรก</a></div>
         <div class="nav-item has-dropdown">
-          <a href="products.html" class="nav-link">โปรดักส์ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          <a href="products.html" class="nav-link" aria-haspopup="true" aria-expanded="false">โปรดักส์ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="2">
               <path d="M6 9l6 6 6-6" />
             </svg></a>
@@ -199,17 +231,17 @@
               <p>เลือกระบบที่ตรงกับธุรกิจของคุณ</p>
             </div>
             <div class="dropdown-grid">
-              <a href="products.html?item=pmrp"class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
-              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT SpaceShip</strong><span>TTT SpaceShip</span></a>
-              <a href="products.html?item=hwss"class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
+              <a href="products.html?item=pmrp" class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
+              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT SpaceShip</strong><span>ระบบบริหารจัดการข้อมูลและการปฏิบัติงานองค์กร</span></a>
+              <a href="products.html?item=hwss" class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
               <a href="products.html?item=2hand" class="dropdown-card"><strong>2HandToYou</strong><span>สินค้ามือสองครบวงจร</span></a>
-              <a href="products.html?item=smartclinic"class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
-              <a href="products.html?item=saveyang"class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
+              <a href="products.html?item=smartclinic" class="dropdown-card"><strong>SmartClinic</strong><span>ระบบบริหารจัดการคลินิก</span></a>
+              <a href="products.html?item=saveyang" class="dropdown-card"><strong>SaveYang</strong><span>ระบบจัดการยางรถบรรทุกและการซ่อมบำรุง</span></a>
             </div>
           </div>
         </div>
         <div class="nav-item has-dropdown">
-          <a href="services.html" class="nav-link active">บริการ <svg viewBox="0 0 24 24" fill="none"
+          <a href="services.html" class="nav-link active" aria-haspopup="true" aria-expanded="false">บริการ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2">
               <path d="M6 9l6 6 6-6" />
             </svg></a>
@@ -219,20 +251,13 @@
               <p>โซลูชันครบวงจรสำหรับธุรกิจยุคดิจิทัล</p>
             </div>
             <div class="dropdown-grid">
-              <a href="services.html?service=consulting" class="dropdown-card"><strong>IT
-                  Consulting</strong><span>ให้คำปรึกษาด้านไอที</span></a>
-              <a href="services.html?service=outsource" class="dropdown-card"><strong>IT
-                  Outsource</strong><span>จัดหาบุคลากรไอที</span></a>
-              <a href="services.html?service=aisecurity" class="dropdown-card"><strong>AI &
-                  Security</strong><span>โซลูชัน AI และความปลอดภัย</span></a>
-              <a href="services.html?service=facerec" class="dropdown-card"><strong>Face
-                  Recognition</strong><span>ระบบจดจำใบหน้า</span></a>
-              <a href="services.html?service=cctv"
-                class="dropdown-card"><strong>CCTV</strong><span>ระบบกล้องวงจรปิดอัจฉริยะ</span></a>
-              <a href="services.html?service=rpa"
-                class="dropdown-card"><strong>RPA</strong><span>ระบบอัตโนมัติลดงานซ้ำซ้อน</span></a>
-              <a href="services.html?service=hwsw" class="dropdown-card full-span"><strong>Hardware & Software
-                  Solution</strong><span>จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์องค์กร</span></a>
+              <a href="services.html?service=consulting" class="dropdown-card"><strong>IT Consulting</strong><span>ให้คำปรึกษาด้านไอที</span></a>
+              <a href="services.html?service=outsource" class="dropdown-card"><strong>IT Outsource</strong><span>จัดหาบุคลากรไอที</span></a>
+              <a href="services.html?service=aisecurity" class="dropdown-card"><strong>AI & Security</strong><span>โซลูชัน AI และความปลอดภัย</span></a>
+              <a href="services.html?service=facerec" class="dropdown-card"><strong>Face Recognition</strong><span>ระบบจดจำใบหน้า</span></a>
+              <a href="services.html?service=cctv" class="dropdown-card"><strong>CCTV</strong><span>ระบบกล้องวงจรปิดอัจฉริยะ</span></a>
+              <a href="services.html?service=rpa" class="dropdown-card"><strong>RPA</strong><span>ระบบอัตโนมัติลดงานซ้ำซ้อน</span></a>
+              <a href="services.html?service=hwsw" class="dropdown-card full-span"><strong>Hardware & Software Solution</strong><span>จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์องค์กร</span></a>
             </div>
           </div>
         </div>
@@ -242,39 +267,39 @@
         <div class="nav-item"><a href="careers.html" class="nav-link">ร่วมงานกับเรา</a></div>
       </nav>
       <div class="nav-cta"><a href="demo.html" class="btn btn-navy">นัดหมาย Demo</a></div>
-      <button class="mobile-menu-btn" aria-label="เปิดเมนู">☰</button>
+      <button type="button" class="mobile-menu-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
     </div>
   </header>
 
   <!-- Subpage Hero -->
   <section class="hero-subpage">
     <div class="container">
-      <span class="section-eyebrow" style="color: var(--slate-700);">บริการของ TTT Brother</span>
+      <span class="section-eyebrow" style="color: var(--ttt-deep-navy, #002B60);">บริการของ TTT Brother</span>
       <h1 class="section-title" style="font-size: 2.35rem;">IT และ AI ที่ช่วยให้ธุรกิจเดินหน้าได้เร็วขึ้น</h1>
       <p class="section-subtitle" style="margin: 0 auto 24px;">ตั้งแต่ที่ปรึกษา งานดูแลระบบ ไปจนถึง AI และความปลอดภัย
         เลือกบริการที่ตรงกับธุรกิจของคุณ</p>
-      <a href="demo.html" class="btn btn-primary">ขอรับคำปรึกษา</a>
+      <a href="demo.html" class="btn btn-primary" style="color: var(--ttt-deep-navy, #002B60);">ขอรับคำปรึกษา</a>
     </div>
   </section>
 
   <main class="container">
     <!-- Service Filter Tabs -->
-    <div class="filter-tabs">
-      <button class="tab-pill active" data-service-tab="consulting">IT Consulting</button>
-      <button class="tab-pill" data-service-tab="outsource">IT Outsource</button>
-      <button class="tab-pill" data-service-tab="aisecurity">AI & Security</button>
-      <button class="tab-pill" data-service-tab="facerec">Face Recognition</button>
-      <button class="tab-pill" data-service-tab="cctv">CCTV</button>
-      <button class="tab-pill" data-service-tab="rpa">RPA</button>
-      <button class="tab-pill" data-service-tab="hwsw">Hardware & Software Solution</button>
+    <div class="filter-tabs" role="tablist" aria-label="เลือกบริการ">
+      <button type="button" class="tab-pill active" data-service-tab="consulting">IT Consulting</button>
+      <button type="button" class="tab-pill" data-service-tab="outsource">IT Outsource</button>
+      <button type="button" class="tab-pill" data-service-tab="aisecurity">AI & Security</button>
+      <button type="button" class="tab-pill" data-service-tab="facerec">Face Recognition</button>
+      <button type="button" class="tab-pill" data-service-tab="cctv">CCTV</button>
+      <button type="button" class="tab-pill" data-service-tab="rpa">RPA</button>
+      <button type="button" class="tab-pill" data-service-tab="hwsw">Hardware & Software Solution</button>
     </div>
 
     <!-- Active Service Hero -->
     <section class="service-hero-split reveal">
       <div>
         <span id="srv-eyebrow" class="section-eyebrow">บริการให้คำปรึกษาด้านเทคโนโลยีสารสนเทศ</span>
-        <h2 id="srv-title" style="font-size: 2.4rem; color: var(--navy-900); margin-bottom: 14px;">IT Consulting</h2>
-        <p id="srv-desc" style="color: var(--slate-500); line-height: 1.75;">
+        <h2 id="srv-title" style="font-size: 2.4rem; color: var(--ttt-deep-navy, #002B60); margin-bottom: 14px;">IT Consulting</h2>
+        <p id="srv-desc" style="color: var(--text-muted, #475569); line-height: 1.75;">
           วางกลยุทธ์ด้านดิจิทัล ออกแบบสถาปัตยกรรมระบบ และวิเคราะห์กระบวนการทำงาน (Workflow) โดยทีมผู้เชี่ยวชาญ
           เพื่อช่วยให้องค์กรลงทุนด้านเทคโนโลยีได้อย่างคุ้มค่าและตรงจุด
         </p>
@@ -287,128 +312,25 @@
     <!-- Problems Solved -->
     <section class="section-sm reveal">
       <h3 class="section-title">ปัญหาที่บริการช่วยแก้ไข</h3>
-      <div class="grid-4-problems">
-        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
-          <div class="problem-badge">1</div>
-          <h4 style="font-size:1.05rem; margin-bottom:6px;">กระบวนการทำงานซ้ำซ้อน</h4>
-          <p style="font-size:0.84rem; color:var(--slate-500);">
-            ลดขั้นตอนงานเอกสารและเชื่อมต่อระบบงานที่กระจัดกระจายให้เป็นหนึ่งเดียว</p>
-        </div>
-        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
-          <div class="problem-badge">2</div>
-          <h4 style="font-size:1.05rem; margin-bottom:6px;">ลงทุนเทคโนโลยีไม่ตรงจุด</h4>
-          <p style="font-size:0.84rem; color:var(--slate-500);">
-            ช่วยประเมินและเลือกซอฟต์แวร์หรือฮาร์ดแวร์ที่เหมาะสมกับงบประมาณจริง</p>
-        </div>
-        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
-          <div class="problem-badge">3</div>
-          <h4 style="font-size:1.05rem; margin-bottom:6px;">ขาดแคลนทีมผู้เชี่ยวชาญ</h4>
-          <p style="font-size:0.84rem; color:var(--slate-500);">
-            มีทีมวิศวกรและที่ปรึกษาคอยวางโครงสร้างระบบและถ่ายทอดองค์ความรู้</p>
-        </div>
-        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
-          <div class="problem-badge">4</div>
-          <h4 style="font-size:1.05rem; margin-bottom:6px;">ความปลอดภัยของข้อมูลองค์กร</h4>
-          <p style="font-size:0.84rem; color:var(--slate-500);">ยกระดับมาตรฐาน Cyber Security
-            ป้องกันความเสี่ยงข้อมูลรั่วไหล</p>
-        </div>
-      </div>
+      <div id="srv-problems-grid" class="grid-4-problems"></div>
     </section>
 
     <!-- What You Will Get -->
     <section class="section-sm reveal">
       <h3 class="section-title">สิ่งที่คุณจะได้รับ</h3>
-      <div class="deliverables-grid">
-        <div class="deliverable-card">
-          <div class="check-circle">✓</div>
-          <div>
-            <h4 style="font-size:1.05rem; margin-bottom:4px;">วิเคราะห์ระบบและกระบวนการทำงานปัจจุบัน</h4>
-            <p style="font-size:0.85rem; color:var(--slate-500);">สำรวจ Pain Point
-              เชิงลึกและจัดทำแผนผังกระบวนการทำงานใหม่ที่มีประสิทธิภาพกว่าเดิม</p>
-          </div>
-        </div>
-        <div class="deliverable-card">
-          <div class="check-circle">✓</div>
-          <div>
-            <h4 style="font-size:1.05rem; margin-bottom:4px;">ออกแบบสถาปัตยกรรมระบบ (System Architecture)</h4>
-            <p style="font-size:0.85rem; color:var(--slate-500);">วางโครงสร้างซอฟต์แวร์ ฐานข้อมูล
-              และความปลอดภัยที่รองรับการขยายตัวในอนาคต</p>
-          </div>
-        </div>
-        <div class="deliverable-card">
-          <div class="check-circle">✓</div>
-          <div>
-            <h4 style="font-size:1.05rem; margin-bottom:4px;">แผนการดำเนินงานและงบประมาณชัดเจน</h4>
-            <p style="font-size:0.85rem; color:var(--slate-500);">จัดทำ Roadmap
-              การเปลี่ยนผ่านสู่ดิจิทัลเป็นระยะพร้อมประเมินความคุ้มค่า</p>
-          </div>
-        </div>
-        <div class="deliverable-card">
-          <div class="check-circle">✓</div>
-          <div>
-            <h4 style="font-size:1.05rem; margin-bottom:4px;">การฝึกอบรมและดูแลหลังส่งมอบ</h4>
-            <p style="font-size:0.85rem; color:var(--slate-500);">
-              ให้คำปรึกษาทีมงานภายในองค์กรเพื่อให้ใช้งานระบบได้อย่างเต็มศักยภาพ</p>
-          </div>
-        </div>
-      </div>
+      <div id="srv-deliverables-grid" class="deliverables-grid"></div>
     </section>
 
     <!-- Target Audience -->
     <section class="section-sm reveal">
       <h3 class="section-title">บริการนี้เหมาะสมกับใคร</h3>
-      <div class="audience-grid">
-        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
-          <div class="audience-badge">1</div>
-          <h4 style="font-size:1.1rem; margin-bottom:6px;">ธุรกิจ SME ที่กำลังขยายตัว</h4>
-          <p style="font-size:0.85rem; color:var(--slate-500);">เหมาะเมื่อ:
-            ต้องการเปลี่ยนจากการทำงานบนไฟล์เอกสารสู่ระบบดิจิทัลมาตรฐาน</p>
-        </div>
-        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
-          <div class="audience-badge">2</div>
-          <h4 style="font-size:1.1rem; margin-bottom:6px;">โรงงานผลิตและธุรกิจคลังสินค้า</h4>
-          <p style="font-size:0.85rem; color:var(--slate-500);">เหมาะเมื่อ: ต้องการเชื่อมต่อข้อมูลการผลิต สต็อก
-            และการขนส่งแบบอัตโนมัติ</p>
-        </div>
-        <div class="card-hover" style="background: #EDF3FA; border-color: transparent;">
-          <div class="audience-badge">3</div>
-          <h4 style="font-size:1.1rem; margin-bottom:6px;">องค์กรขนาดกลางถึงใหญ่</h4>
-          <p style="font-size:0.85rem; color:var(--slate-500);">เหมาะเมื่อ: ต้องการนำ AI, RPA หรือระบบ Security
-            เข้ามาเพิ่มขีดความสามารถการแข่งขัน</p>
-        </div>
-      </div>
+      <div id="srv-audience-grid" class="audience-grid"></div>
     </section>
 
     <!-- Other Services -->
     <section class="section reveal">
       <h3 class="section-title">บริการอื่นของ TTT Brother</h3>
-      <div class="other-services-grid">
-        <a href="services.html?service=outsource" class="card-hover" style="padding:20px;">
-          <h4 style="font-size:1.05rem; margin-bottom:6px;">IT Outsource</h4>
-          <p style="font-size:0.82rem; color:var(--slate-500); margin-bottom:14px;">จัดหาบุคลากรไอทีมืออาชีพ</p>
-          <span style="font-size:0.82rem; font-weight:600; color:var(--blue-500);">ดูรายละเอียด →</span>
-        </a>
-        <a href="services.html?service=aisecurity" class="card-hover" style="padding:20px;">
-          <h4 style="font-size:1.05rem; margin-bottom:6px;">AI & Security</h4>
-          <p style="font-size:0.82rem; color:var(--slate-500); margin-bottom:14px;">โซลูชัน AI และความปลอดภัย</p>
-          <span style="font-size:0.82rem; font-weight:600; color:var(--blue-500);">ดูรายละเอียด →</span>
-        </a>
-        <a href="services.html?service=facerec" class="card-hover" style="padding:20px;">
-          <h4 style="font-size:1.05rem; margin-bottom:6px;">Face Recognition</h4>
-          <p style="font-size:0.82rem; color:var(--slate-500); margin-bottom:14px;">ระบบจดจำใบหน้าอัจฉริยะ</p>
-          <span style="font-size:0.82rem; font-weight:600; color:var(--blue-500);">ดูรายละเอียด →</span>
-        </a>
-        <a href="services.html?service=cctv" class="card-hover" style="padding:20px;">
-          <h4 style="font-size:1.05rem; margin-bottom:6px;">CCTV</h4>
-          <p style="font-size:0.82rem; color:var(--slate-500); margin-bottom:14px;">ระบบกล้องวงจรปิดอัจฉริยะ</p>
-          <span style="font-size:0.82rem; font-weight:600; color:var(--blue-500);">ดูรายละเอียด →</span>
-        </a>
-        <a href="services.html?service=rpa" class="card-hover" style="padding:20px;">
-          <h4 style="font-size:1.05rem; margin-bottom:6px;">RPA</h4>
-          <p style="font-size:0.82rem; color:var(--slate-500); margin-bottom:14px;">ระบบอัตโนมัติลดงานซ้ำซ้อน</p>
-          <span style="font-size:0.82rem; font-weight:600; color:var(--blue-500);">ดูรายละเอียด →</span>
-        </a>
-      </div>
+      <div id="srv-others-grid" class="other-services-grid"></div>
     </section>
   </main>
 
@@ -435,11 +357,11 @@
           <h5>โปรดักส์ของ TTT</h5>
           <ul>
             <li><a href="products.html?item=pmrp">PMRP — บริหารการผลิตและวัตถุดิบ</a></li>
-            <li><a href="products.html?item=spaceship">TTT SpaceShip</a></li>
-            <li><a href="products.html?item=hwss">HWSS — จัดตารางเวรบุคลากร</a></li>
-            <li><a href="products.html?item=2hand">2HandToYou — สินค้ามือสอง</a></li>
-            <li><a href="products.html?item=smartclinic">SmartClinic — บริหารคลินิก</a></li>
-            <li><a href="products.html?item=saveyang">SaveYang — จัดการยางและซ่อมบำรุง</a></li>
+            <li><a href="products.html?item=spaceship">TTT SpaceShip — บริหารจัดการข้อมูลและการปฏิบัติงาน</a></li>
+            <li><a href="products.html?item=hwss">HWSS — จัดตารางเวรบุคลากรทางการแพทย์</a></li>
+            <li><a href="products.html?item=2hand">2HandToYou — สินค้ามือสองครบวงจร</a></li>
+            <li><a href="products.html?item=smartclinic">SmartClinic — บริหารจัดการคลินิก</a></li>
+            <li><a href="products.html?item=saveyang">SaveYang — จัดการยางรถบรรทุกและการซ่อมบำรุง</a></li>
           </ul>
         </div>
         <div>
@@ -479,20 +401,240 @@
   <!-- Demo Modal -->
   <div id="demoModal" class="modal-backdrop">
     <div class="modal-box">
-      <button class="modal-close">&times;</button>
+      <button type="button" class="modal-close" aria-label="ปิดหน้าต่าง">&times;</button>
       <span class="section-eyebrow">TTT Brother Demo & Consultation</span>
-      <h3 style="font-size:1.45rem; color:var(--navy-900); margin-bottom:8px;">นัดหมาย Demo หรือขอคำปรึกษา</h3>
+      <h3 style="font-size:1.45rem; color:var(--ttt-deep-navy, #002B60); margin-bottom:8px;">นัดหมาย Demo หรือขอคำปรึกษา</h3>
       <form id="demoForm">
         <div class="form-group"><label>ชื่อ - นามสกุล *</label><input type="text" class="form-control" required></div>
-        <div class="form-group"><label>เบอร์โทรศัพท์ / LINE ID *</label><input type="text" class="form-control"
-            required></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">ยืนยันการนัดหมาย Demo</button>
+        <div class="form-group"><label>เบอร์โทรศัพท์ / LINE ID *</label><input type="text" class="form-control" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; color: var(--ttt-deep-navy, #002B60);">ยืนยันการนัดหมาย Demo</button>
       </form>
     </div>
   </div>
 
   <script src="js/main.js"></script>
   <script src="js/mobile-menu.js"></script>
+  <script>
+    // UX-012: แยกข้อมูลเนื้อหาส่วนล่างให้ตรงตามแต่ละบริการ และกรองบริการปัจจุบันออกจาก "บริการอื่น"
+    (function () {
+      const SERVICE_DETAILS = {
+        consulting: {
+          shortTitle: 'IT Consulting',
+          shortDesc: 'ให้คำปรึกษาและวางกลยุทธ์ด้านไอที',
+          problems: [
+            { title: 'กระบวนการทำงานซ้ำซ้อน', desc: 'ลดขั้นตอนงานเอกสารและเชื่อมต่อระบบงานที่กระจัดกระจายให้เป็นหนึ่งเดียว' },
+            { title: 'ลงทุนเทคโนโลยีไม่ตรงจุด', desc: 'ช่วยประเมินและเลือกซอฟต์แวร์หรือฮาร์ดแวร์ที่เหมาะสมกับงบประมาณจริง' },
+            { title: 'ขาดแคลนทีมผู้เชี่ยวชาญ', desc: 'มีทีมวิศวกรและที่ปรึกษาคอยวางโครงสร้างระบบและถ่ายทอดองค์ความรู้' },
+            { title: 'ความปลอดภัยของข้อมูลองค์กร', desc: 'ยกระดับมาตรฐาน Cyber Security ป้องกันความเสี่ยงข้อมูลรั่วไหล' }
+          ],
+          deliverables: [
+            { title: 'วิเคราะห์ระบบและกระบวนการทำงานปัจจุบัน', desc: 'สำรวจ Pain Point เชิงลึกและจัดทำแผนผังกระบวนการทำงานใหม่ที่มีประสิทธิภาพกว่าเดิม' },
+            { title: 'ออกแบบสถาปัตยกรรมระบบ (System Architecture)', desc: 'วางโครงสร้างซอฟต์แวร์ ฐานข้อมูล และความปลอดภัยที่รองรับการขยายตัวในอนาคต' },
+            { title: 'แผนการดำเนินงานและงบประมาณชัดเจน', desc: 'จัดทำ Roadmap การเปลี่ยนผ่านสู่ดิจิทัลเป็นระยะพร้อมประเมินความคุ้มค่า' },
+            { title: 'การฝึกอบรมและดูแลหลังส่งมอบ', desc: 'ให้คำปรึกษาทีมงานภายในองค์กรเพื่อให้ใช้งานระบบได้อย่างเต็มศักยภาพ' }
+          ],
+          audiences: [
+            { title: 'ธุรกิจ SME ที่กำลังขยายตัว', desc: 'เหมาะเมื่อต้องการเปลี่ยนจากการทำงานบนไฟล์เอกสารสู่ระบบดิจิทัลมาตรฐาน' },
+            { title: 'โรงงานผลิตและธุรกิจคลังสินค้า', desc: 'เหมาะเมื่อต้องการเชื่อมต่อข้อมูลการผลิต สต็อก และการขนส่งแบบอัตโนมัติ' },
+            { title: 'องค์กรขนาดกลางถึงใหญ่', desc: 'เหมาะเมื่อต้องการนำ AI, RPA หรือระบบ Security เข้ามาเพิ่มขีดความสามารถการแข่งขัน' }
+          ]
+        },
+        outsource: {
+          shortTitle: 'IT Outsource',
+          shortDesc: 'จัดหาบุคลากรไอทีมืออาชีพ',
+          problems: [
+            { title: 'สรรหาบุคลากรไอทียากและใช้เวลานาน', desc: 'ลดภาระการคัดเลือกและสัมภาษณ์ด้วยทีมงานพร้อมเริ่มงานทันที' },
+            { title: 'ต้นทุนจ้างงานประจำสูง', desc: 'ปรับเพิ่มหรือลดจำนวนทีมตามขนาดและระยะเวลาของโปรเจกต์ได้ยืดหยุ่น' },
+            { title: 'โปรเจกต์ล่าช้าเพราะขาดคน', desc: 'เสริมกำลังทีม Developer, SA หรือ Support ได้ทันกำหนดส่งมอบ' },
+            { title: 'พนักงานลาออกกลางโปรเจกต์', desc: 'มีระบบบริหารจัดการและบุคลากรสำรองดูแลให้งานดำเนินต่อเนื่อง' }
+          ],
+          deliverables: [
+            { title: 'คัดเลือกบุคลากรตรงตามสายงาน', desc: 'จัดหา Developer, QA, SA, UX/UI และ IT Support ที่ตรงกับ Tech Stack ขององค์กร' },
+            { title: 'ทำสัญญาจ้างและบริหารค่าตอบแทน', desc: 'ดูแลเอกสาร สัญญา และการบริหารทีมงานแทนองค์กรอย่างครบวงจร' },
+            { title: 'รายงานความคืบหน้าการทำงาน', desc: 'ติดตามผลงานและชั่วโมงการทำงานร่วมกับทีมอย่างโปร่งใส' },
+            { title: 'บริการดูแลและเปลี่ยนบุคลากรสำรอง', desc: 'รองรับการปรับเปลี่ยนทีมหากทักษะไม่ตรงกับความต้องการหน้างาน' }
+          ],
+          audiences: [
+            { title: 'บริษัทที่มีโปรเจกต์เร่งด่วน', desc: 'เหมาะเมื่อต้องการทีมพัฒนาเฉพาะกิจโดยไม่ต้องรอเปิดรับพนักงานประจำ' },
+            { title: 'องค์กรที่ต้องการคุมงบประมาณ IT', desc: 'เหมาะเมื่อต้องการเปลี่ยนต้นทุนคงที่ (Fixed Cost) ให้เป็นต้นทุนตามโปรเจกต์' },
+            { title: 'ทีม IT ภายในที่มีงานล้นมือ', desc: 'เหมาะเมื่อต้องการผู้ช่วยดูแลระบบเดิมเพื่อให้ทีมหลักโฟกัสงานกลยุทธ์' }
+          ]
+        },
+        aisecurity: {
+          shortTitle: 'AI & Security',
+          shortDesc: 'โซลูชัน AI และความปลอดภัย',
+          problems: [
+            { title: 'ตรวจจับภัยคุกคามไม่ทันการณ์', desc: 'ใช้ AI วิเคราะห์พฤติกรรมผิดปกติและแจ้งเตือนความเสี่ยงแบบเรียลไทม์' },
+            { title: 'ข้อมูลองค์กรมีความเสี่ยงรั่วไหล', desc: 'วางระบบควบคุมสิทธิ์การเข้าถึงและการเข้ารหัสข้อมูลตามมาตรฐานสากล' },
+            { title: 'ภาระงานตรวจสอบด้วยคนจำนวนมาก', desc: 'ลดความเหนื่อยล้าและข้อผิดพลาดของทีมดูแลระบบด้วยการเฝ้าระวังอัตโนมัติ' },
+            { title: 'ขาดระบบรายงานความเสี่ยงที่ชัดเจน', desc: 'สรุปสถานะความปลอดภัยและแนวโน้มภัยคุกคามบนแดชบอร์ดเดียว' }
+          ],
+          deliverables: [
+            { title: 'ประเมินช่องโหว่และความเสี่ยง (Assessment)', desc: 'ตรวจสอบจุดอ่อนของระบบเครือข่ายและแอปพลิเคชันภายในองค์กร' },
+            { title: 'ติดตั้งระบบ AI ตรวจจับอัจฉริยะ', desc: 'ตั้งค่าโมเดลวิเคราะห์ความผิดปกติและระบบแจ้งเตือนอัตโนมัติ' },
+            { title: 'กำหนดนโยบายความปลอดภัยและสิทธิ์', desc: 'จัดโครงสร้างการเข้าถึงข้อมูลให้สอดคล้องกับมาตรฐานและ PDPA' },
+            { title: 'แดชบอร์ดติดตามและซัพพอร์ต', desc: 'รายงานสถานะความปลอดภัยพร้อมทีมช่วยเหลือเมื่อเกิดเหตุฉุกเฉิน' }
+          ],
+          audiences: [
+            { title: 'องค์กรที่จัดเก็บข้อมูลลูกค้าจำนวนมาก', desc: 'เหมาะเมื่อต้องการยกระดับความปลอดภัยและลดความเสี่ยงด้าน PDPA' },
+            { title: 'โรงงานและคลังสินค้าขนาดใหญ่', desc: 'เหมาะเมื่อต้องการใช้ AI ตรวจจับความผิดปกติและรักษาความปลอดภัยพื้นที่' },
+            { title: 'ธุรกิจที่พึ่งพาระบบออนไลน์ตลอด 24 ชม.', desc: 'เหมาะเมื่อต้องการระบบป้องกันและแจ้งเตือนภัยคุกคามแบบเรียลไทม์' }
+          ]
+        },
+        facerec: {
+          shortTitle: 'Face Recognition',
+          shortDesc: 'ระบบจดจำใบหน้าอัจฉริยะ',
+          problems: [
+            { title: 'การลงเวลาทำงานด้วยบัตรหรือนิ้วล่าช้า', desc: 'ลดการต่อคิวและปัญหาการลงเวลาแทนกันด้วยการสแกนใบหน้าแบบไร้สัมผัส' },
+            { title: 'ควบคุมบุคคลเข้า-ออกพื้นที่ยาก', desc: 'ตรวจสอบสิทธิ์บุคคลอัตโนมัติก่อนเปิดประตูหรือเข้าพื้นที่หวงห้าม' },
+            { title: 'ข้อมูลการเข้างานไม่เชื่อมกับระบบ HR', desc: 'ส่งข้อมูลเวลาเข้า-ออกตรงเข้าสู่ระบบ HR และ Payroll ได้ทันที' },
+            { title: 'ยากต่อการค้นหาประวัติย้อนหลัง', desc: 'บันทึกภาพและเวลาทุกครั้งที่ผ่านจุดตรวจเพื่อตรวจสอบย้อนหลังได้รวดเร็ว' }
+          ],
+          deliverables: [
+            { title: 'ติดตั้งกล้องและอุปกรณ์สแกนใบหน้า', desc: 'เลือกสเปกอุปกรณ์ให้เหมาะกับสภาพแสงและระยะการเดินผ่านจริง' },
+            { title: 'ระบบจัดการฐานข้อมูลบุคคลและสิทธิ์', desc: 'กำหนดสิทธิ์การเข้าออกตามแผนก กะเวลา และพื้นที่ที่อนุญาต' },
+            { title: 'เชื่อมต่อระบบ Access Control / HR', desc: 'เชื่อมประตูอัตโนมัติและส่งข้อมูลการลงเวลาเข้าระบบเงินเดือน' },
+            { title: 'รายงานสรุปการเข้า-ออกรายวัน', desc: 'ตรวจสอบเวลาเข้างาน ขาด ลา มาสาย และประวัติผู้มาติดต่อได้ทันที' }
+          ],
+          audiences: [
+            { title: 'สำนักงานและอาคารบริษัท', desc: 'เหมาะเมื่อต้องการยกระดับความปลอดภัยและระบบลงเวลาแบบไร้สัมผัส' },
+            { title: 'โรงงานและคลังสินค้า', desc: 'เหมาะเมื่อมีพนักงานจำนวนมากและต้องการลดเวลาต่อคิวตอกบัตร' },
+            { title: 'โรงพยาบาลและสถานศึกษา', desc: 'เหมาะเมื่อต้องการควบคุมพื้นที่เฉพาะและบันทึกการเข้า-ออกอย่างแม่นยำ' }
+          ]
+        },
+        cctv: {
+          shortTitle: 'CCTV',
+          shortDesc: 'ระบบกล้องวงจรปิดอัจฉริยะ',
+          problems: [
+            { title: 'มุมอับสายตาและภาพไม่ชัดเจน', desc: 'ออกแบบตำแหน่งติดตั้งและเลือกความละเอียดกล้องให้ครอบคลุมจุดสำคัญ' },
+            { title: 'ย้อนดูเหตุการณ์ใช้เวลานาน', desc: 'ใช้ AI ค้นหาเหตุการณ์ตามช่วงเวลา บุคคล หรือวัตถุได้รวดเร็ว' },
+            { title: 'ไม่มีการแจ้งเตือนเมื่อเกิดเหตุผิดปกติ', desc: 'ตั้งค่าแจ้งเตือนทันทีเมื่อมีการบุกรุกหรือเคลื่อนไหวนอกเวลาทำการ' },
+            { title: 'พื้นที่จัดเก็บวิดีโอไม่เพียงพอ', desc: 'วางระบบ NVR และพื้นที่สำรองข้อมูลให้สอดคล้องกับระยะเวลาที่ต้องการเก็บ' }
+          ],
+          deliverables: [
+            { title: 'สำรวจหน้างานและวางผังจุดติดตั้ง', desc: 'ออกแบบตำแหน่งกล้องให้ครอบคลุมทุกจุดเสี่ยงโดยไม่เกิดมุมอับ' },
+            { title: 'ติดตั้งกล้อง IP Camera และระบบบันทึก', desc: 'เดินสายและตั้งค่าเครื่องบันทึกพร้อมระบบสำรองข้อมูลที่เสถียร' },
+            { title: 'ตั้งค่าระบบดูภาพออนไลน์ทุกที่', desc: 'เชื่อมต่อแอปมือถือและหน้าจอมอนิเตอร์ส่วนกลางสำหรับทีม รปภ.' },
+            { title: 'บำรุงรักษาและบริการหลังการขาย', desc: 'ดูแลตรวจเช็กสภาพกล้องและอุปกรณ์บันทึกให้พร้อมใช้งานเสมอ' }
+          ],
+          audiences: [
+            { title: 'โรงงานและคลังสินค้า', desc: 'เหมาะเมื่อต้องการเฝ้าระวังพื้นที่ผลิต จุดโหลดสินค้า และคลังเก็บของ' },
+            { title: 'ร้านค้าและธุรกิจค้าปลีก', desc: 'เหมาะเมื่อต้องการดูแลหน้าร้าน จุดคิดเงิน และตรวจสอบเหตุการณ์ย้อนหลัง' },
+            { title: 'อาคารสำนักงานและโครงการที่อยู่อาศัย', desc: 'เหมาะเมื่อต้องการยกระดับความปลอดภัยรอบอาคารตลอด 24 ชั่วโมง' }
+          ]
+        },
+        rpa: {
+          shortTitle: 'RPA',
+          shortDesc: 'ระบบอัตโนมัติลดงานซ้ำซ้อน',
+          problems: [
+            { title: 'งานคีย์ข้อมูลซ้ำๆ ใช้เวลานาน', desc: 'ให้ Bot ดึงและกรอกข้อมูลข้ามระบบอัตโนมัติแทนการทำงานด้วยมือ' },
+            { title: 'เกิดความผิดพลาดจากการกรอกข้อมูล', desc: 'ลด Human Error ในงานเอกสาร บัญชี และรายงานที่มีปริมาณมาก' },
+            { title: 'พนักงานเสียเวลาไปกับงานรูทีน', desc: 'คืนเวลาให้ทีมงานไปโฟกัสงานวิเคราะห์และบริการลูกค้าที่สำคัญกว่า' },
+            { title: 'ระบบเดิมไม่มี API เชื่อมต่อกัน', desc: 'Bot สามารถทำงานผ่านหน้าจอแอปพลิเคชันเดิมได้โดยไม่ต้องรื้อระบบใหม่' }
+          ],
+          deliverables: [
+            { title: 'วิเคราะห์ขั้นตอนงานที่เหมาะกับ Bot', desc: 'คัดเลือกงานที่ทำซ้ำบ่อยและมีกฎชัดเจนเพื่อความคุ้มค่าสูงสุด' },
+            { title: 'พัฒนาและทดสอบ Software Robot', desc: 'สร้าง Workflow อัตโนมัติพร้อมทดสอบความถูกต้องกับข้อมูลจริง' },
+            { title: 'ติดตั้งและตั้งเวลาการทำงาน', desc: 'กำหนดให้ Bot ทำงานตามรอบเวลาที่ต้องการได้ตลอด 24 ชั่วโมง' },
+            { title: 'ดูแลปรับปรุงและฝึกอบรมทีมงาน', desc: 'สอนวิธีติดตามสถานะ Bot และดูแลแก้ไขเมื่อหน้าจอระบบต้นทางเปลี่ยน' }
+          ],
+          audiences: [
+            { title: 'ฝ่ายบัญชีและการเงิน', desc: 'เหมาะเมื่อต้องกระทบยอด ดึงใบแจ้งหนี้ หรือทำรายงานสรุปซ้ำๆ ทุกเดือน' },
+            { title: 'ฝ่ายจัดซื้อและคลังสินค้า', desc: 'เหมาะเมื่อต้องอัปเดตสต็อกและออกเอกสารสั่งซื้อข้ามหลายระบบ' },
+            { title: 'องค์กรที่มีงานเอกสารปริมาณมาก', desc: 'เหมาะเมื่อต้องการลดต้นทุนเวลาและความผิดพลาดโดยไม่เปลี่ยนระบบเดิม' }
+          ]
+        },
+        hwsw: {
+          shortTitle: 'Hardware & Software',
+          shortDesc: 'จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์',
+          problems: [
+            { title: 'เลือกซื้ออุปกรณ์ไม่เข้ากับระบบเดิม', desc: 'ช่วยประเมินสเปกฮาร์ดแวร์และลิขสิทธิ์ซอฟต์แวร์ให้ทำงานร่วมกันได้' },
+            { title: 'ขาดทีมติดตั้งและตั้งค่ามาตรฐาน', desc: 'บริการติดตั้งครบวงจรตั้งแต่แกะกล่องจนพร้อมใช้งานจริง' },
+            { title: 'จัดการหลายผู้ขายยุ่งยาก', desc: 'ติดต่อประสานงานจุดเดียว (One-Stop Service) ทั้งฮาร์ดแวร์และซอฟต์แวร์' },
+            { title: 'ปัญหาการรับประกันและการซ่อมบำรุง', desc: 'ช่วยดูแลการเคลมและการบำรุงรักษาตลอดระยะเวลารับประกัน' }
+          ],
+          deliverables: [
+            { title: 'ให้คำปรึกษาและจัดสเปกที่คุ้มค่า', desc: 'เสนอทางเลือกอุปกรณ์ Server, Network, คอมพิวเตอร์ และ License ที่เหมาะกับงบ' },
+            { title: 'จัดหาและส่งมอบสินค้าลิขสิทธิ์แท้', desc: 'มั่นใจได้ในมาตรฐานสินค้าและการรับประกันจากผู้ผลิต' },
+            { title: 'ติดตั้งและตั้งค่าพร้อมใช้งาน', desc: 'ดำเนินการติดตั้งระบบเครือข่าย อุปกรณ์ และซอฟต์แวร์หน้างานจริง' },
+            { title: 'บริการหลังการขายและดูแลต่อเนื่อง', desc: 'มีทีมซัพพอร์ตคอยช่วยเหลือเมื่อพบปัญหาการใช้งาน' }
+          ],
+          audiences: [
+            { title: 'บริษัทที่กำลังเปิดออฟฟิศใหม่', desc: 'เหมาะเมื่อต้องการวางระบบไอทีและจัดซื้ออุปกรณ์ทั้งหมดในคราวเดียว' },
+            { title: 'องค์กรที่ต้องการอัปเกรดโครงสร้างพื้นฐาน', desc: 'เหมาะเมื่อต้องการเปลี่ยน Server, Network หรือซอฟต์แวร์เก่าที่ล้าสมัย' },
+            { title: 'ธุรกิจที่ไม่มีทีมจัดซื้อด้านไอที', desc: 'เหมาะเมื่อต้องการผู้เชี่ยวชาญช่วยคัดเลือกสเปกและดูแลการติดตั้งให้ครบ' }
+          ]
+        }
+      };
+
+      function renderServiceDetails(key) {
+        const data = SERVICE_DETAILS[key] || SERVICE_DETAILS.consulting;
+
+        const probGrid = document.getElementById('srv-problems-grid');
+        if (probGrid) {
+          probGrid.innerHTML = data.problems.map((p, i) => `
+            <div class="card-hover" style="background: #EDF3FA; border: 1px solid var(--sky-20, #D0EDFE);">
+              <div class="problem-badge">${i + 1}</div>
+              <h4 style="font-size:1.05rem; margin-bottom:6px; color: var(--ttt-deep-navy, #002B60);">${p.title}</h4>
+              <p style="font-size:0.84rem; color:var(--text-muted, #475569);">${p.desc}</p>
+            </div>
+          `).join('');
+        }
+
+        const delivGrid = document.getElementById('srv-deliverables-grid');
+        if (delivGrid) {
+          delivGrid.innerHTML = data.deliverables.map(d => `
+            <div class="deliverable-card">
+              <div class="check-circle">✓</div>
+              <div>
+                <h4 style="font-size:1.05rem; margin-bottom:4px; color: var(--ttt-deep-navy, #002B60);">${d.title}</h4>
+                <p style="font-size:0.85rem; color:var(--text-muted, #475569);">${d.desc}</p>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const audGrid = document.getElementById('srv-audience-grid');
+        if (audGrid) {
+          audGrid.innerHTML = data.audiences.map((a, i) => `
+            <div class="card-hover" style="background: #EDF3FA; border: 1px solid var(--sky-20, #D0EDFE);">
+              <div class="audience-badge">${i + 1}</div>
+              <h4 style="font-size:1.08rem; margin-bottom:6px; color: var(--ttt-deep-navy, #002B60);">${a.title}</h4>
+              <p style="font-size:0.85rem; color:var(--text-muted, #475569);">${a.desc}</p>
+            </div>
+          `).join('');
+        }
+
+        const othersGrid = document.getElementById('srv-others-grid');
+        if (othersGrid) {
+          const others = Object.entries(SERVICE_DETAILS)
+            .filter(([k]) => k !== key)
+            .slice(0, 5);
+          othersGrid.innerHTML = others.map(([k, item]) => `
+            <a href="services.html?service=${k}" class="other-service-card">
+              <div>
+                <h4>${item.shortTitle}</h4>
+                <p>${item.shortDesc}</p>
+              </div>
+              <span>ดูรายละเอียด →</span>
+            </a>
+          `).join('');
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const paramKey = new URLSearchParams(window.location.search).get('service') || 'consulting';
+        renderServiceDetails(SERVICE_DETAILS[paramKey] ? paramKey : 'consulting');
+
+        document.querySelectorAll('.tab-pill[data-service-tab]').forEach(tab => {
+          tab.addEventListener('click', () => {
+            const key = tab.getAttribute('data-service-tab');
+            renderServiceDetails(key);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>
