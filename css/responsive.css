@@ -228,6 +228,13 @@
     gap: 28px;
   }
 
+  /* บังคับให้รูปบทความและการ์ด 3 คอลัมน์เรียงทีละรูป (1 คอลัมน์) บนมือถือ */
+  .articles-grid,
+  .grid-3 {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
   /* แท็บหมวดหมู่ เลื่อนซ้าย-ขวาได้ */
   .filter-tabs {
     flex-wrap: nowrap;
