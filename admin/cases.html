@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดการผลงาน / Case Studies | TTT Brother Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" id="mobileToggle" aria-label="เมนู">☰</button>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="globalSearch" placeholder="ค้นหาข้อมูลในหน้านี้...">
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-profile"><div class="avatar">AD</div><span>Admin TTT</span></div>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-header"><div><h1>จัดการผลงาน / Case Studies</h1><p>เพิ่มกรณีศึกษาใหม่และผูกกับโปรดักส์ของ TTT Brother ทั้ง 6 ระบบ</p></div><button class="btn btn-primary" onclick="openModal('case')">+ เพิ่มผลงานใหม่</button></div>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>ผลงาน / กรณีศึกษา</th><th>ระบบที่เกี่ยวข้อง</th><th>วันที่อัปเดต</th><th>สถานะ</th><th style="text-align:right;">จัดการ</th></tr></thead><tbody id="tbody-cases"></tbody></table></div></div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="formModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">เพิ่มข้อมูลใหม่</h2>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <form id="adminForm">
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal()">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+window.renderPage = function() {
+  const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+  document.getElementById('tbody-cases').innerHTML = state.cases.filter(cs => !q || cs.title.toLowerCase().includes(q) || cs.product.toLowerCase().includes(q) || cs.client.toLowerCase().includes(q)).map(cs => `
+    <tr>
+      <td><div class="item-cell">${cs.image ? `<img src="${escapeHtml(cs.image)}" class="thumb" onerror="this.outerHTML='<div class=\'thumb\'>CASE</div>'">` : `<div class="thumb">CASE</div>`}<div><div class="item-title">${escapeHtml(cs.title)}</div><div class="item-sub">${escapeHtml(cs.client)}</div></div></div></td>
+      <td><span class="badge-cat">${escapeHtml(cs.product)}</span></td>
+      <td>${formatDateTH(cs.date)}</td>
+      <td>${statusPill(cs.status)}</td>
+      <td><div class="actions"><button class="icon-btn" title="แก้ไข" onclick="openModal('case', ${cs.id})">${iconEdit()}</button><button class="icon-btn danger" title="ลบ" onclick="deleteItem('cases', ${cs.id}, 'ผลงาน')">${iconTrash()}</button></div></td>
+    </tr>`).join('') || '<tr><td colspan="5" class="empty-state">ไม่พบผลงาน</td></tr>';
+};
+initAdminShell('cases');
+</script>
+</body>
+</html>

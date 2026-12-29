@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดการโปรดักส์ & บริการ | TTT Brother Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" id="mobileToggle" aria-label="เมนู">☰</button>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="globalSearch" placeholder="ค้นหาข้อมูลในหน้านี้...">
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-profile"><div class="avatar">AD</div><span>Admin TTT</span></div>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-header"><div><h1>จัดการโปรดักส์ & บริการ</h1><p>แก้ไขชื่อ คำอธิบาย และสถานะการแสดงผลของ 6 โปรดักส์ และ 7 บริการด้าน IT & AI</p></div><button class="btn btn-primary" onclick="openModal('product')">+ เพิ่มโปรดักส์ใหม่</button></div>
+<h3 style="font-size:1.05rem; margin-bottom:14px; color:var(--ttt-deep-navy);">โปรดักส์ของ TTT</h3>
+<div class="grid-3" id="grid-products" style="margin-bottom:28px;"></div>
+<div class="page-header" style="margin-bottom:14px;"><h3 style="font-size:1.05rem; color:var(--ttt-deep-navy);">บริการด้าน IT และ AI</h3><button class="btn btn-outline btn-sm" onclick="openModal('service')">+ เพิ่มบริการใหม่</button></div>
+<div class="grid-3" id="grid-services"></div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="formModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">เพิ่มข้อมูลใหม่</h2>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <form id="adminForm">
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal()">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+window.renderPage = function() {
+  const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+  document.getElementById('grid-products').innerHTML = state.products.filter(p => !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)).map(p => `
+    <div class="mini-card"><div><div class="mini-card-top"><span class="mini-num">${escapeHtml(p.code)}</span>${statusPill(p.status)}</div><h4>${escapeHtml(p.name)}</h4><p>${escapeHtml(p.desc)}</p></div><div class="mini-card-foot"><button class="btn btn-outline btn-sm" onclick="openModal('product', ${p.id})">แก้ไขรายละเอียด</button><button class="icon-btn danger" title="ลบ" onclick="deleteItem('products', ${p.id}, 'โปรดักส์')">${iconTrash()}</button></div></div>`).join('') || '<div class="empty-state">ไม่พบโปรดักส์</div>';
+  document.getElementById('grid-services').innerHTML = state.services.filter(s => !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)).map(s => `
+    <div class="mini-card"><div><div class="mini-card-top"><span class="badge-cat">Service</span>${statusPill(s.status)}</div><h4>${escapeHtml(s.name)}</h4><p>${escapeHtml(s.desc)}</p></div><div class="mini-card-foot"><button class="btn btn-outline btn-sm" onclick="openModal('service', ${s.id})">แก้ไขรายละเอียด</button><button class="icon-btn danger" title="ลบ" onclick="deleteItem('services', ${s.id}, 'บริการ')">${iconTrash()}</button></div></div>`).join('') || '<div class="empty-state">ไม่พบบริการ</div>';
+};
+initAdminShell('products');
+</script>
+</body>
+</html>

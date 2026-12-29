@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แก้ไขโปรไฟล์ | TTT Brother Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .profile-grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+    .profile-summary-card { text-align: center; padding: 30px 24px; }
+    .profile-avatar-lg {
+      width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 14px;
+      background: #E7F6FF; color: #01408F; border: 3px solid #BAE6FD;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 700; overflow: hidden;
+    }
+    .profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-role-badge {
+      display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 999px;
+      background: #E7F6FF; color: #01408F; font-size: 0.78rem; font-weight: 600;
+    }
+    .section-divider { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+    @media (max-width: 960px) {
+      .profile-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" id="mobileToggle" aria-label="เมนู">☰</button>
+        <div style="font-weight:600; color:var(--ttt-deep-navy); font-size:0.95rem;">บัญชีผู้ดูแลระบบ</div>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-profile"><div class="avatar">AM</div><span>Admin Mile</span></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-header">
+        <div>
+          <h1>แก้ไขโปรไฟล์</h1>
+          <p>จัดการรูปโปรไฟล์ ชื่อที่แสดง ข้อมูลติดต่อ และรหัสผ่านของบัญชีคุณ</p>
+        </div>
+        <a href="overview.html" class="btn btn-outline">← กลับหน้าภาพรวม</a>
+      </div>
+
+      <div class="profile-grid">
+        <!-- ซ้าย: รูปโปรไฟล์และข้อมูลย่อ -->
+        <div class="card profile-summary-card">
+          <div class="profile-avatar-lg" id="avatarPreviewBox">AM</div>
+          <h3 id="previewName" style="color:var(--ttt-deep-navy); font-size:1.15rem;">Admin Mile</h3>
+          <div id="previewEmail" style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">admin@tttbrother.com</div>
+          <span class="profile-role-badge" id="previewRole">Super Admin</span>
+
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:20px;">
+            <label class="btn btn-primary btn-block" style="cursor:pointer;">
+              เปลี่ยนรูปโปรไฟล์
+              <input type="file" accept="image/*" style="display:none;" onchange="handleProfileAvatar(event)">
+            </label>
+            <button type="button" class="btn btn-outline btn-sm btn-block" onclick="removeProfileAvatar()">ลบรูปโปรไฟล์</button>
+          </div>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:12px;">รองรับ JPG, PNG ขนาดแนะนำ 400×400 px</p>
+        </div>
+
+        <!-- ขวา: ฟอร์มแก้ไขข้อมูลและเปลี่ยนรหัสผ่าน -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <form id="profileForm" class="card card-pad" style="display:flex; flex-direction:column; gap:16px;">
+            <h3 style="font-size:1.05rem; color:var(--ttt-deep-navy);">ข้อมูลส่วนตัว</h3>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>ชื่อที่แสดง (Display Name) <span class="req">*</span></label>
+                <input type="text" class="form-control" name="name" id="pf-name" required>
+              </div>
+              <div class="form-group">
+                <label>ตำแหน่ง / สิทธิ์การใช้งาน</label>
+                <input type="text" class="form-control" id="pf-role" readonly style="background:#F8FAFC; color:#64748B;">
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>อีเมลเข้าสู่ระบบ <span class="req">*</span></label>
+                <input type="email" class="form-control" name="email" id="pf-email" required>
+              </div>
+              <div class="form-group">
+                <label>เบอร์โทรศัพท์ติดต่อ</label>
+                <input type="text" class="form-control" name="phone" id="pf-phone">
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; padding-top:8px; border-top:1px solid var(--border);">
+              <button type="submit" class="btn btn-primary">บันทึกข้อมูลโปรไฟล์</button>
+            </div>
+          </form>
+
+          <form id="passwordForm" class="card card-pad" style="display:flex; flex-direction:column; gap:16px;">
+            <h3 style="font-size:1.05rem; color:var(--ttt-deep-navy);">เปลี่ยนรหัสผ่าน</h3>
+            <div class="form-group">
+              <label>รหัสผ่านปัจจุบัน <span class="req">*</span></label>
+              <input type="password" class="form-control" id="pw-current" required placeholder="กรอกรหัสผ่านปัจจุบัน">
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>รหัสผ่านใหม่ <span class="req">*</span></label>
+                <input type="password" class="form-control" id="pw-new" required minlength="8" placeholder="อย่างน้อย 8 ตัวอักษร">
+              </div>
+              <div class="form-group">
+                <label>ยืนยันรหัสผ่านใหม่ <span class="req">*</span></label>
+                <input type="password" class="form-control" id="pw-confirm" required minlength="6" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง">
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; padding-top:8px; border-top:1px solid var(--border);">
+              <button type="submit" class="btn btn-outline">อัปเดตรหัสผ่าน</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+let tempAvatar = '';
+
+function updateProfilePreview() {
+  const p = state.profile;
+  const initials = (p.name || 'AD').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const box = document.getElementById('avatarPreviewBox');
+  box.innerHTML = p.avatar
+    ? `<img src="${escapeHtml(p.avatar)}" alt="avatar">`
+    : escapeHtml(initials);
+  document.getElementById('previewName').textContent = p.name || '-';
+  document.getElementById('previewEmail').textContent = p.email || '-';
+  document.getElementById('previewRole').textContent = p.role || 'Admin';
+}
+
+window.renderPage = function() {
+  const p = state.profile;
+  tempAvatar = p.avatar || '';
+  document.getElementById('pf-name').value = p.name || '';
+  document.getElementById('pf-email').value = p.email || '';
+  document.getElementById('pf-phone').value = p.phone || '';
+  document.getElementById('pf-role').value = p.role || 'Super Admin';
+  updateProfilePreview();
+};
+
+function handleProfileAvatar(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    state.profile.avatar = e.target.result;
+    saveState('อัปเดตรูปโปรไฟล์ของ ' + state.profile.name);
+    showToast('เปลี่ยนรูปโปรไฟล์เรียบร้อยแล้ว');
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeProfileAvatar() {
+  state.profile.avatar = '';
+  saveState('ลบรูปโปรไฟล์ของ ' + state.profile.name);
+  showToast('ลบรูปโปรไฟล์แล้ว');
+}
+
+document.getElementById('profileForm').addEventListener('submit', e => {
+  e.preventDefault();
+  state.profile.name = document.getElementById('pf-name').value.trim();
+  state.profile.email = document.getElementById('pf-email').value.trim();
+  state.profile.phone = document.getElementById('pf-phone').value.trim();
+  saveState('อัปเดตข้อมูลโปรไฟล์ของ ' + state.profile.name);
+  showToast('บันทึกข้อมูลโปรไฟล์เรียบร้อยแล้ว');
+});
+
+document.getElementById('passwordForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const pwNew = document.getElementById('pw-new').value;
+  const pwConfirm = document.getElementById('pw-confirm').value;
+  if (pwNew !== pwConfirm) {
+    showToast('รหัสผ่านใหม่และการยืนยันรหัสผ่านไม่ตรงกัน');
+    return;
+  }
+  request('POST', '/api/password', { current: document.getElementById('pw-current').value, next: pwNew });
+  e.target.reset();
+  showToast('อัปเดตรหัสผ่านเรียบร้อยแล้ว');
+});
+
+initAdminShell('');
+</script>
+</body>
+</html>

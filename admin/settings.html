@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตั้งค่าเว็บไซต์ | TTT Brother Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" id="mobileToggle" aria-label="เมนู">☰</button>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="globalSearch" placeholder="ค้นหาข้อมูลในหน้านี้...">
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-profile"><div class="avatar">AD</div><span>Admin TTT</span></div>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-header"><div><h1>ตั้งค่าเว็บไซต์</h1><p>จัดการข้อมูลติดต่อ ที่อยู่สำนักงาน ลิงก์โซเชียล และข้อมูลส่วน Footer</p></div></div>
+<form id="settingsForm" class="card card-pad" style="display:flex; flex-direction:column; gap:18px; max-width:860px;">
+  <div class="form-grid-2"><div class="form-group"><label>ชื่อบริษัท (ภาษาอังกฤษ)</label><input type="text" class="form-control" name="companyEn" id="set-companyEn"></div><div class="form-group"><label>ชื่อบริษัท (ภาษาไทย)</label><input type="text" class="form-control" name="companyTh" id="set-companyTh"></div></div>
+  <div class="form-grid-2"><div class="form-group"><label>เบอร์โทรศัพท์ติดต่อ</label><input type="text" class="form-control" name="phone" id="set-phone"></div><div class="form-group"><label>อีเมลติดต่อหลัก</label><input type="email" class="form-control" name="email" id="set-email"></div></div>
+  <div class="form-group"><label>ที่อยู่สำนักงาน (แสดงใน Footer)</label><textarea class="form-control" name="address" id="set-address" style="min-height:76px;"></textarea></div>
+  <div class="form-grid-2"><div class="form-group"><label>ลิงก์ LINE Official</label><input type="url" class="form-control" name="lineUrl" id="set-lineUrl"></div><div class="form-group"><label>ลิงก์ Facebook</label><input type="url" class="form-control" name="fbUrl" id="set-fbUrl"></div></div>
+  <div class="form-group"><label>ลิงก์ TikTok</label><input type="url" class="form-control" name="tiktokUrl" id="set-tiktokUrl"></div>
+  <div style="display:flex; justify-content:flex-end; padding-top:8px; border-top:1px solid var(--border);"><button type="submit" class="btn btn-primary">บันทึกการตั้งค่า</button></div>
+</form>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="formModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">เพิ่มข้อมูลใหม่</h2>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <form id="adminForm">
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal()">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+window.renderPage = function() {
+  const s = state.settings;
+  document.getElementById('set-companyEn').value = s.companyEn || '';
+  document.getElementById('set-companyTh').value = s.companyTh || '';
+  document.getElementById('set-phone').value = s.phone || '';
+  document.getElementById('set-email').value = s.email || '';
+  document.getElementById('set-address').value = s.address || '';
+  document.getElementById('set-lineUrl').value = s.lineUrl || '';
+  document.getElementById('set-fbUrl').value = s.fbUrl || '';
+  document.getElementById('set-tiktokUrl').value = s.tiktokUrl || '';
+};
+document.getElementById('settingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  state.settings = Object.fromEntries(new FormData(e.target).entries());
+  saveState('บันทึกการตั้งค่าข้อมูลเว็บไซต์และ Footer');
+  showToast('บันทึกการตั้งค่าเรียบร้อยแล้ว');
+});
+initAdminShell('settings');
+</script>
+</body>
+</html>

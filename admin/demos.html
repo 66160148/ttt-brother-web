@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายการนัดหมาย Demo | TTT Brother Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" id="mobileToggle" aria-label="เมนู">☰</button>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="globalSearch" placeholder="ค้นหาข้อมูลในหน้านี้...">
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-profile"><div class="avatar">AD</div><span>Admin TTT</span></div>
+      </div>
+    </header>
+    <main class="content">
+      <div class="page-header"><div><h1>รายการนัดหมาย Demo / ผู้ติดต่อ</h1><p>ข้อมูลลูกค้าที่กรอกฟอร์มมาจากหน้า demo.html</p></div><button class="btn btn-outline" onclick="exportDemosCSV()">ดาวน์โหลด CSV</button></div>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>ลูกค้า / บริษัท</th><th>ระบบที่สนใจ</th><th>ช่องทางติดต่อ</th><th>วันที่ส่ง</th><th>สถานะ</th><th style="text-align:right;">จัดการ</th></tr></thead><tbody id="tbody-demos"></tbody></table></div></div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="formModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">เพิ่มข้อมูลใหม่</h2>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <form id="adminForm">
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal()">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึกข้อมูล</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+window.renderPage = function() {
+  const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+  document.getElementById('tbody-demos').innerHTML = state.demos.filter(d => !q || d.name.toLowerCase().includes(q) || (d.company || '').toLowerCase().includes(q) || (d.system || '').toLowerCase().includes(q)).map(d => `
+    <tr>
+      <td><div class="item-title">${escapeHtml(d.company)}</div><div class="item-sub">${escapeHtml(d.name)}</div><div class="item-sub" style="white-space:pre-wrap;">${escapeHtml(d.detail || '')}</div></td>
+      <td><span class="badge-cat">${escapeHtml(d.system)}</span></td>
+      <td><div>${escapeHtml(d.phone)}</div><div class="item-sub">${escapeHtml(d.email)}</div></td>
+      <td>${formatDateTH(d.date)}</td>
+      <td><select class="form-control" style="padding:5px 8px; font-size:0.8rem; width:auto;" onchange="updateStatus('demos', ${d.id}, this.value, 'นัดหมาย Demo')">${['รอติดต่อกลับ','นัดหมายแล้ว','เสร็จสิ้น'].map(st => `<option value="${st}" ${d.status===st?'selected':''}>${st}</option>`).join('')}</select></td>
+      <td><div class="actions"><button class="icon-btn danger" title="ลบ" onclick="deleteItem('demos', ${d.id}, 'คำขอนัดหมาย')">${iconTrash()}</button></div></td>
+    </tr>`).join('') || '<tr><td colspan="6" class="empty-state">ไม่พบรายการนัดหมาย</td></tr>';
+};
+initAdminShell('demos');
+</script>
+</body>
+</html>
