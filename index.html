@@ -7,7 +7,6 @@
   <title>TTT Brother Co., Ltd. | การทำให้เรื่องกลไกการทำงานของโลกเป็นเรื่องเข้าใจง่าย</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="css/responsive.css">
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
@@ -201,13 +200,11 @@
     .navbar .nav-link {
       font-size: 0.95rem !important;
       font-weight: 500 !important;
-      /* บังคับความหนาเท่ากันทุกเมนู */
     }
 
     .navbar .nav-link.active,
     .navbar .nav-link:hover {
       font-weight: 500 !important;
-      /* ไม่ให้เมนูที่เลือกอยู่หนาโดดกว่าเพื่อน */
     }
 
     .navbar .btn-nav-demo,
@@ -320,13 +317,10 @@
       color: var(--ttt-deep-navy);
     }
 
+    /* สีปุ่มแฮมเบอร์เกอร์สำหรับหน้าแรกพื้นเข้ม (การแสดง/ซ่อนจัดการใน responsive.css) */
     .mobile-menu-btn {
-      display: none;
-      background: none;
-      border: none;
       color: var(--white);
-      font-size: 1.4rem;
-      cursor: pointer;
+      border-color: rgba(255, 255, 255, 0.45);
     }
 
     /* ==========================================================================
@@ -344,7 +338,6 @@
       overflow: hidden;
     }
 
-    /* เลเยอร์ที่ 1: ลายตาราง Tech Grid */
     .hero-grid-bg {
       position: absolute;
       inset: 0;
@@ -356,7 +349,6 @@
       z-index: 0;
     }
 
-    /* เลเยอร์ที่ 2: แสง Glow ลอยขยับช้าๆ */
     .hero-glow {
       position: absolute;
       width: 680px;
@@ -397,7 +389,6 @@
       animation: floatOrb 15s ease-in-out infinite alternate-reverse;
     }
 
-    /* เลเยอร์ที่ 3: Canvas จุดเชื่อมต่อโครงข่าย (Network Particles) */
     #heroCanvas {
       position: absolute;
       inset: 0;
@@ -491,14 +482,14 @@
       padding: 11px 28px;
       border-radius: 999px;
       background: var(--ttt-sky);
-      color: var(--white);
+      color: var(--ttt-deep-navy);
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       box-shadow: 0 4px 16px rgba(18, 166, 252, 0.35);
     }
 
     .btn-hero-sky:hover {
-      background: var(--ttt-sky-hover);
+      background: #41B8FD;
       transform: translateY(-2px);
     }
 
@@ -543,7 +534,7 @@
       display: block;
       font-size: 0.84rem;
       font-weight: 600;
-      color: var(--ttt-sky);
+      color: #006BB3;
       margin-bottom: 6px;
     }
 
@@ -565,14 +556,14 @@
       display: inline-block;
       padding: 8px 20px;
       border-radius: 999px;
-      border: 1px solid var(--ttt-sky);
-      color: var(--ttt-sky);
+      border: 1px solid #006BB3;
+      color: #006BB3;
       font-size: 0.84rem;
       font-weight: 600;
     }
 
     .btn-pill-sky-outline:hover {
-      background: var(--ttt-sky);
+      background: #006BB3;
       color: var(--white);
     }
 
@@ -622,7 +613,7 @@
       display: block;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--ttt-sky);
+      color: #006BB3;
       margin-bottom: 6px;
     }
 
@@ -645,7 +636,7 @@
       margin-top: 18px;
       font-size: 0.84rem;
       font-weight: 600;
-      color: var(--ttt-sky);
+      color: #006BB3;
     }
 
     .product-card .link-more svg {
@@ -667,7 +658,6 @@
       padding: 16px 4px 24px;
       scroll-behavior: smooth;
       cursor: grab;
-      /* สไตล์ Scrollbar แบบบางและสวยเข้ากับธีมเว็บ */
       scrollbar-width: thin;
       scrollbar-color: #CBD5E1 transparent;
     }
@@ -734,11 +724,11 @@
     .service-card .link-more {
       font-size: 0.8rem;
       font-weight: 600;
-      color: var(--ttt-sky);
+      color: #006BB3;
     }
 
     /* ==========================================================================
-       Section 5: Client Logos (ปรับขนาดให้กะทัดรัด สมส่วน)
+       Section 5: Client Logos
        ========================================================================== */
     .grid-5 {
       display: grid;
@@ -762,7 +752,6 @@
       transition: var(--transition);
     }
 
-    /* รองรับเมื่อนำไฟล์รูปโลโก้ <img> มาใส่จริง */
     .client-box img {
       max-width: 85%;
       max-height: 60px;
@@ -807,7 +796,7 @@
     }
 
     /* ==========================================================================
-       Section 7: Latest Articles (Click Button to Slide Down Content)
+       Section 7: Latest Articles
        ========================================================================== */
     .articles-grid {
       display: grid;
@@ -860,7 +849,6 @@
       transform: scale(1.05);
     }
 
-    /* ปุ่ม "ดูข้อมูลสั้น • อ่านต่อ →" มุมขวาล่าง (กดเพื่อเปิดกล่องเนื้อหา) */
     .article-hint-badge {
       position: absolute;
       bottom: 12px;
@@ -884,6 +872,7 @@
 
     .article-hint-badge:hover {
       background: var(--ttt-sky);
+      color: var(--ttt-deep-navy);
     }
 
     .article-card.open .article-hint-badge {
@@ -892,7 +881,6 @@
       pointer-events: none;
     }
 
-    /* กล่องเนื้อหาใต้รูป: ซ่อนไว้ตอนปกติ และเลื่อนสไลด์ลงมาเฉพาะตอนกดแล้ว (.open) */
     .article-slide-content {
       max-height: 0;
       opacity: 0;
@@ -918,7 +906,7 @@
       display: inline-block;
       font-size: 0.74rem;
       font-weight: 700;
-      color: var(--ttt-sky);
+      color: #006BB3;
       background: #E7F6FF;
       padding: 3px 10px;
       border-radius: 999px;
@@ -946,7 +934,7 @@
       gap: 4px;
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--ttt-sky);
+      color: #006BB3;
     }
 
     .article-read-link:hover {
@@ -1089,6 +1077,7 @@
     .social-pill:hover {
       background: var(--ttt-sky);
       border-color: var(--ttt-sky);
+      color: var(--ttt-deep-navy);
     }
 
     .footer-bottom {
@@ -1099,7 +1088,6 @@
     }
 
     @media (max-width: 960px) {
-
       .team-split,
       .case-row {
         grid-template-columns: 1fr;
@@ -1120,18 +1108,14 @@
     }
 
     @media (max-width: 768px) {
-
-      /* ปรับขนาดหัวข้อ Hero บนมือถือให้พอดี 2 บรรทัดเหมือนคอม/iPad */
       .hero-title {
         font-size: 4vw;
-        /* ย่อ-ขยายตามความกว้างจอมือถือพอดี 2 บรรทัด */
         line-height: 1.4;
         white-space: normal;
       }
 
       .hero-subtitle br {
         display: none;
-        /* ปล่อยให้คำโปรยด้านล่างไหลตามความกว้างจอได้ตามธรรมชาติ */
       }
 
       .article-slide-content {
@@ -1147,6 +1131,8 @@
       }
     }
   </style>
+  <!-- ย้าย responsive.css มาไว้ล่างสุดของ head เพื่อไม่ให้โดนทับ -->
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 
 <body>
@@ -1165,10 +1151,10 @@
         </div>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="เมนูหลัก">
         <div class="nav-item"><a href="index.html" class="nav-link active">หน้าแรก</a></div>
         <div class="nav-item">
-          <a href="products.html" class="nav-link">โปรดักส์ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          <a href="products.html" class="nav-link" aria-haspopup="true" aria-expanded="false">โปรดักส์ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="2">
               <path d="M6 9l6 6 6-6" />
             </svg></a>
@@ -1180,8 +1166,7 @@
             <div class="dropdown-grid">
               <a href="products.html?item=pmrp"
                 class="dropdown-card"><strong>PMRP</strong><span>ระบบบริหารการผลิตและวัตถุดิบ</span></a>
-              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT SpaceShip</strong><span>TTT
-                  SpaceShip</span></a>
+              <a href="products.html?item=spaceship" class="dropdown-card"><strong>TTT SpaceShip</strong><span>ระบบบริหารจัดการข้อมูลและการปฏิบัติงานองค์กร</span></a>
               <a href="products.html?item=hwss"
                 class="dropdown-card"><strong>HWSS</strong><span>ระบบจัดตารางเวรบุคลากรทางการแพทย์</span></a>
               <a href="products.html?item=2hand"
@@ -1194,7 +1179,7 @@
           </div>
         </div>
         <div class="nav-item">
-          <a href="services.html" class="nav-link">บริการ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          <a href="services.html" class="nav-link" aria-haspopup="true" aria-expanded="false">บริการ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="2">
               <path d="M6 9l6 6 6-6" />
             </svg></a>
@@ -1204,20 +1189,15 @@
               <p>โซลูชันครบวงจรสำหรับธุรกิจยุคดิจิทัล</p>
             </div>
             <div class="dropdown-grid">
-              <a href="services.html?service=consulting" class="dropdown-card"><strong>IT
-                  Consulting</strong><span>ให้คำปรึกษาด้านไอที</span></a>
-              <a href="services.html?service=outsource" class="dropdown-card"><strong>IT
-                  Outsource</strong><span>จัดหาบุคลากรไอที</span></a>
-              <a href="services.html?service=aisecurity" class="dropdown-card"><strong>AI &
-                  Security</strong><span>โซลูชัน AI และความปลอดภัย</span></a>
-              <a href="services.html?service=facerec" class="dropdown-card"><strong>Face
-                  Recognition</strong><span>ระบบจดจำใบหน้า</span></a>
+              <a href="services.html?service=consulting" class="dropdown-card"><strong>IT Consulting</strong><span>ให้คำปรึกษาด้านไอที</span></a>
+              <a href="services.html?service=outsource" class="dropdown-card"><strong>IT Outsource</strong><span>จัดหาบุคลากรไอที</span></a>
+              <a href="services.html?service=aisecurity" class="dropdown-card"><strong>AI & Security</strong><span>โซลูชัน AI และความปลอดภัย</span></a>
+              <a href="services.html?service=facerec" class="dropdown-card"><strong>Face Recognition</strong><span>ระบบจดจำใบหน้า</span></a>
               <a href="services.html?service=cctv"
                 class="dropdown-card"><strong>CCTV</strong><span>ระบบกล้องวงจรปิดอัจฉริยะ</span></a>
               <a href="services.html?service=rpa"
                 class="dropdown-card"><strong>RPA</strong><span>ระบบอัตโนมัติลดงานซ้ำซ้อน</span></a>
-              <a href="services.html?service=hwsw" class="dropdown-card full-span"><strong>Hardware & Software
-                  Solution</strong><span>จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์องค์กร</span></a>
+              <a href="services.html?service=hwsw" class="dropdown-card full-span"><strong>Hardware & Software Solution</strong><span>จัดหาและติดตั้งระบบฮาร์ดแวร์และซอฟต์แวร์องค์กร</span></a>
             </div>
           </div>
         </div>
@@ -1228,7 +1208,7 @@
       </nav>
 
       <a href="demo.html" class="btn-nav-demo">นัดหมาย Demo</a>
-      <button class="mobile-menu-btn">☰</button>
+      <button type="button" class="mobile-menu-btn" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -1308,7 +1288,7 @@
           <div>
             <span class="num">02</span>
             <h3>TTT SpaceShip</h3>
-            <p>TTT SpaceShip</p>
+            <p>ระบบบริหารจัดการข้อมูลและการปฏิบัติงานองค์กร</p>
           </div>
           <span class="link-more">
             ดูรายละเอียดเพิ่มเติม
@@ -1378,7 +1358,7 @@
     </div>
   </section>
 
-  <!-- IT & AI Services (Auto-Scrolling Infinite Marquee) -->
+  <!-- IT & AI Services -->
   <section class="section">
     <div class="container">
       <h2 class="sec-heading">บริการด้าน IT และ AI</h2>
@@ -1386,7 +1366,6 @@
 
       <div class="marquee-wrapper">
         <div class="marquee-track">
-          <!-- ชุดที่ 1: ครบ 7 บริการ -->
           <a href="services.html?service=consulting" class="service-card">
             <div>
               <h4>IT Consulting</h4>
@@ -1437,7 +1416,6 @@
             <span class="link-more">ดูรายละเอียด →</span>
           </a>
 
-          <!-- ชุดที่ 2: ตัวสำเนาสำหรับวิ่งวนลูปต่อเนื่องไม่ขาดตอน -->
           <a href="services.html?service=consulting" class="service-card">
             <div>
               <h4>IT Consulting</h4>
@@ -1546,7 +1524,7 @@
     </div>
   </section>
 
-  <!-- Latest Articles (รองรับรูปขนาด 1000x1000 px + กดปุ่มเพื่อเลื่อนเนื้อหาลงใต้รูป) -->
+  <!-- Latest Articles -->
   <section id="articles" class="section">
     <div class="container">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -1564,7 +1542,7 @@
       <h2 class="sec-heading">คำถามที่พบบ่อย (FAQ)</h2>
       <div class="faq-list">
         <div class="faq-item active">
-          <button class="faq-question">
+          <button type="button" class="faq-question">
             <span>บริษัททำธุรกิจประเภทไหนจึงจะเหมาะกับการใช้บริการและระบบของ TTT Brother?</span>
             <span class="faq-icon">+</span>
           </button>
@@ -1574,7 +1552,7 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question">
+          <button type="button" class="faq-question">
             <span>สามารถปรับแต่งระบบ (Customize) ให้เข้ากับขั้นตอนการทำงานของบริษัทได้หรือไม่?</span>
             <span class="faq-icon">+</span>
           </button>
@@ -1584,7 +1562,7 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question">
+          <button type="button" class="faq-question">
             <span>มีบริการฝึกอบรมการใช้งานและดูแลหลังการขายอย่างไรบ้าง?</span>
             <span class="faq-icon">+</span>
           </button>
@@ -1594,7 +1572,7 @@
           </div>
         </div>
         <div class="faq-item">
-          <button class="faq-question">
+          <button type="button" class="faq-question">
             <span>หากสนใจนัดหมาย Demo ระบบ ต้องเตรียมข้อมูลอะไรบ้าง?</span>
             <span class="faq-icon">+</span>
           </button>
@@ -1621,8 +1599,7 @@
           <h5>TTT Brother Co., Ltd.</h5>
           <p>บริษัท ทีทีที บราเธอร์ จำกัด<br>ผู้เชี่ยวชาญด้านระบบบริหารจัดการและบริการด้าน IT Consulting & AI</p>
           <div class="social-pills">
-            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE:
-              @tttbrother</a>
+            <a href="https://lin.ee/XN5Pakl" target="_blank" rel="noopener noreferrer" class="social-pill">LINE: @tttbrother</a>
             <a href="https://www.tiktok.com/@tttbrother.official" target="_blank" rel="noopener noreferrer"
               class="social-pill">TikTok: tttbrother.official</a>
             <a href="https://www.facebook.com/TTTBrother" target="_blank" rel="noopener noreferrer"
@@ -1633,11 +1610,11 @@
           <h5>โปรดักส์ของ TTT</h5>
           <ul>
             <li><a href="products.html?item=pmrp">PMRP — บริหารการผลิตและวัตถุดิบ</a></li>
-            <li><a href="products.html?item=spaceship">TTT SpaceShip</a></li>
-            <li><a href="products.html?item=hwss">HWSS — จัดตารางเวรบุคลากร</a></li>
-            <li><a href="products.html?item=2hand">2HandToYou — สินค้ามือสอง</a></li>
-            <li><a href="products.html?item=smartclinic">SmartClinic — บริหารคลินิก</a></li>
-            <li><a href="products.html?item=saveyang">SaveYang — จัดการยางและซ่อมบำรุง</a></li>
+            <li><a href="products.html?item=spaceship">TTT SpaceShip — บริหารจัดการข้อมูลและการปฏิบัติงาน</a></li>
+            <li><a href="products.html?item=hwss">HWSS — จัดตารางเวรบุคลากรทางการแพทย์</a></li>
+            <li><a href="products.html?item=2hand">2HandToYou — สินค้ามือสองครบวงจร</a></li>
+            <li><a href="products.html?item=smartclinic">SmartClinic — บริหารจัดการคลินิก</a></li>
+            <li><a href="products.html?item=saveyang">SaveYang — จัดการยางรถบรรทุกและการซ่อมบำรุง</a></li>
           </ul>
         </div>
         <div>
@@ -1684,13 +1661,13 @@
       const hero = canvas.parentElement;
 
       let width, height, particles = [];
-      const mouse = {x: null, y: null, radius: 140};
+      const mouse = { x: null, y: null, radius: 140 };
 
       function resize() {
         width = canvas.width = hero.offsetWidth;
         height = canvas.height = hero.offsetHeight;
         const count = Math.min(Math.floor((width * height) / 18000), 65);
-        particles = Array.from({length: count}, () => ({
+        particles = Array.from({ length: count }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
           vx: (Math.random() - 0.5) * 0.55,
@@ -1720,13 +1697,11 @@
           if (p.x < 0 || p.x > width) p.vx *= -1;
           if (p.y < 0 || p.y > height) p.vy *= -1;
 
-          // วาดจุด
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(130, 210, 255, 0.75)';
           ctx.fill();
 
-          // ลากเส้นเชื่อมระหว่างจุดที่อยู่ใกล้กัน
           for (let j = i + 1; j < particles.length; j++) {
             const p2 = particles[j];
             const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
@@ -1740,7 +1715,6 @@
             }
           }
 
-          // ลากเส้นเชื่อมกับเมาส์
           if (mouse.x !== null) {
             const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
             if (mDist < mouse.radius) {
@@ -1769,13 +1743,12 @@
           const atStart = serviceScroll.scrollLeft <= 0;
           const atEnd = serviceScroll.scrollLeft + serviceScroll.clientWidth >= serviceScroll.scrollWidth - 1;
 
-          // ถ้ายังเลื่อนซ้าย-ขวาได้อยู่ ให้เลื่อนการ์ดแทนการเลื่อนหน้าเว็บ
           if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atStart)) {
             e.preventDefault();
             serviceScroll.scrollLeft += e.deltaY * 1.2;
           }
         }
-      }, {passive: false});
+      }, { passive: false });
     }
 
     // เปลี่ยนสี Navbar เมื่อเลื่อนหน้าจอลงมา
@@ -1830,14 +1803,12 @@
 
           const currentCard = this.closest('.article-card');
 
-          // ปิดการ์ดอันอื่นที่เปิดค้างอยู่ทั้งหมด
           grid.querySelectorAll('.article-card.open').forEach(card => {
             if (card !== currentCard) {
               card.classList.remove('open');
             }
           });
 
-          // เปิด/ปิดการ์ดที่เพิ่งกด
           currentCard.classList.toggle('open');
         });
       });
